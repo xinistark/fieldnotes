@@ -666,3 +666,86 @@ body.write-page{--ink:#f2f6fb;--muted:#a9b9ce;--faint:#7f93ad;--panel:rgba(4,9,1
   .home-v6 .pf-hero::before,.home-v6 .pf-marquee-track{animation:none!important}
   .home-v6 .pf-strength-card::before{transition:none!important}
 }
+
+
+/* ============================================================
+   v16 · First-batch audit fixes
+   Less repetition, quieter content areas, clearer actions.
+   ============================================================ */
+html{scroll-padding-top:96px}
+body.site-page{--theme-opacity:.24}
+body.workspace-page{--theme-opacity:.22}
+body.write-page{--theme-opacity:.26}
+.fx-aurora{opacity:.06!important}
+.fx-noise{opacity:.018!important}
+.cosmos-stars{opacity:.34}
+body.cosmos-workspace .cosmos-stars{opacity:.2}
+.post-card,.pf-work-card,.pf-gallery-card,.side-card,.pf-metric,.pf-strength-card,
+.comments,.updates-list article,.metric,.panel,.entry-card,.source-card,.tag-tile,
+.plan-row,.book-card,.tool-tile,.collection-tile{border-radius:22px!important}
+.pf-btn,.btn,.filter-row button,.pager button,.tag-chip,.pf-filter{border-radius:999px!important}
+
+/* Hero: keep the name-only composition, separate scroll cue from marquee. */
+.home-v6 .pf-hero{padding-bottom:138px}
+.home-v6 .pf-marquee{bottom:16px}
+.fx-scroll-hint{bottom:154px;color:#dbe7f5;opacity:.82}
+.fx-scroll-hint i{border-color:rgba(219,231,245,.62)}
+.fx-scroll-hint i::after{background:#e6c37c}
+
+/* Homepage density: shorter chapters, less empty image area. */
+.home-v6 .pf-dark{padding-block:clamp(62px,6.5vw,104px)}
+.home-v6 .pf-sec-head{margin-bottom:clamp(30px,4vw,54px)}
+.home-v6 .pf-profile-visual{min-height:clamp(380px,42vw,560px);margin-bottom:clamp(28px,4vw,52px)}
+.home-v6 .pf-metric{min-height:0;padding:clamp(20px,2.4vw,30px)}
+.home-v6 .pf-work-cover{height:clamp(220px,20vw,320px)}
+.home-v6 .pf-strength-card{min-height:238px;padding:28px}
+.home-v6 .pf-strength-card::before{opacity:.16}
+.home-v6 .pf-strength-card:hover::before{opacity:.28}
+.home-v6 .pf-strength-card h3{margin:34px 0 12px}
+.home-v6 .pf-gallery{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.home-v6 .pf-gallery-cover{height:72px}
+.profile-role{color:#b7c6da!important;margin:.4em 0 1em}
+
+/* Latest/blog cards: use the width instead of leaving an empty right side. */
+.blog-layout{grid-template-columns:minmax(0,1fr) 320px}
+.post-card{grid-template-columns:190px minmax(0,1fr)}
+.post-body{max-width:980px}
+.page-head{padding:clamp(36px,5vw,76px) 0 clamp(20px,3vw,40px);max-width:1040px}
+.toolbar input[type="search"]{flex:1 1 280px;min-width:min(280px,100%)}
+.about-grid>div{max-width:840px;line-height:1.9}
+.works-grid .side-card{min-height:230px}
+
+/* Contact: complete the action, keep the watermark inside the frame. */
+.home-v6 .pf-footer{min-height:92svh;padding-top:clamp(72px,8vw,118px)}
+.pf-contact-lead{max-width:720px;color:#c2d0e2;font-size:clamp(16px,1.6vw,20px);line-height:1.8;margin:24px 0 8px}
+.home-v6 .pf-footer-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.home-v6 .pf-footer-links .pf-btn{font:inherit;cursor:pointer}
+.pf-copy-status{min-height:24px;color:var(--cosmos-gold);font-size:14px;margin:14px 0 0}
+.fx-watermark{bottom:-.16em;font-size:clamp(64px,11vw,176px);opacity:.72}
+
+/* Writing: disabled and danger states must be unmistakable. */
+.btn:disabled{opacity:.38!important;cursor:not-allowed!important;box-shadow:none!important;transform:none!important}
+.btn-danger{background:rgba(92,24,32,.52)!important;border-color:rgba(255,150,150,.42)!important;color:#ffd7d7!important}
+.btn-danger:hover:not(:disabled){background:rgba(128,32,44,.72)!important;border-color:rgba(255,170,170,.72)!important}
+.write-note{border:1px solid rgba(230,195,124,.34);background:rgba(230,195,124,.09);border-radius:16px;padding:14px 16px;color:#f2dcb2!important;line-height:1.75}
+
+/* Workspace: no stray light card in the dark system. */
+.workspace-page .highlight-card{background-color:#050a13!important}
+.workspace-page .metric{min-height:0}
+
+@media (max-width:900px){
+  .blog-layout{grid-template-columns:1fr}
+  .post-card{grid-template-columns:140px minmax(0,1fr)}
+}
+@media (max-width:640px){
+  html{scroll-padding-top:132px}
+  .home-v6 .pf-hero{padding-bottom:124px}
+  .fx-scroll-hint{display:none}
+  .home-v6 .pf-dark{padding-block:58px}
+  .home-v6 .pf-profile-visual{min-height:440px}
+  .home-v6 .pf-gallery{grid-template-columns:1fr}
+  .post-card{grid-template-columns:1fr}
+  .post-cover{min-height:72px}
+  .home-v6 .pf-footer{min-height:100svh}
+  .home-v6 .pf-footer-links .pf-btn{flex:1 1 calc(50% - 6px);justify-content:center;text-align:center}
+}

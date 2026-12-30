@@ -11,12 +11,12 @@
 
   const CATEGORIES = ["科技与工程", "商业与产品", "经济与社会", "科学与自然", "人与组织", "文化与历史"];
   const CATEGORY_COLORS = {
-    "科技与工程": "#7ec8f7",
-    "商业与产品": "#ffd166",
-    "经济与社会": "#b6f09c",
-    "科学与自然": "#8fe3c0",
-    "人与组织": "#ffb3a0",
-    "文化与历史": "#cdb6f5"
+    "科技与工程": "#8fc2ff",
+    "商业与产品": "#e6c37c",
+    "经济与社会": "#b9d9ff",
+    "科学与自然": "#dbe7f5",
+    "人与组织": "#a9c6e8",
+    "文化与历史": "#cbb27a"
   };
   const CATEGORY_EN = {
     "科技与工程": "TECH & ENGINEERING",
@@ -31,6 +31,12 @@
   const published = entries.filter(e => e.published === true && e.id && e.title);
   const byCategory = category => published.filter(e => e.category === category);
   const entryHref = entry => "article.html?id=" + encodeURIComponent(entry.id);
+  const entryTime = entry => Date.parse(entry.capturedAt || entry.publishedAt || "") || 0;
+  document.querySelectorAll("[data-site-count]").forEach(node => {
+    node.textContent = node.dataset.siteCount === "categories"
+      ? String(new Set(published.map(e => e.category).filter(Boolean)).size)
+      : String(published.length);
+  });
   const dateText = entry => {
     const when = new Date(entry.capturedAt || entry.publishedAt || "");
     return Number.isNaN(when.getTime()) ? "" :
@@ -79,7 +85,7 @@
     track.append(...buildSet(false), ...buildSet(true));
   }
 
-  /* 个人收藏画廊：30 条 + 分类筛选 */
+  /* 个人收藏画廊：最近精选 + 分类筛选 */
   const gallery = document.getElementById("pf-gallery");
   const filtersBox = document.getElementById("pf-filters");
   const countBox = document.getElementById("pf-gallery-count");
@@ -116,11 +122,12 @@
     function renderGallery(filter) {
       buttons.forEach(button =>
         button.setAttribute("aria-pressed", button.dataset.filter === filter ? "true" : "false"));
-      const list = filter === "全部" ? published : byCategory(filter);
+      const sorted = [...published].sort((a, b) => entryTime(b) - entryTime(a));
+      const list = filter === "全部" ? sorted.slice(0, 12) : byCategory(filter);
       gallery.replaceChildren(...list.map(galleryCard));
       if (countBox) {
         countBox.textContent = filter === "全部"
-          ? "共 " + list.length + " 条公开导读"
+          ? "最近精选 " + list.length + " 条 · 全部 " + published.length + " 条在博客"
           : "「" + filter + "」共 " + list.length + " 条导读";
       }
       observeReveals(gallery.querySelectorAll(".pf-reveal"));

@@ -4,17 +4,31 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#000205">
+  <meta name="description" content="Xavier Lin 的写作与记录：写文章、记日记、做复盘，保存在本机浏览器。">
+  <meta name="robots" content="noindex,follow">
+  <link rel="canonical" href="https://awmd23.xyz/write">
+  <meta property="og:site_name" content="Knowledge">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="写作台 · Knowledge">
+  <meta property="og:description" content="Xavier Lin 的写作与记录：写文章、记日记、做复盘，保存在本机浏览器。">
+  <meta property="og:url" content="https://awmd23.xyz/write">
+  <meta property="og:image" content="https://awmd23.xyz/assets/cosmos-blackhole-wide.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="写作台 · Knowledge">
+  <meta name="twitter:description" content="Xavier Lin 的写作与记录：写文章、记日记、做复盘，保存在本机浏览器。">
+  <meta name="twitter:image" content="https://awmd23.xyz/assets/cosmos-blackhole-wide.svg">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%23000205'/%3E%3Ccircle cx='20' cy='20' r='11' fill='none' stroke='%23dbe7f5' stroke-width='2'/%3E%3Ccircle cx='20' cy='20' r='4.5' fill='%23000205' stroke='%238fc2ff' stroke-width='1.6'/%3E%3Ccircle cx='29' cy='13' r='2' fill='%23e6c37c'/%3E%3C/svg%3E" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <script>if("scrollRestoration" in history)history.scrollRestoration="manual";</script>
   <title>写作台 · Knowledge</title>
-  <meta name="description" content="Xavier Lin 的写作与记录：写文章、记日记、做复盘，保存在本机浏览器，可发布到本机书架。">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%23302747'/%3E%3Ctext x='10' y='29' fill='%23d2b6ff' font-size='26' font-family='sans-serif'%3EK%3C/text%3E%3C/svg%3E">
   <link rel="alternate" type="application/rss+xml" title="Knowledge RSS" href="feed.xml">
   <link rel="preload" as="image" href="assets/cosmos-vortex.svg">
-  <link rel="stylesheet" href="write.css?v=20261230-v15">
-  <link rel="stylesheet" href="fx.css?v=20261230-v15">
-  <link rel="stylesheet" href="cosmos.css?v=20261230-v15">
-  <script defer src="write.js?v=20261230-v15"></script>
-  <script defer src="fx.js?v=20261230-v15"></script>
-  <script defer src="cosmos.js?v=20261230-v15"></script>
+  <link rel="stylesheet" href="write.css?v=20261230-v16">
+  <link rel="stylesheet" href="fx.css?v=20261230-v16">
+  <link rel="stylesheet" href="cosmos.css?v=20261230-v16">
+  <script defer src="write.js?v=20261230-v16"></script>
+  <script defer src="fx.js?v=20261230-v16"></script>
+  <script defer src="cosmos.js?v=20261230-v16"></script>
 </head>
 <body class="write-page theme-vortex">
   <header class="write-top">
@@ -49,7 +63,7 @@
       <div class="write-filters" id="category-filters" role="group" aria-label="按分类筛选"></div>
       <div class="write-list" id="record-list"></div>
       <p class="write-note">内容只保存在当前浏览器。换设备或清缓存前，请导出备份：下方可导出全部 Markdown，工作台「工作流与备份」的 JSON 备份也包含写作记录。</p>
-      <button type="button" class="btn btn-wide" id="export-all">导出全部记录 Markdown</button>
+      <button type="button" class="btn btn-wide" id="export-all" disabled>导出全部记录 Markdown</button>
     </aside>
 
     <section class="write-main" aria-label="写作编辑器">
@@ -68,8 +82,8 @@
 
       <div class="write-toolbar">
         <div class="write-tabs" role="tablist" aria-label="编辑与预览">
-          <button type="button" role="tab" id="tab-edit" aria-selected="true">编辑</button>
-          <button type="button" role="tab" id="tab-split" aria-selected="false">分栏</button>
+          <button type="button" role="tab" id="tab-edit" aria-selected="false">编辑</button>
+          <button type="button" role="tab" id="tab-split" aria-selected="true">分栏</button>
           <button type="button" role="tab" id="tab-preview" aria-selected="false">预览</button>
         </div>
         <span class="write-stats" id="write-stats">0 字 · 约 0 分钟</span>
@@ -86,10 +100,10 @@
       <div class="write-footer">
         <span class="write-publish-state" id="publish-state">草稿</span>
         <div class="write-footer-actions">
-          <button type="button" class="btn" id="copy-record">复制一篇</button>
-          <button type="button" class="btn" id="export-one">导出本篇 Markdown</button>
-          <button type="button" class="btn btn-danger" id="delete-record">删除</button>
-          <button type="button" class="btn btn-primary" id="publish-record">发布到书架</button>
+          <button type="button" class="btn" id="copy-record" disabled>复制一篇</button>
+          <button type="button" class="btn" id="export-one" disabled>导出本篇 Markdown</button>
+          <button type="button" class="btn btn-danger" id="delete-record" disabled>删除</button>
+          <button type="button" class="btn btn-primary" id="publish-record" disabled>发布到书架</button>
         </div>
       </div>
     </section>

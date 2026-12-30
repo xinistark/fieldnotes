@@ -152,7 +152,9 @@
     list: $("record-list"), count: $("record-count"), search: $("record-search"), filters: $("category-filters"),
     title: $("field-title"), category: $("field-category"), tags: $("field-tags"), body: $("field-body"),
     preview: $("write-preview"), panes: $("write-panes"), status: $("save-status"), stats: $("write-stats"),
-    publishState: $("publish-state"), publishBtn: $("publish-record"), toast: $("write-toast")
+    publishState: $("publish-state"), publishBtn: $("publish-record"), toast: $("write-toast"),
+    copyBtn: $("copy-record"), exportOneBtn: $("export-one"), deleteBtn: $("delete-record"),
+    exportAllBtn: $("export-all")
   };
   let records = loadRecords();
   let currentId = null;
@@ -172,6 +174,15 @@
     '<button type="button" class="write-chip' + (c === filterCategory ? " active" : "") +
     '" data-filter="' + esc(c) + '">' + (c || "全部") + "</button>").join("");
 
+  function updateActionState() {
+    const r = current();
+    const hasContent = !!(els.title.value.trim() || els.body.value.trim() || els.tags.value.trim());
+    els.copyBtn.disabled = !hasContent;
+    els.exportOneBtn.disabled = !hasContent;
+    els.deleteBtn.disabled = !r;
+    els.publishBtn.disabled = !hasContent && !(r && r.status === "published");
+    els.exportAllBtn.disabled = !records.some(x => x.title.trim() || x.body.trim());
+  }
   function renderList() {
     const q = els.search.value.trim().toLowerCase();
     const visible = records.filter(r =>
@@ -186,6 +197,7 @@
       esc(r.category) + " · " + todayStr(new Date(r.updatedAt)) + " " + timeStr(r.updatedAt) +
       " · " + wordCount(r.body) + " 字</small></button>").join("")
       : '<div class="write-empty">还没有记录。<br>点「新建记录」或「今日记录」开始写。</div>';
+    updateActionState();
     els.filters.querySelectorAll("[data-filter]").forEach(btn =>
       btn.classList.toggle("active", btn.dataset.filter === filterCategory));
   }
@@ -199,12 +211,14 @@
     els.publishState.textContent = r && r.status === "published" ? "已发布到本机书架" : "草稿";
     els.publishState.classList.toggle("published", !!(r && r.status === "published"));
     els.publishBtn.textContent = r && r.status === "published" ? "撤回为草稿" : "发布到书架";
+    updateActionState();
   }
   function updatePreview() {
     const body = els.body.value;
     els.preview.innerHTML = body.trim() ? renderMarkdown(body)
       : '<p class="preview-empty">预览会出现在这里。</p>';
     els.stats.textContent = wordCount(body) + " 字 · 约 " + readingMinutes(body) + " 分钟";
+    updateActionState();
   }
   function persist(showStatus = true) {
     if (saveRecords(records)) {

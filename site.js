@@ -1,8 +1,8 @@
 (function () {
   "use strict";
   const CATEGORIES = ["科技与工程", "商业与产品", "经济与社会", "科学与自然", "人与组织", "文化与历史"];
-  const COLORS = { "科技与工程": "#7ec8f7", "商业与产品": "#ffd166", "经济与社会": "#b6f09c",
-    "科学与自然": "#8fe3c0", "人与组织": "#ffb3a0", "文化与历史": "#cdb6f5" };
+  const COLORS = { "科技与工程": "#8fc2ff", "商业与产品": "#e6c37c", "经济与社会": "#b9d9ff",
+    "科学与自然": "#dbe7f5", "人与组织": "#a9c6e8", "文化与历史": "#cbb27a" };
   const entries = ((window.FIELDNOTES_DATA || {}).entries || [])
     .filter(e => e.published === true && e.id && e.title);
   const time = e => Date.parse(e.capturedAt || e.publishedAt || "") || 0;
@@ -35,13 +35,13 @@
 
   /* 首页：最新文章 + 侧栏分类/标签 */
   const latest = document.getElementById("latest-posts");
-  if (latest) latest.innerHTML = byDateDesc.slice(0, 6).map(postCard).join("");
+  if (latest) latest.innerHTML = byDateDesc.slice(0, 4).map(postCard).join("");
   const sideCats = document.getElementById("side-categories");
   if (sideCats) sideCats.innerHTML = CATEGORIES.map(c =>
     '<li><a href="blog.html?category=' + encodeURIComponent(c) + '">' + esc(c) +
     "<b>" + entries.filter(e => e.category === c).length + "</b></a></li>").join("");
   const sideTags = document.getElementById("side-tags");
-  if (sideTags) sideTags.innerHTML = tagCounts().slice(0, 14).map(([t, n]) =>
+  if (sideTags) sideTags.innerHTML = tagCounts().slice(0, 10).map(([t, n]) =>
     '<a class="tag-chip" href="blog.html?tag=' + encodeURIComponent(t) + '"># ' + esc(t) + " " + n + "</a>").join("");
 
   /* 博客列表：筛选 / 搜索 / 排序 / 分页 */
@@ -100,11 +100,27 @@
       });
     }
     if (tagBox) {
-      tagBox.innerHTML = '<button type="button" data-tag="">全部标签</button>' +
-        tagCounts().map(([t]) => '<button type="button" data-tag="' + esc(t) + '"># ' + esc(t) + "</button>").join("");
+      const allTags = tagCounts();
+      let tagsExpanded = false;
+      const renderTags = () => {
+        const visible = tagsExpanded ? allTags : allTags.slice(0, 10);
+        const selected = state.tag && !visible.some(([t]) => t === state.tag)
+          ? allTags.filter(([t]) => t === state.tag) : [];
+        tagBox.innerHTML = '<button type="button" data-tag="">全部标签</button>' +
+          [...visible, ...selected].map(([t]) =>
+            '<button type="button" data-tag="' + esc(t) + '"># ' + esc(t) + "</button>").join("") +
+          (allTags.length > 10
+            ? '<button type="button" data-toggle-tags aria-expanded="' + tagsExpanded + '">' +
+              (tagsExpanded ? "收起标签" : "展开全部 " + allTags.length + " 个标签") + "</button>"
+            : "");
+        tagBox.querySelectorAll("button[data-tag]").forEach(b =>
+          b.setAttribute("aria-pressed", b.dataset.tag === state.tag ? "true" : "false"));
+      };
+      renderTags();
       tagBox.addEventListener("click", ev => {
         const b = ev.target.closest("button"); if (!b) return;
-        state.tag = b.dataset.tag; state.page = 1; render();
+        if (b.hasAttribute("data-toggle-tags")) { tagsExpanded = !tagsExpanded; renderTags(); return; }
+        state.tag = b.dataset.tag; state.page = 1; render(); renderTags();
       });
     }
     if (searchInput) searchInput.addEventListener("input", () => {
@@ -134,6 +150,19 @@
     } else {
       const e = byDateDesc[idx];
       document.title = e.title + " · Knowledge";
+      const canonicalUrl = "https://awmd23.xyz/article?id=" + encodeURIComponent(e.id);
+      const setMeta = (selector, value) => {
+        const node = document.querySelector(selector);
+        if (node) node.setAttribute("content", value);
+      };
+      const canonicalNode = document.querySelector('link[rel="canonical"]');
+      if (canonicalNode) canonicalNode.setAttribute("href", canonicalUrl);
+      setMeta('meta[name="description"]', e.summary || "Knowledge 公开阅读导读。");
+      setMeta('meta[property="og:title"]', e.title + " · Knowledge");
+      setMeta('meta[property="og:description"]', e.summary || "Knowledge 公开阅读导读。");
+      setMeta('meta[property="og:url"]', canonicalUrl);
+      setMeta('meta[name="twitter:title"]', e.title + " · Knowledge");
+      setMeta('meta[name="twitter:description"]', e.summary || "Knowledge 公开阅读导读。");
       const newer = byDateDesc[idx - 1], older = byDateDesc[idx + 1];
       const related = entries.filter(x => x.id !== e.id && x.category === e.category)
         .sort((a, b) => (b.tags || []).filter(t => (e.tags || []).includes(t)).length -

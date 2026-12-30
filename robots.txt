@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://awmd23.xyz/sitemap.xml
