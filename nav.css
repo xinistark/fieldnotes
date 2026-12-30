@@ -181,3 +181,21 @@ body.write-page{padding-top:84px}
   .k-nav *, .k-nav *::before, .k-nav *::after{transition:none!important;animation:none!important}
   .k-nav-pane{filter:none;transform:none}
 }
+
+
+/* Owner identity */
+.k-nav-mobile-identity{
+  display:grid;gap:4px;margin-top:16px;padding:16px 10px 4px;
+  border-top:1px solid rgba(219,231,245,.12);
+}
+.k-nav-mobile-identity strong{font-size:17px;color:#fff}
+.k-nav-mobile-identity a{color:var(--nav-gold);text-decoration:none;word-break:break-all}
+.identity-email a{color:#e6c37c;text-decoration:none;word-break:break-all}
+.identity-email a:hover{text-decoration:underline;text-underline-offset:4px}
+.pf-contact-identity{display:grid;gap:6px;margin:18px 0 8px;color:#dbe7f5}
+.pf-contact-identity strong{font-size:20px;color:#fff;letter-spacing:.04em}
+.pf-contact-identity a{color:#e6c37c;text-decoration:none;font-size:clamp(16px,2vw,22px);word-break:break-all}
+.pf-contact-identity a:hover{text-decoration:underline;text-underline-offset:5px}
+.write-owner{margin:14px 0 0;color:#aebdd2;font-size:13px;line-height:1.7}
+.write-owner strong{color:#fff}
+.write-owner a{color:#e6c37c;text-decoration:none;word-break:break-all}

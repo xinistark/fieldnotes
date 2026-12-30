@@ -4,14 +4,14 @@ const CACHE = "knowledge-v19";
 const CORE = [
   "/", "/index.html", "/blog.html", "/article.html", "/works.html", "/about.html",
   "/project.html", "/updates.html", "/workspace.html", "/write.html", "/404.html",
-  "/portfolio.css?v=20261230-v19", "/site.css?v=20261230-v19",
-  "/styles.css?v=20261230-v19", "/write.css?v=20261230-v19",
-  "/fx.css?v=20261230-v19", "/cosmos.css?v=20261230-v19",
-  "/data.js?v=20261230-v19", "/posts.js?v=20261230-v19", "/sources.js?v=20261230-v19",
-  "/portfolio.js?v=20261230-v19", "/site.js?v=20261230-v19", "/app.js?v=20261230-v19",
-  "/project.js?v=20261230-v19", "/write.js?v=20261230-v19", "/publish.js?v=20261230-v19",
-  "/fx.js?v=20261230-v19", "/cosmos.js?v=20261230-v19",
-  "/nav.css?v=20261230-v19", "/nav.js?v=20261230-v19",
+  "/portfolio.css?v=20261230-v19-1", "/site.css?v=20261230-v19-1",
+  "/styles.css?v=20261230-v19-1", "/write.css?v=20261230-v19-1",
+  "/fx.css?v=20261230-v19-1", "/cosmos.css?v=20261230-v19-1",
+  "/data.js?v=20261230-v19-1", "/posts.js?v=20261230-v19-1", "/sources.js?v=20261230-v19-1",
+  "/portfolio.js?v=20261230-v19-1", "/site.js?v=20261230-v19-1", "/app.js?v=20261230-v19-1",
+  "/project.js?v=20261230-v19-1", "/write.js?v=20261230-v19-1", "/publish.js?v=20261230-v19-1",
+  "/fx.js?v=20261230-v19-1", "/cosmos.js?v=20261230-v19-1",
+  "/nav.css?v=20261230-v19-1", "/nav.js?v=20261230-v19-1",
   "/assets/cosmos-blackhole-wide.svg", "/assets/cosmos-vortex-wide.svg",
   "/assets/interface-workspace.svg", "/assets/interface-radar.svg", "/assets/interface-shelf.svg"
 ];
