@@ -140,3 +140,37 @@
 @media (prefers-reduced-motion:reduce){
   .home-v6 .pf-hero,.home-v6 .pf-hero::before,.home-v6 .pf-hero::after{animation:none!important}
 }
+
+
+/* v34 · readable calm ocean hero */
+.home-v6 .k-nav-bar,
+.home-v6 .k-nav.is-scrolled .k-nav-bar,
+.home-v6 .k-nav.is-open .k-nav-bar,
+.home-v6 .k-nav.is-mobile-open .k-nav-bar{
+  background:linear-gradient(180deg,rgba(3,34,52,.62),rgba(3,34,52,.18))!important;
+  border-bottom-color:rgba(255,255,255,.12)!important;
+}
+.home-v6 .k-nav-brand,.home-v6 .k-nav-links button,.home-v6 .k-nav-links a{color:rgba(255,255,255,.92)!important}
+.home-v6 .k-nav-links button:hover,.home-v6 .k-nav-links a:hover{color:#fff!important}
+.home-v6 .k-nav-cta{background:#fff!important;color:#06283d!important}
+.home-v6 .pf-hero{
+  background:
+    linear-gradient(90deg,rgba(2,32,48,.78) 0%,rgba(2,32,48,.52) 38%,rgba(2,32,48,.08) 62%,transparent 78%),
+    linear-gradient(0deg,rgba(2,32,48,.42),transparent 38%),
+    url("assets/ocean-tank.svg") center/cover no-repeat!important;
+}
+.ocean-hero{color:#fff}
+.ocean-eyebrow{color:rgba(255,255,255,.82);text-shadow:0 2px 18px rgba(0,20,35,.55)}
+.ocean-title{color:#fff;text-shadow:0 4px 34px rgba(0,20,35,.62),0 1px 3px rgba(0,20,35,.45)}
+.ocean-bottom p{color:rgba(255,255,255,.90);text-shadow:0 2px 18px rgba(0,20,35,.65)}
+.ocean-primary{background:#fff;color:#06283d!important;box-shadow:0 16px 38px rgba(0,20,35,.28)}
+.ocean-primary:hover{background:#dff7ff}
+.ocean-secondary{color:#fff!important;text-shadow:0 2px 16px rgba(0,20,35,.65)}
+.ocean-scroll{color:rgba(255,255,255,.72)}
+@media (max-width:820px){
+  .home-v6 .pf-hero{
+    background:
+      linear-gradient(180deg,rgba(2,32,48,.72) 0%,rgba(2,32,48,.34) 52%,rgba(2,32,48,.18) 100%),
+      url("assets/ocean-tank.svg") 62% center/cover no-repeat!important;
+  }
+}

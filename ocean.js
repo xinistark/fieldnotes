@@ -19,8 +19,8 @@
 
   const rand = (min, max) => min + Math.random() * (max - min);
   const fish = Array.from({ length: 26 }, (_, i) => ({
-    x: rand(0.54, 0.78),
-    y: rand(0.38, 0.60),
+    x: rand(0.62, 0.82),
+    y: rand(0.40, 0.62),
     size: rand(10, 26),
     speed: rand(0.022, 0.052) * (i % 3 === 0 ? -1 : 1),
     phase: rand(0, Math.PI * 2),
@@ -29,8 +29,8 @@
     alpha: rand(0.58, 0.96)
   }));
   const bubbles = Array.from({ length: 76 }, () => ({
-    x: rand(0.52, 0.80),
-    y: rand(0.36, 0.64),
+    x: rand(0.58, 0.84),
+    y: rand(0.38, 0.66),
     r: rand(0.7, 2.6),
     speed: rand(0.018, 0.050),
     phase: rand(0, Math.PI * 2)
@@ -39,7 +39,7 @@
   function bounds() {
     return width < 820
       ? { left: 0.10, right: 0.88, top: 0.37, bottom: 0.61 }
-      : { left: 0.525, right: 0.795, top: 0.375, bottom: 0.605 };
+      : { left: 0.605, right: 0.825, top: 0.395, bottom: 0.625 };
   }
 
   function resize() {
