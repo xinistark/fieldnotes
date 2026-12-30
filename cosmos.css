@@ -225,3 +225,9 @@ body.cosmos-workspace .card,body.cosmos-workspace .panel,body.cosmos-workspace .
  .cosmos-meteor{display:none!important}
  .cosmos-stars{transform:none!important}
 }
+
+/* v12 minimal hero */
+.home-v6 .pf-hero{padding-top:clamp(150px,24vh,220px)}
+.home-v6 .pf-hero-name{font-size:clamp(64px,13vw,210px);letter-spacing:-.02em}
+.home-v6 .pf-hero-slogan{margin-top:26px;font-size:clamp(26px,3.4vw,44px)}
+.home-v6 .pf-hero-actions{margin-top:38px}
