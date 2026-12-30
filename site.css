@@ -108,3 +108,11 @@ display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between;color:var(--m
 .post-card{grid-template-columns:1fr}.post-cover{min-height:64px}
 .site-nav{gap:12px}.site-nav nav{margin-left:0}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* Loaded only as a source file. Pages use the hashed bundle in /fp/.
+   If this stylesheet is requested without the current theme, keep the ink background. */
+html, body, body.site-page {
+  background: #0b100e;
+  background-image: none;
+  color: #f4efe4;
+}

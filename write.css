@@ -153,3 +153,11 @@ body.write-page{
   html{scroll-behavior:auto}
   .btn,.write-item,.write-toast{transition:none}
 }
+
+/* Loaded only as a source file. Pages use the hashed bundle in /fp/.
+   If this stylesheet is requested without the current theme, keep the ink background. */
+html, body, body.write-page {
+  background: #0b100e;
+  background-image: none;
+  color: #f4efe4;
+}

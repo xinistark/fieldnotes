@@ -101,8 +101,9 @@ npx wrangler d1 create knowledge
 | `assets/landscapes/` | 站点山水风景图。摄影：Dreamy Pixel、Vyacheslav Argenberg，CC BY 4.0 |
 | `functions/` | Pages Functions：登录、同步、留言 |
 | `cloud.js` | 前端同步与留言客户端 |
-| `theme.css` | 统一视觉主题 |
-| `sw.js` | 离线外壳；不缓存 `/api/` |
+| `theme.css` | 统一视觉主题的源文件。页面实际加载 `/fp/` 里按内容哈希命名的合并样式 |
+| `scripts/fingerprint.mjs` | 修改 CSS 或 JS 后运行 `node scripts/fingerprint.mjs`，重新生成哈希文件名并更新页面引用 |
+| `sw.js` | 离线外壳；不缓存 `/api/`。带哈希的 CSS/JS 可长期缓存，HTML 与 `sw.js` 每次重新验证 |
 
 作者：Xavier Lin  
 邮箱：zhangta521597@gmail.com

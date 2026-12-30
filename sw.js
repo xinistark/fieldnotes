@@ -1,53 +1,130 @@
-/* Knowledge v39 offline shell. API responses are never cached. */
-const CACHE = "knowledge-v47";
+/* Knowledge offline shell. API responses are never cached. */
+const CACHE = "knowledge-v48";
+/* fp:start */
 const CORE = [
-  "/", "/index.html", "/blog.html", "/article.html", "/works.html", "/about.html",
-  "/guestbook.html", "/project.html", "/updates.html", "/workspace.html", "/write.html", "/404.html",
-  "/portfolio.css?v=20261230-v41", "/site.css?v=20261230-v41",
-  "/styles.css?v=20261230-v41", "/write.css?v=20261230-v47", "/theme.css?v=20261230-v47",
-  "/nav.css?v=20261230-v41", "/nav.js?v=20261230-v41",
-  "/data.js?v=20261230-v41", "/posts.js?v=20261230-v41", "/sources.js?v=20261230-v41",
-  "/landscapes.js?v=20261230-v47", "/works-data.js?v=20261230-v47", "/portfolio.js?v=20261230-v47", "/site.js?v=20261230-v47",
-  "/app.js?v=20261230-v47", "/project.js?v=20261230-v47",
-  "/publish.js?v=20261230-v47", "/write.js?v=20261230-v47", "/cloud.js?v=20261230-v41", "/site-boot.js?v=20261230-v41",
-  "/hero.js?v=20261230-v41", "/particles.js?v=20261230-v42",
-  "/assets/landscapes/lake-mirror.webp", "/assets/landscapes/forest-path.webp",
-  "/assets/landscapes/river-mist.webp", "/assets/landscapes/peaks-snow.webp",
-  "/assets/og-cover.jpg", "/assets/icon-192.png"
+  "/",
+  "/index.html",
+  "/blog.html",
+  "/article.html",
+  "/works.html",
+  "/about.html",
+  "/guestbook.html",
+  "/project.html",
+  "/updates.html",
+  "/workspace.html",
+  "/write.html",
+  "/404.html",
+  "/fp/home.6e11cf7496.css",
+  "/fp/page.22c16e240d.css",
+  "/fp/write.ee04bf072e.css",
+  "/fp/workspace.7d486d05da.css",
+  "/fp/app.89f43248e7.js",
+  "/fp/cloud.2fd742cd2c.js",
+  "/fp/data.9d4951b009.js",
+  "/fp/hero.1a53abd956.js",
+  "/fp/landscapes.0a48a952eb.js",
+  "/fp/nav.6789f95f34.js",
+  "/fp/particles.73ef708610.js",
+  "/fp/portfolio.df7dcc1abb.js",
+  "/fp/posts.8436fb93c4.js",
+  "/fp/project.e772bee81b.js",
+  "/fp/publish.2907ec73d5.js",
+  "/fp/site-boot.e880f36a55.js",
+  "/fp/site.30bf00a925.js",
+  "/fp/sources.4777975687.js",
+  "/fp/works-data.eab3751681.js",
+  "/fp/write.50c61bf5ca.js",
+  "/assets/landscapes/lake-mirror.webp",
+  "/assets/landscapes/forest-path.webp",
+  "/assets/landscapes/river-mist.webp",
+  "/assets/landscapes/peaks-snow.webp",
+  "/assets/og-cover.jpg",
+  "/assets/icon-192.png"
 ];
+/* fp:end */
+const HASHED = /\/fp\/[^/]+\.[a-f0-9]{10}\.(?:css|js)$/;
+
+function contentType(response) {
+  return (response.headers.get("content-type") || "").toLowerCase();
+}
+
+function cacheable(request, response) {
+  if (!response || !response.ok || response.type === "opaque") return false;
+  const path = new URL(request.url).pathname;
+  const type = contentType(response);
+  if (path.endsWith(".css")) return type.includes("text/css");
+  if (path.endsWith(".js")) return type.includes("javascript") || type.includes("ecmascript");
+  if (request.mode === "navigate" || path.endsWith(".html") || path === "/") return type.includes("text/html");
+  if (path.endsWith(".webp") || path.endsWith(".png") || path.endsWith(".jpg") || path.endsWith(".jpeg") || path.endsWith(".svg")) {
+    return type.startsWith("image/");
+  }
+  if (path.endsWith(".webmanifest")) return type.includes("manifest") || type.includes("json");
+  if (path.endsWith(".xml")) return type.includes("xml") || type.includes("text/");
+  return false;
+}
+
+async function put(request, response) {
+  if (!cacheable(request, response)) return;
+  const cache = await caches.open(CACHE);
+  await cache.put(request, response.clone());
+}
+
 self.addEventListener("install", event => {
-  event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(CORE)).then(() => self.skipWaiting()));
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE);
+    await Promise.all(CORE.map(async url => {
+      const response = await fetch(url, { cache: "reload" });
+      const request = new Request(url);
+      if (cacheable(request, response)) await cache.put(request, response);
+    }));
+    await self.skipWaiting();
+  })());
 });
+
 self.addEventListener("activate", event => {
-  event.waitUntil(caches.keys()
-    .then(keys => Promise.all(keys.filter(key => key !== CACHE).map(key => caches.delete(key))))
-    .then(() => self.clients.claim()));
+  event.waitUntil((async () => {
+    const keys = await caches.keys();
+    await Promise.all(keys.filter(key => key !== CACHE).map(key => caches.delete(key)));
+    await self.clients.claim();
+  })());
 });
+
 self.addEventListener("fetch", event => {
   const request = event.request;
   if (request.method !== "GET") return;
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
   if (url.pathname.startsWith("/api/")) return;
-  const networkFirst = request.mode === "navigate" ||
-    /\.(?:html|xml|webmanifest)$/.test(url.pathname) ||
-    /(?:data|posts|sources|works-data)\.js$/.test(url.pathname);
-  if (networkFirst) {
-    event.respondWith(fetch(request).then(response => {
-      const copy = response.clone();
-      caches.open(CACHE).then(cache => cache.put(request, copy));
-      return response;
-    }).catch(async () => (await caches.match(request)) || caches.match("/404.html")));
+
+  if (HASHED.test(url.pathname)) {
+    event.respondWith((async () => {
+      const cached = await caches.match(request);
+      if (cached && cacheable(request, cached)) return cached;
+      try {
+        const response = await fetch(request);
+        await put(request, response);
+        return response;
+      } catch (error) {
+        if (cached) return cached;
+        throw error;
+      }
+    })());
     return;
   }
-  event.respondWith(caches.match(request).then(cached => {
-    const network = fetch(request).then(response => {
-      if (response.ok) {
-        const copy = response.clone();
-        caches.open(CACHE).then(cache => cache.put(request, copy));
-      }
+
+  event.respondWith((async () => {
+    try {
+      const response = await fetch(request);
+      await put(request, response);
       return response;
-    }).catch(() => cached);
-    return cached || network;
-  }));
+    } catch (error) {
+      const cached = await caches.match(request);
+      if (cached && cacheable(request, cached)) return cached;
+      if (request.mode === "navigate") {
+        const fallback = await caches.match("/404.html");
+        if (fallback) return fallback;
+      }
+      throw error;
+    }
+  })());
 });

@@ -1,0 +1,26 @@
+{
+  "bundles": {
+    "home": "/fp/home.6e11cf7496.css",
+    "page": "/fp/page.22c16e240d.css",
+    "write": "/fp/write.ee04bf072e.css",
+    "workspace": "/fp/workspace.7d486d05da.css"
+  },
+  "scripts": {
+    "app.js": "/fp/app.89f43248e7.js",
+    "cloud.js": "/fp/cloud.2fd742cd2c.js",
+    "data.js": "/fp/data.9d4951b009.js",
+    "hero.js": "/fp/hero.1a53abd956.js",
+    "landscapes.js": "/fp/landscapes.0a48a952eb.js",
+    "nav.js": "/fp/nav.6789f95f34.js",
+    "particles.js": "/fp/particles.73ef708610.js",
+    "portfolio.js": "/fp/portfolio.df7dcc1abb.js",
+    "posts.js": "/fp/posts.8436fb93c4.js",
+    "project.js": "/fp/project.e772bee81b.js",
+    "publish.js": "/fp/publish.2907ec73d5.js",
+    "site-boot.js": "/fp/site-boot.e880f36a55.js",
+    "site.js": "/fp/site.30bf00a925.js",
+    "sources.js": "/fp/sources.4777975687.js",
+    "works-data.js": "/fp/works-data.eab3751681.js",
+    "write.js": "/fp/write.50c61bf5ca.js"
+  }
+}

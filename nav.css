@@ -210,3 +210,10 @@ body.write-page{padding-top:84px}
   overflow-y: auto;
   overscroll-behavior: contain;
 }
+
+/* Loaded only as a source file. Pages use the hashed bundle in /fp/.
+   If this stylesheet is requested without the current theme, keep the ink background. */
+html, body { background-color: #0b100e; color: #f4efe4; }
+.k-nav .k-nav-cta, .k-nav .k-nav-cta span, .k-nav-mobile-cta {
+  color: #1c1710; background: #d4b483; box-shadow: none;
+}

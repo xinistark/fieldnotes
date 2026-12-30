@@ -15,7 +15,18 @@
   });
 
   if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
-    addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(() => {}), { once: true });
+    addEventListener("load", () => {
+      const hadController = Boolean(navigator.serviceWorker.controller);
+      let refreshing = false;
+      navigator.serviceWorker.addEventListener("controllerchange", () => {
+        if (!hadController || refreshing) return;
+        refreshing = true;
+        location.reload();
+      });
+      navigator.serviceWorker.register("/sw.js", { updateViaCache: "none" }).then(registration => {
+        registration.update().catch(() => {});
+      }).catch(() => {});
+    }, { once: true });
   }
 
   const loader = document.querySelector(".site-loader");

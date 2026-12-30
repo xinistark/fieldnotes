@@ -727,3 +727,11 @@ body.home-v6 {
   .home-v6 .pf-btn:hover, .home-v6 .pf-work-card:hover,
   .home-v6 .pf-gallery-card:hover, .home-v6 .pf-metric:hover { transform: none; }
 }
+
+/* Loaded only as a source file. Pages use the hashed bundle in /fp/.
+   If this stylesheet is requested without the current theme, keep the ink background. */
+html, body, body.home-v6, body.project-page {
+  background: #0b100e;
+  background-image: none;
+  color: #f4efe4;
+}
