@@ -32,7 +32,7 @@
     document.body.prepend(el);
     return { el: el, depth: cfg.depth, scroll: cfg.scroll };
   });
-  window.KNOWLEDGE_COSMOS = { starLayers: starLayers.length, theme: "image-cosmos-v18" };
+  window.KNOWLEDGE_COSMOS = { starLayers: starLayers.length, theme: "image-cosmos-v19" };
 
   document.querySelectorAll("[data-copy-email]").forEach(function (button) {
     button.addEventListener("click", async function () {
@@ -77,7 +77,7 @@
 })();
 
 
-/* v18 offline shell; registration failures never block reading. */
+/* v19 offline shell; registration failures never block reading. */
 if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
   window.addEventListener("load", function () {
     navigator.serviceWorker.register("sw.js").catch(function () {});
