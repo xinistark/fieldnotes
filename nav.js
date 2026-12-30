@@ -13,7 +13,7 @@
   const burger = nav.querySelector(".k-nav-burger");
   const mobile = nav.querySelector(".k-nav-mobile");
   const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
-  const widths = { explore: 900, projects: 1020, shelves: 820 };
+  const widths = { explore: 980, projects: 1020, shelves: 820 };
 
   let active = "";
   let pinned = false;
