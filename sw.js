@@ -1,16 +1,16 @@
-/* Knowledge v36 offline shell.
+/* Knowledge v37 offline shell.
    HTML/data: network first. Versioned assets/images: stale while revalidate. */
-const CACHE = "knowledge-v36";
+const CACHE = "knowledge-v37";
 const CORE = [
   "/", "/index.html", "/blog.html", "/article.html", "/works.html", "/about.html",
   "/project.html", "/updates.html", "/workspace.html", "/write.html", "/404.html",
-  "/portfolio.css?v=20261230-v36", "/site.css?v=20261230-v36",
-  "/styles.css?v=20261230-v36", "/write.css?v=20261230-v36", "/cosmos.css?v=20261230-v36",
-  "/data.js?v=20261230-v36", "/posts.js?v=20261230-v36", "/sources.js?v=20261230-v36",
-  "/portfolio.js?v=20261230-v36", "/site.js?v=20261230-v36", "/app.js?v=20261230-v36",
-  "/project.js?v=20261230-v36", "/write.js?v=20261230-v36", "/publish.js?v=20261230-v36",
-  "/nav.css?v=20261230-v36", "/nav.js?v=20261230-v36",
-  "/lab.css?v=20261230-v36", "/lab.js?v=20261230-v36", "/nature.css?v=20261230-v36", "/perf.css?v=20261230-v36", "/observatory.css?v=20261230-v36", "/apple.css?v=20261230-v36", "/ocean.css?v=20261230-v36", "/ocean.js?v=20261230-v36", "/motion.css?v=20261230-v36", "/motion.js?v=20261230-v36", "/assets/deep-sea.svg",
+  "/portfolio.css?v=20261230-v37", "/site.css?v=20261230-v37",
+  "/styles.css?v=20261230-v37", "/write.css?v=20261230-v37", "/cosmos.css?v=20261230-v37",
+  "/data.js?v=20261230-v37", "/posts.js?v=20261230-v37", "/sources.js?v=20261230-v37",
+  "/portfolio.js?v=20261230-v37", "/site.js?v=20261230-v37", "/app.js?v=20261230-v37",
+  "/project.js?v=20261230-v37", "/write.js?v=20261230-v37", "/publish.js?v=20261230-v37",
+  "/nav.css?v=20261230-v37", "/nav.js?v=20261230-v37",
+  "/lab.css?v=20261230-v37", "/lab.js?v=20261230-v37", "/nature.css?v=20261230-v37", "/perf.css?v=20261230-v37", "/observatory.css?v=20261230-v37", "/apple.css?v=20261230-v37", "/ocean.css?v=20261230-v37", "/ocean.js?v=20261230-v37", "/motion.css?v=20261230-v37", "/motion.js?v=20261230-v37", "/theme.css?v=20261230-v37", "/assets/deep-sea.svg",
   "/assets/nature-ridge.svg", "/assets/nature-forest.svg", "/assets/nature-lake.svg",
   "/assets/interface-workspace.svg", "/assets/interface-radar.svg", "/assets/interface-shelf.svg"
 ];
