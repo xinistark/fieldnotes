@@ -185,9 +185,27 @@
           collections, reviews: { ...imported.reviews, ...planning.reviews } };
         if (!savePlanning(merged)) { render(); return; }
       }
+      let writingMerged = 0;
+      if (personal && !Array.isArray(backup) && Array.isArray(backup.writing)) {
+        try {
+          const key = "knowledge-writing-records-v1";
+          const existing = JSON.parse(localStorage.getItem(key) || "[]");
+          const byId = new Map((Array.isArray(existing) ? existing : []).map(r => [String(r.id), r]));
+          for (const row of backup.writing.slice(0, 5000)) {
+            if (!row || typeof row !== "object" || typeof row.id !== "string" || !row.id) continue;
+            const prev = byId.get(row.id);
+            if (!prev || (Number(row.updatedAt) || 0) > (Number(prev.updatedAt) || 0)) {
+              byId.set(row.id, row); writingMerged++;
+            }
+          }
+          localStorage.setItem(key, JSON.stringify([...byId.values()]
+            .sort((a, b) => (Number(b.updatedAt) || 0) - (Number(a.updatedAt) || 0))));
+        } catch (_) { /* Writing records are optional in a backup. */ }
+      }
       if (modal.open) modal.close();
       render();
-      toast("备份合并完成，新增 " + added + "，恢复 " + restored + "，跳过 " + skipped);
+      toast("备份合并完成，新增 " + added + "，恢复 " + restored + "，跳过 " + skipped +
+        (writingMerged ? "，写作记录 " + writingMerged : ""));
     } catch (_) { toast("无法读取备份，请选择有效的 JSON 备份文件。"); }
   }
   const cats = window.FIELDNOTES_DOMAINS || ["科技与工程", "商业与产品", "经济与社会", "科学与自然", "人与组织", "文化与历史"];
@@ -881,7 +899,9 @@
       if (location.hash === hash) render(); else location.hash = hash;
     }
     else if (el.hasAttribute("data-backup")) {
-      const backup = personal ? { version: 3, entries, tools: planning } : entries;
+      let writing = [];
+      try { writing = JSON.parse(localStorage.getItem("knowledge-writing-records-v1") || "[]"); } catch (_) { writing = []; }
+      const backup = personal ? { version: 4, entries, tools: planning, writing: Array.isArray(writing) ? writing : [] } : entries;
       const blob = new Blob([JSON.stringify(backup, null, 2)], { type: "application/json" });
       const url = URL.createObjectURL(blob);
       const link = document.createElement("a");

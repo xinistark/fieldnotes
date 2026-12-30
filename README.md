@@ -12,6 +12,7 @@ Xavier Lin 的个人知识库书架，部署到 awmd23.xyz。纯静态站点，�
 | `works.html` | 作品页（三大作品 + 六大主题书架） |
 | `about.html` | 关于页（个人卡、能力标签、建站路径、联系方式） |
 | `site.css` / `site.js` | 博客站版式与逻辑（列表、详情、留言、侧栏） |
+| `write.html` + `write.css` / `write.js` | 写作台（Markdown 编辑/预览、自动保存草稿、我的记录、今日记录、发布到本机书架、Markdown 导出；记录存浏览器 localStorage，JSON 备份包含写作记录） |
 | `workspace.html` | 知识工作台（概览 / 情报雷达 / 知识收藏 / 标签索引 / 订阅目录） |
 | `project.html` + `project.js` | 作品详情页（`?work=workspace|radar|shelf`） |
 | `updates.html` | 更新记录 |
@@ -38,7 +39,7 @@ python3 -m http.server 8000
 
 - Cloudflare Pages：连接 Git 仓库或直接上传本目录，构建命令留空，输出目录为仓库根目录。
 - 自定义域名 `awmd23.xyz` 在 Cloudflare 控制台绑定到该 Pages 项目。
-- 更新内容后重新部署即可；HTML 引用的 CSS/JS 带版本号参数（如 `app.js?v=20261230-v10`），改动脚本后记得同步提升版本号以刷新缓存。
+- 更新内容后重新部署即可；HTML 引用的 CSS/JS 带版本号参数（如 `app.js?v=20261230-v13`），改动脚本后记得同步提升版本号以刷新缓存。
 
 ## 内容维护
 
@@ -76,3 +77,11 @@ python3 -m http.server 8000
 - 作品 `works.html` → 详情 `project.html?work=...`；关于 `about.html`。
 - 后台即本机工作区 `workspace.html?workspace=personal#overview`，功能见下。
 - 旧链接兼容：`workspace.html#entry=guide-xx`、`project.html?work=...`、首页 `#collection` 等锚点仍有效。
+
+## 写作台（我的记录）
+
+- 入口：全站导航「写作」，或工作台侧边栏「写作台」。
+- 在 `write.html` 写文章/日记/复盘：标题、分类（六大分类 + 随记）、标签、正文 Markdown，编辑/分栏/预览切换，输入自动保存到当前浏览器（刷新不丢失）。
+- 「今日记录」按日期建一篇日记模板；左侧列表可搜索、按分类筛选，支持新建、复制、删除。
+- 「发布到书架」把记录写入本机工作区条目，在工作台「我的书架 / 我的笔记」可见，可撤回为草稿。
+- 导出：单篇或全部记录导出 Markdown；工作台「工作流与备份」的 JSON 导出/导入也包含写作记录。内容只在本机，换设备前务必导出。

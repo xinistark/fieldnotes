@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#05060f">
+  <title>写作台 · Knowledge</title>
+  <meta name="description" content="Xavier Lin 的写作与记录：写文章、记日记、做复盘，保存在本机浏览器，可发布到本机书架。">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%23302747'/%3E%3Ctext x='10' y='29' fill='%23d2b6ff' font-size='26' font-family='sans-serif'%3EK%3C/text%3E%3C/svg%3E">
+  <link rel="alternate" type="application/rss+xml" title="Knowledge RSS" href="feed.xml">
+  <link rel="stylesheet" href="write.css?v=20261230-v13">
+  <link rel="stylesheet" href="fx.css?v=20261230-v13">
+  <link rel="stylesheet" href="cosmos.css?v=20261230-v13">
+  <script defer src="write.js?v=20261230-v13"></script>
+  <script defer src="fx.js?v=20261230-v13"></script>
+  <script defer src="cosmos.js?v=20261230-v13"></script>
+</head>
+<body class="write-page">
+  <header class="write-top">
+    <a class="write-brand" href="index.html" aria-label="Knowledge 首页"><span class="write-mark">K</span>knowledge</a>
+    <nav class="write-nav" aria-label="网站导航">
+      <a href="index.html">首页</a>
+      <a href="blog.html">博客</a>
+      <a href="works.html">作品</a>
+      <a href="about.html">关于</a>
+      <a href="write.html" aria-current="page">写作</a>
+    </nav>
+    <a class="write-workspace" href="workspace.html?workspace=personal#overview">进入工作台 ↗</a>
+  </header>
+
+  <main class="write-layout">
+    <aside class="write-side" aria-label="我的记录">
+      <div class="write-side-head">
+        <div>
+          <p class="write-kicker">MY RECORDS</p>
+          <h1>我的记录</h1>
+        </div>
+        <span class="write-count" id="record-count">0 篇</span>
+      </div>
+      <div class="write-actions">
+        <button type="button" class="btn btn-primary" id="new-record">＋ 新建记录</button>
+        <button type="button" class="btn" id="today-record">今日记录</button>
+      </div>
+      <label class="write-search">
+        <span class="sr-only">搜索记录</span>
+        <input id="record-search" type="search" placeholder="搜索标题、正文、标签…" autocomplete="off">
+      </label>
+      <div class="write-filters" id="category-filters" role="group" aria-label="按分类筛选"></div>
+      <div class="write-list" id="record-list"></div>
+      <p class="write-note">内容只保存在当前浏览器。换设备或清缓存前，请导出备份：下方可导出全部 Markdown，工作台「工作流与备份」的 JSON 备份也包含写作记录。</p>
+      <button type="button" class="btn btn-wide" id="export-all">导出全部记录 Markdown</button>
+    </aside>
+
+    <section class="write-main" aria-label="写作编辑器">
+      <div class="write-meta">
+        <input id="field-title" class="write-title" type="text" placeholder="标题" maxlength="160" autocomplete="off">
+        <div class="write-meta-row">
+          <label>分类
+            <select id="field-category"></select>
+          </label>
+          <label class="write-tags-label">标签
+            <input id="field-tags" type="text" placeholder="用逗号分隔，如 阅读， 复盘" autocomplete="off">
+          </label>
+          <span class="write-status" id="save-status" role="status">尚未保存</span>
+        </div>
+      </div>
+
+      <div class="write-toolbar">
+        <div class="write-tabs" role="tablist" aria-label="编辑与预览">
+          <button type="button" role="tab" id="tab-edit" aria-selected="true">编辑</button>
+          <button type="button" role="tab" id="tab-split" aria-selected="false">分栏</button>
+          <button type="button" role="tab" id="tab-preview" aria-selected="false">预览</button>
+        </div>
+        <span class="write-stats" id="write-stats">0 字 · 约 0 分钟</span>
+      </div>
+
+      <div class="write-panes mode-split" id="write-panes">
+        <label class="write-editor-wrap">
+          <span class="sr-only">正文，支持 Markdown</span>
+          <textarea id="field-body" placeholder="开始写吧。支持 Markdown：# 标题、**加粗**、- 列表、> 引用、[链接](https://example.com)"></textarea>
+        </label>
+        <article class="write-preview" id="write-preview" aria-label="预览"></article>
+      </div>
+
+      <div class="write-footer">
+        <span class="write-publish-state" id="publish-state">草稿</span>
+        <div class="write-footer-actions">
+          <button type="button" class="btn" id="copy-record">复制一篇</button>
+          <button type="button" class="btn" id="export-one">导出本篇 Markdown</button>
+          <button type="button" class="btn btn-danger" id="delete-record">删除</button>
+          <button type="button" class="btn btn-primary" id="publish-record">发布到书架</button>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div class="write-toast" id="write-toast" role="status" aria-live="polite"></div>
+</body>
+</html>
