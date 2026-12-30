@@ -1,9 +1,9 @@
 {
   "bundles": {
-    "home": "/fp/home.50281b80d3.css",
-    "page": "/fp/page.28473da49b.css",
-    "write": "/fp/write.6fdd4fa16d.css",
-    "workspace": "/fp/workspace.63f266f068.css"
+    "home": "/fp/home.9e0db27877.css",
+    "page": "/fp/page.ed2db77a14.css",
+    "write": "/fp/write.86af59d92f.css",
+    "workspace": "/fp/workspace.c0435808ef.css"
   },
   "scripts": {
     "app.js": "/fp/app.89f43248e7.js",
