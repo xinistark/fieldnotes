@@ -232,3 +232,21 @@
 @media (prefers-reduced-motion:reduce){
   .home-v6 .pf-hero.deep-sea-hero,.contact-card::after{animation:none!important}
 }
+
+
+/* v36 · direct user image in hero */
+.home-v6 .pf-hero.deep-sea-hero{
+  position:relative;overflow:hidden;background:#021826!important;animation:none!important;
+}
+.deep-sea-img{
+  position:absolute;inset:0;width:100%;height:100%;display:block;
+  object-fit:cover;object-position:center 42%;
+  animation:deep-sea-img-breathe 22s ease-in-out infinite alternate;
+}
+@keyframes deep-sea-img-breathe{
+  from{transform:scale(1.02) translateY(0)}
+  to{transform:scale(1.07) translateY(-1.2%)}
+}
+.home-v6 .pf-hero.deep-sea-hero::before,
+.home-v6 .pf-hero.deep-sea-hero::after{content:none!important;display:none!important}
+@media (prefers-reduced-motion:reduce){.deep-sea-img{animation:none!important}}
