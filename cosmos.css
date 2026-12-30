@@ -1,0 +1,227 @@
+/* Knowledge v10 宇宙空间主题：深空星云 / 三层星空视差 / 行星光环 / 星座
+   全部素材自生成（CSS 渐变、SVG、Canvas），不复制/热链任何图片。
+   灵感来自 Pinterest 天文宇宙图的主流感觉：深空蓝紫粉星云、银河带、行星光环、星座连线。 */
+
+:root{
+  --cosmos-deep:#05060f; --cosmos-ink:#eef2ff; --cosmos-dim:#aebadd;
+  --cosmos-blue:#5ea8ff; --cosmos-violet:#9a6bff; --cosmos-pink:#ff7ad9;
+  --cosmos-cyan:#54e0d8; --cosmos-gold:#ffd98a;
+}
+html{background:var(--cosmos-deep)}
+body{background:var(--cosmos-deep)!important;color:var(--cosmos-ink)}
+
+/* ---------- 1. 深空背景系统：星云层 + 银河带 ---------- */
+.cosmos-nebula{position:fixed;inset:-18vmax;z-index:0;pointer-events:none;opacity:.9;
+background:
+ radial-gradient(46vmax 32vmax at 16% 18%,rgba(64,90,220,.34),transparent 64%),
+ radial-gradient(40vmax 30vmax at 86% 12%,rgba(154,107,255,.30),transparent 64%),
+ radial-gradient(38vmax 28vmax at 72% 84%,rgba(255,122,217,.16),transparent 64%),
+ radial-gradient(44vmax 30vmax at 24% 88%,rgba(84,224,216,.14),transparent 64%),
+ radial-gradient(26vmax 20vmax at 52% 46%,rgba(255,217,138,.07),transparent 64%);
+filter:blur(34px) saturate(1.2);animation:cosmos-nebula-drift 44s ease-in-out infinite alternate}
+@keyframes cosmos-nebula-drift{
+ 0%{transform:translate3d(-1.5%,-1%,0) rotate(0deg) scale(1)}
+ 50%{transform:translate3d(1.5%,1.5%,0) rotate(2.5deg) scale(1.05)}
+ 100%{transform:translate3d(-1%,2.5%,0) rotate(-2deg) scale(1.02)}}
+.cosmos-milkyway{position:fixed;left:-30vw;top:6vh;width:160vw;height:34vh;z-index:0;
+pointer-events:none;transform:rotate(-16deg);opacity:.5;filter:blur(6px);
+background:linear-gradient(180deg,transparent 0%,rgba(120,150,255,.10) 30%,
+ rgba(220,228,255,.22) 48%,rgba(255,190,230,.16) 56%,rgba(120,150,255,.08) 72%,transparent 100%)}
+.cosmos-milkyway::after{content:"";position:absolute;inset:18% 0;
+background:
+ radial-gradient(1.5px 1.5px at 12% 40%,#fff,transparent 60%),
+ radial-gradient(1px 1px at 28% 62%,#cfe0ff,transparent 60%),
+ radial-gradient(2px 2px at 44% 36%,#fff,transparent 60%),
+ radial-gradient(1px 1px at 58% 58%,#ffd9f2,transparent 60%),
+ radial-gradient(1.5px 1.5px at 71% 42%,#fff,transparent 60%),
+ radial-gradient(1px 1px at 84% 60%,#cfe0ff,transparent 60%),
+ radial-gradient(2px 2px at 93% 38%,#fff,transparent 60%)}
+body.cosmos-workspace .cosmos-nebula{opacity:.45}
+body.cosmos-workspace .cosmos-milkyway{opacity:.22}
+
+/* ---------- 2. 三层星空视差 + 流星 ---------- */
+.cosmos-stars{position:fixed;inset:-6vh -4vw;z-index:0;pointer-events:none;will-change:transform}
+.cosmos-stars i{position:absolute;border-radius:50%;background:#fff;
+animation:cosmos-twinkle var(--tw,3s) ease-in-out infinite;animation-delay:var(--td,0s)}
+.cosmos-stars-far i{width:1.5px;height:1.5px;opacity:.45;box-shadow:0 0 4px rgba(190,210,255,.8)}
+.cosmos-stars-mid i{width:2.5px;height:2.5px;opacity:.75;box-shadow:0 0 7px rgba(190,210,255,.95)}
+.cosmos-stars-near i{width:3.5px;height:3.5px;opacity:1;
+box-shadow:0 0 10px #fff,0 0 22px rgba(150,180,255,.8)}
+@keyframes cosmos-twinkle{0%,100%{opacity:var(--o,.6);transform:scale(.75)}
+50%{opacity:1;transform:scale(1.3)}}
+.cosmos-meteor{position:fixed;z-index:1;width:130px;height:2px;border-radius:2px;pointer-events:none;
+background:linear-gradient(90deg,#fff,rgba(150,190,255,.55),transparent);
+transform:rotate(-32deg);opacity:0;filter:drop-shadow(0 0 6px rgba(190,215,255,.9))}
+.cosmos-meteor.cosmos-fly{animation:cosmos-meteor-fly 1.15s ease-out forwards}
+@keyframes cosmos-meteor-fly{0%{opacity:0;translate:0 0}12%{opacity:1}
+100%{opacity:0;translate:-46vw 30vh}}
+
+/* ---------- Hero 深空化（覆盖天空蓝） ---------- */
+.home-v6 .pf-hero{
+ background:
+  radial-gradient(900px 520px at 86% 8%,rgba(154,107,255,.34),transparent 62%),
+  radial-gradient(760px 460px at 8% 92%,rgba(64,120,255,.28),transparent 62%),
+  linear-gradient(180deg,#070818 0%,#0a0d26 46%,#05060f 100%)!important;
+ color:var(--cosmos-ink)}
+.home-v6 .pf-cloud{display:none!important}
+.home-v6 .pf-hero-name{color:#f6f8ff;text-shadow:0 0 34px rgba(120,160,255,.35),0 6px 44px rgba(0,0,0,.55)}
+.home-v6 .pf-hero-name-sub{-webkit-text-stroke:2.5px rgba(190,205,255,.62)}
+.home-v6 .pf-signature{color:#cdb6f5;text-shadow:0 0 18px rgba(154,107,255,.55)}
+.home-v6 .pf-hero-desc{color:#c3cdf2}
+.home-v6 .pf-hero-local{color:#c3cdf2}
+.home-v6 .pf-pill{background:linear-gradient(120deg,var(--cosmos-gold),#ffb3a0);color:#23103a;
+box-shadow:0 0 22px rgba(255,190,120,.35)}
+.home-v6 .pf-pill-ghost{background:rgba(16,20,48,.55);border:1px solid rgba(170,190,255,.4);color:#dbe4ff}
+.home-v6 .pf-btn-dark{background:linear-gradient(120deg,#2b3a8f,#6d3fd4);color:#fff;
+box-shadow:0 14px 36px rgba(90,80,230,.45),0 0 24px rgba(154,107,255,.35)}
+.home-v6 .pf-btn-dark:hover{background:linear-gradient(120deg,#3548ad,#7d4ce8)}
+.home-v6 .pf-btn-light{background:rgba(14,18,44,.62);color:#e6ecff;border:1px solid rgba(170,190,255,.38);
+backdrop-filter:blur(8px)}
+.home-v6 .pf-btn-light:hover{background:rgba(24,30,66,.8)}
+.home-v6 .pf-hero-slogan{background:linear-gradient(100deg,#ffffff 14%,#a9c6ff 36%,#ff9ae2 52%,#8ff2e6 68%,#ffffff 86%);
+background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+.home-v6 .pf-hero-art{opacity:.92;filter:drop-shadow(0 22px 34px rgba(0,0,0,.55))}
+.fx-scroll-hint{color:#dbe4ff}
+.fx-scroll-hint i{border-color:rgba(200,215,255,.6)}
+.fx-scroll-hint i::after{background:#dbe4ff}
+.fx-orb-a{background:radial-gradient(circle at 32% 30%,rgba(255,255,255,.95),rgba(154,107,255,.5) 44%,rgba(84,224,216,.1) 74%,transparent)}
+.fx-orb-b{background:radial-gradient(circle at 32% 30%,rgba(255,255,255,.9),rgba(255,122,217,.45) 46%,rgba(94,168,255,.1) 74%,transparent)}
+
+/* ---------- 3. Hero 行星系统 ---------- */
+.cosmos-planet-system{position:absolute;right:clamp(-70px,2vw,30px);top:9%;z-index:1;
+width:clamp(300px,38vw,560px);aspect-ratio:1;pointer-events:none;will-change:transform}
+.cosmos-orbit-ring{position:absolute;inset:6% -8%;border:1.5px dashed rgba(170,195,255,.4);
+border-radius:50%;transform:rotate(-16deg) scaleY(.42)}
+.cosmos-orbit-ring-b{inset:-2% -16%;border-color:rgba(255,170,225,.26);transform:rotate(-16deg) scaleY(.38)}
+.cosmos-planet{position:absolute;left:50%;top:50%;width:56%;aspect-ratio:1;border-radius:50%;
+transform:translate(-50%,-50%);
+background:
+ radial-gradient(circle at 30% 26%,rgba(255,255,255,.95),rgba(255,255,255,0) 34%),
+ radial-gradient(circle at 68% 78%,rgba(5,6,20,.88),rgba(5,6,20,0) 58%),
+ linear-gradient(135deg,#8fd8ff 0%,#5ea8ff 26%,#7a5cff 52%,#c65df0 74%,#ff7ad9 100%);
+box-shadow:inset -34px -26px 64px rgba(3,4,18,.72),inset 16px 14px 38px rgba(255,255,255,.28),
+ 0 0 64px rgba(120,140,255,.5),0 0 140px rgba(198,93,240,.32);
+animation:cosmos-planet-breathe 9s ease-in-out infinite}
+.cosmos-planet::before{content:"";position:absolute;inset:0;border-radius:50%;opacity:.5;
+background:repeating-linear-gradient(168deg,transparent 0 16px,rgba(255,255,255,.13) 16px 22px,transparent 22px 40px);
+animation:cosmos-planet-spin 36s linear infinite}
+.cosmos-planet::after{content:"";position:absolute;inset:-4.5%;border-radius:50%;
+border:2px solid rgba(170,220,255,.34);filter:blur(1px)}
+@keyframes cosmos-planet-breathe{0%,100%{filter:brightness(1)}50%{filter:brightness(1.13)}}
+@keyframes cosmos-planet-spin{from{background-position:0 0}to{background-position:180px 0}}
+.cosmos-planet-ring{position:absolute;left:50%;top:50%;width:118%;height:34%;
+transform:translate(-50%,-50%) rotate(-16deg);border-radius:50%;
+background:radial-gradient(ellipse at center,transparent 56%,rgba(190,220,255,.10) 62%,
+ rgba(255,205,240,.5) 70%,rgba(150,180,255,.22) 78%,transparent 86%);
+filter:blur(.4px)}
+.cosmos-moon{position:absolute;width:7.5%;aspect-ratio:1;border-radius:50%;
+background:radial-gradient(circle at 32% 30%,#fff,#b9c6e8 52%,#5d6b96);
+box-shadow:0 0 18px rgba(200,220,255,.8);
+offset-path:path("M 30 210 A 240 96 -16 1 1 470 210 A 240 96 -16 1 1 30 210");
+animation:cosmos-moon-orbit 18s linear infinite}
+@keyframes cosmos-moon-orbit{from{offset-distance:0%}to{offset-distance:100%}}
+.cosmos-satellite{position:absolute;right:8%;top:16%;width:9px;height:9px;border-radius:50%;
+background:var(--cosmos-gold);box-shadow:0 0 14px var(--cosmos-gold),0 0 34px rgba(255,217,138,.6);
+animation:cosmos-twinkle 2.4s ease-in-out infinite}
+
+/* ---------- 4. 星座连线 ---------- */
+.cosmos-constellation{position:absolute;z-index:1;pointer-events:none;opacity:.92}
+.cosmos-constellation-hero{left:2%;top:15%;width:clamp(190px,22vw,320px)}
+.cosmos-constellation-about{right:1%;top:6px;width:clamp(180px,20vw,300px);opacity:.75}
+.cosmos-constellation line{stroke:rgba(170,200,255,.55);stroke-width:1.2;
+filter:drop-shadow(0 0 4px rgba(140,180,255,.8))}
+.cosmos-constellation circle{fill:#fff;filter:drop-shadow(0 0 6px #bcd4ff);
+animation:cosmos-twinkle 3.2s ease-in-out infinite}
+.cosmos-constellation text{fill:rgba(205,220,255,.85);font-size:11px;letter-spacing:.24em}
+
+/* ---------- 5. 空间卡片 / 深色段 ---------- */
+.home-v6 .pf-dark{
+ background:
+  radial-gradient(rgba(170,200,255,.15) 1.2px,transparent 1.3px) 0 0/30px 30px,
+  radial-gradient(900px 480px at 90% -6%,rgba(110,80,230,.24),transparent 62%),
+  radial-gradient(760px 420px at -8% 108%,rgba(255,122,217,.13),transparent 62%),
+  linear-gradient(180deg,rgba(8,10,28,.88),rgba(5,6,15,.94) 32%,rgba(5,6,15,.94))!important}
+.post-card,.pf-work-card,.pf-gallery-card,.shelf-card,.side-card,.bento-card,.pf-metric{
+ background:linear-gradient(158deg,rgba(38,44,96,.58),rgba(12,14,38,.72))!important;
+ border:1px solid rgba(170,195,255,.22)!important;
+ box-shadow:0 18px 44px rgba(0,0,0,.48),inset 0 1px 0 rgba(255,255,255,.09);
+ backdrop-filter:blur(10px)}
+.post-card:hover,.pf-work-card:hover,.pf-gallery-card:hover,.shelf-card:hover,.bento-card:hover{
+ box-shadow:0 30px 70px rgba(0,0,0,.6),0 0 34px rgba(120,140,255,.28),
+ inset 0 1px 0 rgba(255,255,255,.14)}
+.post-cover::before,.pf-gallery-cover::before,.article-cover::before,.bento-cover::after{
+ content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+ background:
+  radial-gradient(1.5px 1.5px at 18% 30%,#fff,transparent 60%),
+  radial-gradient(1px 1px at 42% 66%,#dbe8ff,transparent 60%),
+  radial-gradient(2px 2px at 68% 24%,#fff,transparent 60%),
+  radial-gradient(1px 1px at 84% 58%,#ffd9f2,transparent 60%),
+  linear-gradient(160deg,rgba(20,16,60,.30),rgba(5,6,20,.52))}
+.article-cover b{z-index:2;background:rgba(10,12,34,.72);color:#e6ecff;
+border:1px solid rgba(170,195,255,.35)}
+.bento-card{color:var(--cosmos-ink)}
+.bento-card small{color:var(--cosmos-cyan)}
+.bento-stat b{background:linear-gradient(120deg,#8ff2e6,#a9c6ff,#ff9ae2);
+-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* ---------- 6. 导航 / 页脚 / 进度条 ---------- */
+.home-v6 .pf-nav{background:linear-gradient(180deg,rgba(5,6,18,.78),rgba(5,6,18,0));
+backdrop-filter:blur(10px)}
+.home-v6 .pf-logo{background:rgba(14,18,48,.82);border:1px solid rgba(170,195,255,.3);
+box-shadow:0 0 24px rgba(110,130,255,.28)}
+.home-v6 .pf-logo-x{background:radial-gradient(circle at 32% 30%,#fff,#8fd8ff 42%,#7a5cff 78%,#c65df0);
+color:#101736;position:relative}
+.home-v6 .pf-logo-x::after{content:"";position:absolute;inset:38% -22%;border:1.5px solid rgba(255,205,240,.75);
+border-radius:50%;transform:rotate(-18deg)}
+.home-v6 .pf-nav-links{color:#dbe4ff}
+.home-v6 .pf-nav-links a:hover,.home-v6 .pf-nav-links a[aria-current]{border-color:var(--cosmos-pink)}
+.home-v6 .pf-nav-cta{background:linear-gradient(120deg,#8ff2e6,#a9c6ff);color:#0c1633;
+box-shadow:0 10px 28px rgba(84,224,216,.32)}
+.home-v6 .pf-footer{
+ background:
+  radial-gradient(820px 420px at 84% 0%,rgba(154,107,255,.32),transparent 62%),
+  radial-gradient(700px 400px at 8% 100%,rgba(64,120,255,.26),transparent 62%),
+  linear-gradient(180deg,#080a20,#05060f)!important;color:var(--cosmos-ink)}
+.home-v6 .pf-footer-slogan{color:#f6f8ff;text-shadow:0 0 30px rgba(120,160,255,.35)}
+.home-v6 .pf-kicker-dark{color:var(--cosmos-cyan)}
+.home-v6 .pf-footer-bar{color:#93a3cf;border-color:rgba(170,195,255,.2)}
+.fx-watermark{-webkit-text-stroke:1.5px rgba(170,195,255,.20)!important}
+.cosmos-footer-planet{position:absolute;right:5%;top:12%;width:118px;aspect-ratio:1;border-radius:50%;
+pointer-events:none;opacity:.9;
+background:radial-gradient(circle at 30% 26%,rgba(255,255,255,.95),transparent 34%),
+ radial-gradient(circle at 70% 80%,rgba(5,6,20,.9),transparent 58%),
+ linear-gradient(135deg,#8fd8ff,#7a5cff 55%,#ff7ad9);
+box-shadow:inset -18px -14px 34px rgba(3,4,18,.72),0 0 44px rgba(130,150,255,.5)}
+.cosmos-footer-planet::after{content:"";position:absolute;left:50%;top:50%;width:150%;height:38%;
+transform:translate(-50%,-50%) rotate(-16deg);border-radius:50%;
+background:radial-gradient(ellipse at center,transparent 58%,rgba(255,205,240,.55) 72%,transparent 86%)}
+.fx-progress{background:linear-gradient(90deg,#54e0d8,#5ea8ff,#9a6bff,#ff7ad9,#ffd98a);
+box-shadow:0 0 14px rgba(150,170,255,.85)}
+.fx-cursor-glow{background:radial-gradient(circle,rgba(154,107,255,.20),rgba(94,168,255,.09) 44%,transparent 68%)}
+.fx-cursor-ring{border-color:rgba(170,220,255,.85)}
+.fx-cursor-ring.fx-cursor-hot{border-color:rgba(255,122,217,.95)}
+
+/* ---------- 子页面与工作台深空同步 ---------- */
+.site-nav,.topbar{backdrop-filter:blur(12px)}
+body.cosmos-workspace .cosmos-stars{opacity:.55}
+body.cosmos-workspace .card,body.cosmos-workspace .panel,body.cosmos-workspace .entry-card{
+ box-shadow:0 16px 40px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.07)}
+
+/* ---------- 移动端 / 降级 ---------- */
+@media (max-width:860px){
+ .cosmos-planet-system{right:-34%;top:6%;width:340px;opacity:.78}
+ .cosmos-constellation-hero{left:auto;right:2%;top:64%;width:170px;opacity:.6}
+ .cosmos-constellation-about{display:none}
+ .cosmos-footer-planet{width:76px;right:4%;top:8%}
+ .cosmos-milkyway{height:24vh}
+}
+@media (max-width:420px){
+ .cosmos-planet-system{right:-46%;width:300px;opacity:.66}
+ .home-v6 .pf-hero-name{font-size:clamp(44px,13.5vw,64px)}
+}
+@media (prefers-reduced-motion:reduce){
+ .cosmos-nebula,.cosmos-planet,.cosmos-planet::before,.cosmos-moon,
+ .cosmos-stars i,.cosmos-constellation circle,.cosmos-satellite{animation:none!important}
+ .cosmos-meteor{display:none!important}
+ .cosmos-stars{transform:none!important}
+}

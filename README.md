@@ -1,2 +1,78 @@
-# fieldnotes
-Fieldnotes 公开知识站，部署到 awmd23.xyz
+# Knowledge
+
+Xavier Lin 的个人知识库书架，部署到 awmd23.xyz。纯静态站点，无构建步骤。页面组织参考开源个人站 WinterChenS/my-site（Apache-2.0）的首页/博客/作品/关于/后台结构，静态化实现，未使用其代码、图片或文案。
+
+## 文件结构
+
+| 文件 | 说明 |
+| --- | --- |
+| `index.html` | 首页（天空 Hero、最新文章+侧栏、关于、精选作品、个人收藏画廊、联系页脚） |
+| `blog.html` | 博客列表（分类/标签筛选、搜索、排序、分页） |
+| `article.html` | 文章详情（`?id=guide-xx`，含上下篇、相关文章、本机留言） |
+| `works.html` | 作品页（三大作品 + 六大主题书架） |
+| `about.html` | 关于页（个人卡、能力标签、建站路径、联系方式） |
+| `site.css` / `site.js` | 博客站版式与逻辑（列表、详情、留言、侧栏） |
+| `workspace.html` | 知识工作台（概览 / 情报雷达 / 知识收藏 / 标签索引 / 订阅目录） |
+| `project.html` + `project.js` | 作品详情页（`?work=workspace|radar|shelf`） |
+| `updates.html` | 更新记录 |
+| `feed.xml` | RSS 订阅，由已发布导读生成 |
+| `data.js` | 公开导读数据（`window.FIELDNOTES_DATA`） |
+| `sources.js` | 订阅来源目录（`window.FIELDNOTES_SOURCES` / `FIELDNOTES_DOMAINS`） |
+| `app.js` | 工作台逻辑（路由、筛选、搜索、条目详情） |
+| `portfolio.js` | 首页逻辑（marquee 卡带、收藏画廊与筛选、导航高亮、滚动 reveal） |
+| `styles.css` | 工作台样式 |
+| `portfolio.css` | 首页 / 作品页 / 更新记录样式 |
+| `fx.css` / `fx.js` | v9 视觉增强层（极光背景、噪点、粒子、光标、tilt、磁吸、bento、分类 SVG 封面）；素材全部自生成（SVG / CSS / Canvas），无外部图片与字体依赖，`prefers-reduced-motion` 与触屏自动降级 |
+| `cosmos.css` / `cosmos.js` | v10 宇宙空间主题层（深空星云、银河带、三层星空视差、流星、Hero 行星光环与轨道卫星、星座连线、深空玻璃卡片）；素材全部自生成，不复制/热链任何图片，工作台动效更克制 |
+
+## 本地预览
+
+```bash
+python3 -m http.server 8000
+# 打开 http://localhost:8000/
+```
+
+## 部署（Cloudflare）
+
+站点是静态文件，可直接部署到 Cloudflare Pages 或 Workers 静态资源：
+
+- Cloudflare Pages：连接 Git 仓库或直接上传本目录，构建命令留空，输出目录为仓库根目录。
+- 自定义域名 `awmd23.xyz` 在 Cloudflare 控制台绑定到该 Pages 项目。
+- 更新内容后重新部署即可；HTML 引用的 CSS/JS 带版本号参数（如 `app.js?v=20261230-v10`），改动脚本后记得同步提升版本号以刷新缓存。
+
+## 内容维护
+
+- 新增导读：在 `data.js` 的 `entries` 中按现有字段添加一条（`published: true` 才会公开显示），并同步更新 `feed.xml` 与 `updates.html`。
+- 公开笔记写在条目的 `publicNotes` 字段；私人笔记只存在本机工作区（浏览器 localStorage），不要写进 `data.js`。
+- 新增订阅来源：在 `sources.js` 添加条目，有公开 RSS/Atom 时填 `feed` 字段。
+
+## 模式说明
+
+- 公开浏览：`workspace.html#overview`，只读展示已发布导读。
+- 本机工作区：`workspace.html?workspace=personal#overview`，收藏与笔记保存在当前浏览器，可在「工作流与备份」中导出/导入 JSON。
+
+## 个人知识库（本机工作区）
+
+打开本机工作区后，侧边栏会出现个人功能：
+
+- **我的书架**：按六大分类陈列全部条目，可按想读 / 在读 / 读完筛选；卡片显示星级评分与阅读进度条。
+- **条目字段**：整理条目时可填评分（0–5 星）、阅读进度（0–100%）、摘录（每行一条金句）、开始/完成日期。进度到 100% 自动标记为读完并填完成日期；在读时自动填开始日期。
+- **快速收藏**：收藏链接时自动查重（忽略末尾斜杠与 `utm_*` 等追踪参数），重复会提示并可打开已有条目；标题留空会按域名与路径自动生成，可再修改。
+- **Markdown 导出**：书架页或「工作流与备份」中可把全部笔记导出为一个 `.md` 文件（含分类、标签、评分、进度、摘要、私人笔记、摘录与原文链接）。
+- **学习概览**：本月读完数、平均评分、摘录总数、各分类完成率。
+- **随机翻一条**：概览与书架页的按钮，优先随机打开有笔记或摘录的条目。
+- **搜索高亮**：搜索结果中命中的关键词会高亮显示。
+
+这些字段（`rating` / `progress` / `excerpts` / `startedAt` / `finishedAt`）随条目一起保存在浏览器 localStorage，并包含在 JSON 备份中；旧备份仍可正常导入，缺失字段按未评分、进度 0 处理。公开页面不会显示这些私人字段。
+
+## 视觉设计
+
+首页为单页滚动个人作品集：天空蓝 + 云朵 Hero（超大 XAVIER 字标、手写签名、底部作品卡片 marquee 自动滚动）、深藏青近黑 + 点阵背景的关于/精选作品/个人收藏中段、浅色天空联系页脚首尾呼应，荧光绿胶囊标签为品牌强调色。工作台保持深色高级主题：深底 + 紫/珊瑚/青渐变光晕 + 玻璃拟态卡片。无外部字体或图片依赖（签名用系统手写字体栈，图形为 CSS/SVG）。动效包括滚动 reveal、云朵漂移、星光闪烁、卡带滚动、卡片悬停微倾斜；均在 `prefers-reduced-motion` 下关闭。
+
+## 页面结构（v8）
+
+- 首页 `index.html`：个人主页式，Hero + 最新文章列表 + 个人卡/分类/标签侧栏。
+- 博客 `blog.html` → 文章 `article.html?id=guide-xx`：30 篇导读的列表与详情；留言为本机留言（localStorage，仅当前浏览器可见），无服务器评论。
+- 作品 `works.html` → 详情 `project.html?work=...`；关于 `about.html`。
+- 后台即本机工作区 `workspace.html?workspace=personal#overview`，功能见下。
+- 旧链接兼容：`workspace.html#entry=guide-xx`、`project.html?work=...`、首页 `#collection` 等锚点仍有效。

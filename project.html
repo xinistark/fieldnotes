@@ -4,17 +4,20 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#171923">
-  <title>作品详情 · Fieldnotes</title>
-  <link rel="stylesheet" href="portfolio.css?v=2">
-  <script defer src="project.js?v=1"></script>
+  <title>作品详情 · Knowledge</title>
+  <link rel="alternate" type="application/rss+xml" title="Knowledge RSS" href="feed.xml">
+  <link rel="stylesheet" href="portfolio.css?v=20261230-v10">
+  <link rel="stylesheet" href="fx.css?v=20261230-v10">
+  <link rel="stylesheet" href="cosmos.css?v=20261230-v10">
+  <script defer src="project.js?v=20261230-v10"></script>
 </head>
 <body class="project-page">
   <header class="masthead">
     <div class="nav-wrap">
-      <a class="wordmark" href="index.html#home"><span class="mark" aria-hidden="true">F</span>
-        <span>Fieldnotes<small>个人知识作品集</small></span></a>
+      <a class="wordmark" href="index.html#home"><span class="mark" aria-hidden="true">K</span>
+        <span>Knowledge<small>个人知识作品集</small></span></a>
       <nav class="nav-links" aria-label="作品导航">
-        <a href="index.html#works">精选作品</a><a href="index.html#knowledge">知识书架</a>
+        <a href="blog.html">博客</a><a href="works.html">作品</a><a href="about.html">关于</a>
       </nav>
       <a class="nav-action" href="workspace.html#overview">进入工作台 <span aria-hidden="true">↗</span></a>
     </div>
@@ -22,29 +25,35 @@
   <main>
     <section class="project-hero">
       <div class="project-intro">
-        <a class="back-link" href="index.html#works">← 返回精选作品</a>
-        <div class="eyebrow" id="project-label">FIELDNOTES / PROJECT</div>
+        <a class="back-link" href="works.html">← 返回作品</a>
+        <div class="eyebrow" id="project-label">KNOWLEDGE / PROJECT</div>
         <h1 id="project-title">作品详情</h1>
         <p id="project-summary"></p>
         <div class="project-tags" id="project-tags"></div>
+        <dl class="project-meta" id="project-meta"></dl>
         <a class="button button-bright" id="project-action" href="workspace.html#overview">体验工作台 ↗</a>
       </div>
       <div class="project-illustration" aria-hidden="true">
         <div class="project-orbit"><i></i><i></i><i></i><b>F.</b></div>
-        <span>FIELDNOTES / SYSTEM STUDY</span>
+        <span>KNOWLEDGE / SYSTEM STUDY</span>
       </div>
     </section>
-    <section class="section project-story">
+    <section class="section project-story" id="project-story">
       <div class="section-head"><div><div class="kicker"><span>01</span> PROJECT NOTES</div><h2>作品说明</h2></div></div>
       <div class="story-grid">
         <article><h3>设计目标</h3><p id="project-goal"></p></article>
         <article><h3>实现方式</h3><p id="project-method"></p></article>
+        <article><h3>难点与解法</h3><p id="project-challenge"></p></article>
+        <article><h3>目前成果</h3><p id="project-outcome"></p></article>
       </div>
+      <p class="project-relation" id="project-relation"></p>
       <div class="section-head process-heading"><div><div class="kicker"><span>02</span> PROCESS</div><h2>体验流程</h2></div></div>
       <div class="process-grid" id="project-process"></div>
-      <a class="all-link" href="index.html#works">← 返回作品集</a>
+      <a class="all-link" href="works.html">← 返回作品</a>
     </section>
   </main>
-  <footer class="site-footer"><span>FIELDNOTES / 个人知识作品集</span><a href="index.html#home">作品集首页 ↑</a></footer>
+  <footer class="site-footer"><span>© 2026 Xavier Lin · KNOWLEDGE / 个人知识作品集</span><span class="footer-links"><a href="https://x.com/xinistark1">X</a><a href="feed.xml">RSS</a><a href="updates.html">更新记录</a><a href="index.html#home">作品集首页 ↑</a></span></footer>
+  <script defer src="fx.js?v=20261230-v10"></script>
+  <script defer src="cosmos.js?v=20261230-v10"></script>
 </body>
 </html>

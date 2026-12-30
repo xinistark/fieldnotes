@@ -3,104 +3,230 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#171923">
-  <title>Fieldnotes · 个人知识作品集</title>
-  <link rel="stylesheet" href="portfolio.css?v=2">
-  <script defer src="data.js?v=3"></script>
-  <script defer src="portfolio.js?v=3"></script>
+  <meta name="theme-color" content="#05060f">
+  <title>Xavier Lin · Knowledge 个人知识作品集</title>
+  <meta name="description" content="Xavier Lin 的个人知识库书架：良马既闲，丽服有辉。30 条公开导读、6 个主题书架、18 个订阅来源。">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%23b6f09c'/%3E%3Ctext x='11' y='29' fill='%230b1e3a' font-size='24' font-weight='800' font-family='sans-serif'%3EX%3C/text%3E%3C/svg%3E">
+  <link rel="alternate" type="application/rss+xml" title="Knowledge RSS" href="feed.xml">
+  <link rel="stylesheet" href="portfolio.css?v=20261230-v10">
+  <link rel="stylesheet" href="site.css?v=20261230-v10">
+  <link rel="stylesheet" href="fx.css?v=20261230-v10">
+  <link rel="stylesheet" href="cosmos.css?v=20261230-v10">
+  <script defer src="data.js?v=20261230-v10"></script>
+  <script defer src="portfolio.js?v=20261230-v10"></script>
+  <script defer src="site.js?v=20261230-v10"></script>
 </head>
-<body>
-  <header class="masthead">
-    <div class="nav-wrap">
-      <a class="wordmark" href="#home" aria-label="Fieldnotes 首页">
-        <span class="mark" aria-hidden="true">F<span>.</span></span>
-        <span>Fieldnotes<small>个人知识作品集</small></span>
-      </a>
-      <nav class="nav-links" aria-label="网站导航">
-        <a href="#home" aria-current="page">首页</a>
-        <a href="#works">精选作品</a>
-        <a href="#knowledge">知识书架</a>
-        <a href="#about">关于本站</a>
-        <a href="https://x.com/xinistark1">联系</a>
-      </nav>
-      <a class="nav-action" href="workspace.html#overview">进入工作台 <span aria-hidden="true">↗</span></a>
-    </div>
+<body class="home-v6">
+  <header class="pf-nav">
+    <a class="pf-logo" href="#home" aria-label="Knowledge 首页"><span class="pf-logo-x">K</span>knowledge</a>
+    <nav class="pf-nav-links" aria-label="网站导航">
+      <a href="index.html" aria-current="page">首页</a>
+      <a href="blog.html">博客</a>
+      <a href="works.html">作品</a>
+      <a href="about.html">关于</a>
+    </nav>
+    <a class="pf-nav-cta" href="workspace.html#overview">进入工作台 <span aria-hidden="true">↗</span></a>
   </header>
+
   <main>
-    <section class="hero-stage" id="home">
-      <div class="stage-grid" aria-hidden="true"></div>
-      <div class="hero-inner">
-        <div class="hero-copy">
-          <div class="eyebrow"><span class="live-dot"></span> PERSONAL KNOWLEDGE PORTFOLIO</div>
-          <h1>把知识，<br><em>做成作品。</em></h1>
-          <p>一个持续更新的个人知识作品集。探索前沿资讯、整理跨领域知识，把每一次阅读变成可复用的思考。</p>
-          <div class="hero-actions">
-            <a class="button button-bright" href="#works">探索精选作品 <span aria-hidden="true">↗</span></a>
-            <a class="button button-ghost" href="workspace.html#overview">打开知识工作台 <span aria-hidden="true">→</span></a>
-          </div>
-        </div>
-        <div class="hero-visual" aria-hidden="true">
-          <div class="visual-halo"></div>
-          <canvas id="sculpture" width="720" height="660"></canvas>
-          <span class="visual-label visual-label-top">FIG. 01</span>
-          <span class="visual-label visual-label-bottom">KNOWLEDGE IN MOTION</span>
+    <!-- Hero：天空蓝 + 云朵 + 超大英文名 -->
+    <section class="pf-hero" id="home">
+      <div class="pf-cloud pf-cloud-a" aria-hidden="true"></div>
+      <div class="pf-cloud pf-cloud-b" aria-hidden="true"></div>
+      <div class="pf-cloud pf-cloud-c" aria-hidden="true"></div>
+      <div class="pf-stars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="pf-hero-inner">
+        <p class="pf-hero-tags">
+          <span class="pf-pill">COSMOS · KNOWLEDGE</span>
+          <span class="pf-pill pf-pill-ghost">DEEP SPACE</span>
+          <span class="pf-pill pf-pill-ghost">ORBIT · VIBE CODING</span>
+        </p>
+        <h1 class="pf-hero-name">XAVIER LIN<span class="pf-hero-name-sub">KNOWLEDGE</span></h1>
+        <p class="pf-signature" aria-hidden="true">Xavier Lin</p>
+        <p class="pf-hero-slogan">良马既闲，丽服有辉。</p>
+        <p class="pf-hero-desc">这是 Xavier Lin 的个人知识库书架与公开阅读笔记：六个主题书架、三十条整理过的导读，每条都有摘要、核心要点、公开笔记和一个可以马上做的练习。</p>
+        <div class="pf-hero-actions">
+          <a class="pf-btn pf-btn-dark" href="blog.html">读最新导读 <span aria-hidden="true">↓</span></a>
+          <a class="pf-btn pf-btn-light" href="workspace.html#overview">打开知识工作台 <span aria-hidden="true">↗</span></a>
+          <a class="pf-hero-local" href="workspace.html?workspace=personal#overview">本机工作区</a>
         </div>
       </div>
-      <div class="stage-bottom"><span>FIELDNOTES / PORTFOLIO</span><a href="#works">向下浏览 <span aria-hidden="true">↓</span></a></div>
+      <svg class="pf-hero-art" viewBox="0 0 320 240" aria-hidden="true" focusable="false">
+        <ellipse cx="160" cy="218" rx="128" ry="14" fill="#0b1e3a" opacity=".14"/>
+        <g>
+          <rect x="52" y="168" width="216" height="34" rx="9" fill="#0b1e3a"/>
+          <rect x="52" y="168" width="216" height="10" rx="5" fill="#b6f09c"/>
+          <rect x="70" y="128" width="180" height="34" rx="9" fill="#ff8a70"/>
+          <rect x="70" y="128" width="180" height="10" rx="5" fill="#ffd9cf"/>
+          <rect x="88" y="88" width="144" height="34" rx="9" fill="#7c5cc4"/>
+          <rect x="88" y="88" width="144" height="10" rx="5" fill="#cdb6f5"/>
+          <rect x="106" y="48" width="108" height="34" rx="9" fill="#ffffff"/>
+          <rect x="106" y="48" width="108" height="10" rx="5" fill="#7ec8f7"/>
+        </g>
+        <circle cx="248" cy="52" r="17" fill="#b6f09c"/>
+        <path d="M241 52l5 5 9-10" stroke="#0b1e3a" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M66 40l3.5 8 8 3.5-8 3.5L66 63l-3.5-8-8-3.5 8-3.5z" fill="#ffffff"/>
+        <path d="M272 108l2.6 6 6 2.6-6 2.6-2.6 6-2.6-6-6-2.6 6-2.6z" fill="#ffffff" opacity=".85"/>
+      </svg>
+      <div class="pf-marquee" aria-label="主题书架与精选导读">
+        <div class="pf-marquee-track" id="pf-marquee-track"></div>
+      </div>
     </section>
-    <section class="section works-section" id="works">
-      <div class="section-head">
-        <div><div class="kicker"><span>01</span> SELECTED WORK</div><h2>精选作品</h2></div>
-        <p>从资讯接收到知识沉淀，探索工作台的核心模块。</p>
-      </div>
-      <div class="work-grid">
-        <article class="work-card">
-          <div class="work-art art-workspace" aria-hidden="true">
-            <div class="mock-window">
-              <div class="mock-bar"><i></i><i></i><i></i><span>Fieldnotes</span></div>
-              <div class="mock-body"><div class="mock-side"><b>F.</b><i></i><i></i><i></i></div>
-                <div class="mock-content"><b>知识工作台</b><div class="mock-stats"><i></i><i></i><i></i></div>
-                  <div class="mock-lines"><i></i><i></i><i></i></div></div></div>
+
+
+    <!-- 最新文章 + 个人卡/分类/标签侧栏（博客站版式） -->
+    <section class="pf-dark" id="latest">
+      <div class="pf-wrap">
+        <div class="pf-sec-head pf-reveal">
+          <span class="pf-kicker">LATEST POSTS</span>
+          <h2>最新文章</h2>
+          <p>最近整理并发布的公开导读，全部文章在博客页。</p>
+        </div>
+        <div class="blog-layout">
+          <div id="latest-posts"></div>
+          <aside>
+            <div class="side-card profile-card">
+              <div class="profile-avatar" aria-hidden="true">X</div>
+              <h3>Xavier Lin</h3>
+              <p class="slogan">良马既闲，丽服有辉。</p>
+              <div class="stats-row"><div><b>30</b><span>导读</span></div><div><b>6</b><span>分类</span></div><div><b>18</b><span>来源</span></div></div>
+              <p><a class="read-more" href="about.html">关于我 →</a></p>
             </div>
-          </div>
-          <div class="work-copy"><div class="card-index">PROJECT / 01</div><h3>个人知识工作台</h3>
-            <p>集收藏、阅读、笔记与分类检索于一体的知识空间。</p>
-            <a href="project.html?work=workspace">查看作品 <span aria-hidden="true">↗</span></a></div>
-        </article>
-        <article class="work-card">
-          <div class="work-art art-radar" aria-hidden="true"><div class="radar-graphic"><i></i><i></i><i></i><b></b></div></div>
-          <div class="work-copy"><div class="card-index">MODULE / 02</div><h3>前沿情报雷达</h3>
-            <p>聚合订阅线索，按来源与领域筛选值得阅读的内容。</p>
-            <a href="project.html?work=radar">查看模块 <span aria-hidden="true">↗</span></a></div>
-        </article>
-        <article class="work-card">
-          <div class="work-art art-shelf" aria-hidden="true"><div class="book-stack"><i></i><i></i><i></i><i></i></div></div>
-          <div class="work-copy"><div class="card-index">MODULE / 03</div><h3>跨领域知识书架</h3>
-            <p>围绕主题阅读导读、实践建议与关联知识。</p>
-            <a href="project.html?work=shelf">查看模块 <span aria-hidden="true">↗</span></a></div>
-        </article>
-      </div>
-    </section>
-    <section class="knowledge-section" id="knowledge">
-      <div class="section">
-        <div class="section-head">
-          <div><div class="kicker"><span>02</span> KNOWLEDGE LIBRARY</div><h2>知识书架</h2></div>
-          <p>六个领域、三十条公开导读都在这里。点开一条，看摘要、要点和实践。</p>
+            <div class="side-card"><h3>分类</h3><ul class="side-cats" id="side-categories"></ul></div>
+            <div class="side-card"><h3>标签</h3><div class="side-tags" id="side-tags"></div></div>
+          </aside>
         </div>
-        <div class="knowledge-grid" id="knowledge-grid"></div>
-        <a class="all-link" href="workspace.html#library">浏览全部知识 <span aria-hidden="true">→</span></a>
+        <a class="pf-all-link" href="blog.html">查看全部文章 <span aria-hidden="true">→</span></a>
       </div>
     </section>
-    <section class="section about-section" id="about">
-      <div><div class="kicker"><span>03</span> ABOUT</div><h2>关于 Fieldnotes</h2></div>
-      <div class="about-copy">
-        <p>这是 Xavier 的公开阅读笔记。站点上只放已经整理过的导读：每条都有摘要、核心要点、一个可以马上做的练习，和原文链接。</p>
-        <p>六个书架分别是科技与工程、商业与产品、经济与社会、科学与自然、人与组织、文化与历史。收藏、私人笔记和未发布的线索不放在这个网站上。</p>
-        <p>联系与更新：<a href="https://x.com/xinistark1">x.com/xinistark1</a></p>
-        <a class="all-link" href="workspace.html#overview">进入个人工作台 <span aria-hidden="true">↗</span></a>
+
+    <!-- Bento 精选区 -->
+    <section class="pf-dark" id="bento">
+      <div class="pf-wrap">
+        <div class="pf-sec-head pf-reveal">
+          <span class="pf-kicker">FEATURED / BENTO</span>
+          <h2>精选一格</h2>
+          <p>最新导读、书架入口与随机一翻，都收进这一面墙。</p>
+        </div>
+        <div class="bento-grid" id="bento-grid"></div>
+      </div>
+    </section>
+
+    <!-- 关于：深藏青点阵 -->
+    <section class="pf-dark pf-about" id="about">
+      <div class="pf-wrap">
+        <div class="pf-sec-head pf-reveal">
+          <span class="pf-kicker">01 / ABOUT</span>
+          <h2>关于我</h2>
+          <p>一个把阅读当工程来做的人：收集、整理、复盘，再把知识做成可以反复打开的作品。</p>
+        </div>
+        <div class="pf-about-grid">
+          <div class="pf-about-main pf-reveal">
+            <p class="pf-about-lead">Knowledge 是我给自己搭的个人知识库书架。公开页面只放已经整理过的导读；收藏、私人笔记和未发布的线索，留在本机工作区里。</p>
+            <ul class="pf-skills" aria-label="能力标签">
+              <li>知识管理</li><li>阅读整理</li><li>AI 工具</li><li>Vibe Coding</li>
+            </ul>
+            <ol class="pf-timeline">
+              <li><time datetime="2026-01-30">2026 · 01</time><div><b>首批导读发布</b><span>六个主题书架各 5 条，共 30 条公开导读上线。</span></div></li>
+              <li><time datetime="2026-12-30">2026 · 12</time><div><b>补全与书架功能</b><span>公开笔记、RSS 订阅、我的书架、评分进度与摘录陆续补齐。</span></div></li>
+              <li><time>NOW</time><div><b>持续更新</b><span>新读到的好内容，会继续整理进这座书架。</span></div></li>
+            </ol>
+          </div>
+          <div class="pf-metrics pf-reveal" aria-label="站点数据">
+            <div class="pf-metric"><b>30</b><span>条公开导读</span></div>
+            <div class="pf-metric"><b>6</b><span>个主题书架</span></div>
+            <div class="pf-metric"><b>18</b><span>个订阅来源</span></div>
+            <div class="pf-metric"><b>13</b><span>个 RSS 可订阅</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 精选作品：深色大卡 -->
+    <section class="pf-dark pf-works" id="works">
+      <div class="pf-wrap">
+        <div class="pf-sec-head pf-reveal">
+          <span class="pf-kicker">02 / SELECTED WORK</span>
+          <h2>精选作品</h2>
+          <p>一座书架的三个侧面：工作台是本体，雷达与书架是它的两个模块。</p>
+        </div>
+        <div class="pf-work-grid">
+          <article class="pf-work-card pf-reveal">
+            <div class="pf-work-cover pf-cover-workspace" aria-hidden="true">
+              <span class="pf-cover-tag">PROJECT / 01</span>
+              <div class="pf-mock"><i></i><i></i><i></i><b>知识工作台</b><span></span><span></span></div>
+            </div>
+            <div class="pf-work-body">
+              <h3>个人知识工作台</h3>
+              <p>集收藏、阅读、笔记与分类检索于一体的知识空间，公开浏览与本机工作区双模式。</p>
+              <p class="pf-work-meta"><span class="pf-pill pf-pill-sm">持续更新</span> 角色：设计与实现 · 成果：30 条导读 · 6 分类</p>
+              <a class="pf-work-link" href="project.html?work=workspace">查看作品 <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+          <article class="pf-work-card pf-reveal">
+            <div class="pf-work-cover pf-cover-radar" aria-hidden="true">
+              <span class="pf-cover-tag">MODULE / 02</span>
+              <div class="pf-radar"><i></i><i></i><i></i><b></b></div>
+            </div>
+            <div class="pf-work-body">
+              <h3>前沿情报雷达</h3>
+              <p>聚合订阅线索，按收录时间与领域筛选值得阅读的内容，空窗时自动回退全部。</p>
+              <p class="pf-work-meta"><span class="pf-pill pf-pill-sm">工作台模块</span> 角色：设计与实现 · 成果：18 个来源 · 13 个 RSS</p>
+              <a class="pf-work-link" href="project.html?work=radar">查看模块 <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+          <article class="pf-work-card pf-reveal">
+            <div class="pf-work-cover pf-cover-shelf" aria-hidden="true">
+              <span class="pf-cover-tag">MODULE / 03</span>
+              <div class="pf-spines"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            </div>
+            <div class="pf-work-body">
+              <h3>跨领域知识书架</h3>
+              <p>围绕主题阅读导读、实践建议与关联知识，本机模式还能打星、记进度、存摘录。</p>
+              <p class="pf-work-meta"><span class="pf-pill pf-pill-sm">工作台模块</span> 角色：设计与实现 · 成果：6 个书架 · 30 条导读</p>
+              <a class="pf-work-link" href="project.html?work=shelf">查看模块 <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 个人收藏画廊 -->
+    <section class="pf-dark pf-collection" id="collection">
+      <div class="pf-wrap">
+        <div class="pf-sec-head pf-reveal">
+          <span class="pf-kicker">03 / COLLECTION</span>
+          <h2>个人收藏</h2>
+          <p>三十条公开导读都在这里。点开一条，看摘要、要点、公开笔记和实践建议。</p>
+        </div>
+        <div class="pf-filters" id="pf-filters" role="group" aria-label="按分类筛选收藏"></div>
+        <p class="pf-gallery-count" id="pf-gallery-count" aria-live="polite"></p>
+        <div class="pf-gallery" id="pf-gallery"></div>
+        <a class="pf-all-link" href="blog.html">在博客浏览全部文章 <span aria-hidden="true">→</span></a>
       </div>
     </section>
   </main>
-  <footer class="site-footer"><span>FIELDNOTES / Xavier</span><a href="https://x.com/xinistark1">X</a><a href="#home">回到顶部 ↑</a></footer>
+
+  <!-- 联系页脚：浅色天空首尾呼应 -->
+  <footer class="pf-footer" id="contact">
+    <div class="pf-cloud pf-cloud-a" aria-hidden="true"></div>
+    <div class="pf-cloud pf-cloud-c" aria-hidden="true"></div>
+    <div class="pf-footer-inner">
+      <span class="pf-kicker pf-kicker-dark">04 / CONTACT</span>
+      <h2 class="pf-footer-slogan">一起把阅读，<br>变成作品。</h2>
+      <p class="pf-signature pf-signature-footer" aria-hidden="true">Xavier Lin</p>
+      <div class="pf-footer-links">
+        <a class="pf-btn pf-btn-dark" href="https://x.com/xinistark1">在 X 上联系我 <span aria-hidden="true">↗</span></a>
+        <a class="pf-btn pf-btn-light" href="feed.xml">RSS 订阅</a>
+        <a class="pf-btn pf-btn-light" href="updates.html">更新记录</a>
+      </div>
+      <div class="pf-footer-bar">
+        <span>© 2026 Xavier Lin · KNOWLEDGE / 个人知识作品集</span>
+        <a href="#home">回到顶部 ↑</a>
+      </div>
+    </div>
+  </footer>
+  <script defer src="fx.js?v=20261230-v10"></script>
+  <script defer src="cosmos.js?v=20261230-v10"></script>
 </body>
 </html>
