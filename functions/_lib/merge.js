@@ -50,9 +50,29 @@ export function mergePlanning(current, incoming) {
   };
 }
 
+export function isDiaryRecord(row) {
+  if (!row || typeof row !== "object") return false;
+  if (row.kind === "diary") return true;
+  if (row.kind === "article") return false;
+  const tags = Array.isArray(row.tags) ? row.tags : [];
+  return row.category === "随记" || tags.includes("日记");
+}
+
+export function sealDiary(row) {
+  if (!isDiaryRecord(row)) return row;
+  return {
+    ...row,
+    kind: "diary",
+    visibility: "private",
+    status: "draft",
+    publishedAt: null,
+    publicUrl: ""
+  };
+}
+
 export function publicWriting(records) {
   return (Array.isArray(records) ? records : [])
-    .filter(row => row && row.visibility === "public" && String(row.title || "").trim() && String(row.body || "").trim())
+    .filter(row => row && !isDiaryRecord(row) && row.visibility === "public" && String(row.title || "").trim() && String(row.body || "").trim())
     .map(row => ({
       id: row.publicId || ("post-" + row.id),
       title: row.title,

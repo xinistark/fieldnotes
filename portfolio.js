@@ -11,12 +11,12 @@
 
   const CATEGORIES = ["科技与工程", "商业与产品", "经济与社会", "科学与自然", "人与组织", "文化与历史"];
   const CATEGORY_COLORS = {
-    "科技与工程": "#8fc2ff",
-    "商业与产品": "#e6c37c",
-    "经济与社会": "#b9d9ff",
-    "科学与自然": "#dbe7f5",
-    "人与组织": "#a9c6e8",
-    "文化与历史": "#cbb27a"
+    "科技与工程": "#8fbfa8",
+    "商业与产品": "#d4b483",
+    "经济与社会": "#c5d4cc",
+    "科学与自然": "#7fa892",
+    "人与组织": "#b7c4b0",
+    "文化与历史": "#c4a574"
   };
   const CATEGORY_EN = {
     "科技与工程": "TECH & ENGINEERING",
@@ -69,26 +69,35 @@
     function indexItem(entry) {
       const card = el("a", "pf-index-item");
       card.href = entryHref(entry);
-      card.style.setProperty("--cat", CATEGORY_COLORS[entry.category] || "#8fc2ff");
+      card.style.setProperty("--cat", CATEGORY_COLORS[entry.category] || "#8fbfa8");
       const head = el("div", "pf-index-item-head");
       head.append(el("h3", "", entry.title));
       if (entry.featured) head.append(el("span", "featured-badge", "编辑精选"));
       const meta = el("p", "pf-index-meta");
       meta.textContent = [dateText(entry), entry.source || "", entry.category || "知识导读"].filter(Boolean).join(" · ");
-      card.append(head, meta);
-      if (entry.summary) card.append(el("p", "pf-index-summary", entry.summary));
+      const land = window.KnowledgeLandscapes;
+      if (land) {
+        const cover = el("span", "pf-index-cover");
+        cover.style.setProperty("--cover", "url('" + land.src(land.categoryKey(entry.category), true) + "')");
+        cover.setAttribute("aria-hidden", "true");
+        card.append(cover);
+      }
+      const copy = el("span", "pf-index-copy");
+      copy.append(head, meta);
+      if (entry.summary) copy.append(el("p", "pf-index-summary", entry.summary));
       const points = Array.isArray(entry.points) ? entry.points.filter(Boolean).slice(0, 2) : [];
       if (points.length) {
         const list = el("ul", "pf-index-points");
         points.forEach(point => list.append(el("li", "", point)));
-        card.append(list);
+        copy.append(list);
       }
       const tags = Array.isArray(entry.tags) ? entry.tags.filter(Boolean).slice(0, 4) : [];
       if (tags.length) {
         const tagRow = el("p", "pf-index-tags");
         tags.forEach(tag => tagRow.append(el("span", "", tag)));
-        card.append(tagRow);
+        copy.append(tagRow);
       }
+      card.append(copy);
       return card;
     }
 

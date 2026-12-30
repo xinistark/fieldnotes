@@ -282,17 +282,7 @@
     clearTimeout(toast.timer);
     toast.timer = setTimeout(() => el.classList.remove("show"), 2400);
   };
-  const art = '<svg class="radar-art" viewBox="0 0 340 230" fill="none" aria-hidden="true">' +
-    '<defs><radialGradient id="glow"><stop stop-color="#89e2d6" stop-opacity=".32"/><stop offset="1" stop-color="#b8a0fa" stop-opacity="0"/></radialGradient>' +
-    '<linearGradient id="sweep" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#70d8cb" stop-opacity=".03"/><stop offset="1" stop-color="#d5a8ff" stop-opacity=".5"/></linearGradient></defs>' +
-    '<circle cx="176" cy="115" r="112" fill="url(#glow)"/>' +
-    '<g stroke="#b2dcd9" stroke-width="1" opacity=".72"><circle cx="176" cy="115" r="25"/><circle cx="176" cy="115" r="48"/>' +
-    '<circle cx="176" cy="115" r="72"/><circle cx="176" cy="115" r="96"/><circle cx="176" cy="115" r="108" stroke-dasharray="2 5"/>' +
-    '<path d="M61 115h230M176 1v228M99 38l154 154M99 192 253 38" opacity=".55"/></g>' +
-    '<path d="M176 115 253 38a109 109 0 0 1 29 48z" fill="url(#sweep)"/>' +
-    '<path d="m176 115 77-77" stroke="#f3bb91" stroke-width="2"/>' +
-    '<g fill="#d2b6ff"><circle cx="176" cy="115" r="4"/><circle cx="130" cy="80" r="3"/><circle cx="232" cy="138" r="3.5"/><circle cx="202" cy="48" r="2.5"/></g>' +
-    '<g stroke="#8ce4d2" opacity=".75"><circle cx="130" cy="80" r="7"/><circle cx="232" cy="138" r="8"/></g></svg>';
+  const art = '<img class="landscape-hero" src="/assets/landscapes/peaks-snow-900.webp" alt="覆雪的山峰与松林">';
   const tagButtons = tags => (tags || []).map(t =>
     '<button class="tag" data-tag="' + esc(t) + '"># ' + esc(t) + '</button>').join("");
   const highlight = (text, terms) => {

@@ -81,7 +81,9 @@ npx wrangler d1 create knowledge
 - 站主在写作台登录后，笔记、书架和阅读规划会自动同步。
 - 「迁移本机记录」会把当前浏览器里的旧数据合并到云端，不会清空本机原记录。
 - 「导出完整备份」仍然可用。导入 JSON 会合并，不会覆盖未包含的记录。
-- 记录默认私密。登录后可「公开发布」或「取消公开」，不必再粘贴 GitHub Token。
+- 写作台分为「写日记」和「写文章」。日记按日期保存，始终只留给自己，服务器不会把它放进公开列表。文章可以登录后「公开发布」或「取消公开」。
+- 旧记录里分类为「随记」、或带有「日记」标签的，会归入日记；其余归入文章。导入备份时同样按这个规则整理。
+- 记录默认私密。不必再粘贴 GitHub Token。
 - 访客可在 `/guestbook` 和文章页留言。站主登录后可隐藏或删除。
 
 ## 新增作品
@@ -95,7 +97,8 @@ npx wrangler d1 create knowledge
 | `index.html` | 首页 |
 | `works.html` / `works-data.js` | 作品列表与作品数据 |
 | `guestbook.html` | 访客留言板 |
-| `write.html` | 写作台、同步、迁移与公开发布 |
+| `write.html` | 写作台：写日记与写文章。日记始终私密，只有文章可以公开发布 |
+| `assets/landscapes/` | 站点山水风景图。摄影：Dreamy Pixel、Vyacheslav Argenberg，CC BY 4.0 |
 | `functions/` | Pages Functions：登录、同步、留言 |
 | `cloud.js` | 前端同步与留言客户端 |
 | `theme.css` | 统一视觉主题 |

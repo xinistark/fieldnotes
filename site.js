@@ -4,8 +4,8 @@
     try { await window.KnowledgeCloud.state.ready; } catch (_) {}
   }
   const CATEGORIES = ["科技与工程", "商业与产品", "经济与社会", "科学与自然", "人与组织", "文化与历史"];
-  const COLORS = { "科技与工程": "#8fc2ff", "商业与产品": "#e6c37c", "经济与社会": "#b9d9ff",
-    "科学与自然": "#dbe7f5", "人与组织": "#a9c6e8", "文化与历史": "#cbb27a" };
+  const COLORS = { "科技与工程": "#8fbfa8", "商业与产品": "#d4b483", "经济与社会": "#c5d4cc",
+    "科学与自然": "#7fa892", "人与组织": "#b7c4b0", "文化与历史": "#c4a574" };
   const entries = [
     ...(((window.FIELDNOTES_DATA || {}).entries) || []),
     ...(Array.isArray(window.FIELDNOTES_POSTS) ? window.FIELDNOTES_POSTS : [])
@@ -74,7 +74,9 @@
   };
 
   function postCard(e) {
-    return '<article class="post-card" style="--cat:' + (COLORS[e.category] || "#8fc2ff") + '">' +
+    const land = window.KnowledgeLandscapes;
+    const cover = land ? land.src(land.categoryKey(e.category), true) : "";
+    return '<article class="post-card" style="--cat:' + (COLORS[e.category] || "#8fbfa8") + (cover ? ";--cover:url('" + cover + "')" : "") + '">' +
       '<div class="post-cover" data-cat="' + esc(e.category || "") + '" aria-hidden="true"><span>' + esc(e.category || "知识导读") + "</span></div>" +
       '<div class="post-body"><p class="post-meta"><time>' + esc(dateText(e)) + "</time>" +
       "<span>" + esc(e.category || "") + "</span>" +
@@ -259,7 +261,7 @@
   /* 作品页：六大书架卡计数 */
   const shelves = document.getElementById("works-shelves");
   if (shelves) shelves.innerHTML = CATEGORIES.map(c =>
-    '<a class="shelf-card" data-cat="' + esc(c) + '" style="--cat:' + COLORS[c] + '" href="/blog?category=' +
+    '<a class="shelf-card" data-cat="' + esc(c) + '" style="--cat:' + COLORS[c] + (window.KnowledgeLandscapes ? ";--cover:url('" + window.KnowledgeLandscapes.src(window.KnowledgeLandscapes.categoryKey(c), true) + "')" : "") + '" href="/blog?category=' +
     encodeURIComponent(c) + '"><b>' + esc(c) + "</b><span>" +
     entries.filter(e => e.category === c).length + " 条导读 · 进入书架 →</span></a>").join("");
 })();

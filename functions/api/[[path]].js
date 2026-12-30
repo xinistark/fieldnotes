@@ -3,7 +3,7 @@ import {
   ownerSecret, secretsMatch, signSession, sessionCookie, clearCookie, isOwner, hashIp, MAX_AGE
 } from "../_lib/auth.js";
 import { ensureDb, getDoc, putDoc, hitRateLimit } from "../_lib/db.js";
-import { mergeWriting, mergeEntries, mergePlanning, publicWriting } from "../_lib/merge.js";
+import { mergeWriting, mergeEntries, mergePlanning, publicWriting, isDiaryRecord, sealDiary } from "../_lib/merge.js";
 
 const KEYS = {
   writing: "writing",
@@ -193,7 +193,8 @@ export async function onRequest(context) {
     const deleted = new Set(Array.isArray(body.deletedIds) ? body.deletedIds.map(String) : []);
     const next = {
       writing: (Array.isArray(body.writing) ? mergeWriting(current.writing, body.writing) : current.writing)
-        .filter(row => !deleted.has(String(row.id))),
+        .filter(row => !deleted.has(String(row.id)))
+        .map(sealDiary),
       entries: Array.isArray(body.entries) ? mergeEntries(current.entries, body.entries) : current.entries,
       planning: body.planning ? mergePlanning(current.planning, body.planning) : current.planning
     };
@@ -212,6 +213,14 @@ export async function onRequest(context) {
     const store = await loadStore(db);
     const record = store.writing.find(row => String(row.id) === id);
     if (!record) return json({ ok: false, error: "找不到这条记录" }, 404);
+    if (isDiaryRecord(record)) {
+      record.kind = "diary";
+      record.visibility = "private";
+      record.status = "draft";
+      record.publishedAt = null;
+      await saveStore(db, store);
+      return json({ ok: false, error: "日记只留给自己，不能公开发布" }, 403);
+    }
     const publish = body.visibility !== "private";
     if (publish && (!String(record.title || "").trim() || !String(record.body || "").trim())) {
       return json({ ok: false, error: "公开文章需要标题和正文" }, 400);
@@ -233,7 +242,7 @@ export async function onRequest(context) {
     catch (_) { return json({ ok: false, error: "备份格式不正确" }, 400); }
     const current = await loadStore(db);
     const next = {
-      writing: mergeWriting(current.writing, body.writing),
+      writing: mergeWriting(current.writing, body.writing).map(sealDiary),
       entries: mergeEntries(current.entries, body.entries),
       planning: mergePlanning(current.planning, body.tools || body.planning)
     };

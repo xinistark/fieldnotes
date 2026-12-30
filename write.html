@@ -24,12 +24,13 @@
   <script>if("scrollRestoration" in history)history.scrollRestoration="manual";</script>
   <title>写作台 · Knowledge</title>
   <link rel="alternate" type="application/rss+xml" title="Knowledge RSS" href="/feed.xml">
-  <link rel="preload" as="image" href="assets/nature-lake.webp">
-  <link rel="stylesheet" href="/write.css?v=20261230-v41">
+  <link rel="preload" as="image" href="/assets/landscapes/lake-mist.webp">
+  <link rel="stylesheet" href="/write.css?v=20261230-v46">
 <link rel="stylesheet" href="/nav.css?v=20261230-v41">
-  <link rel="stylesheet" href="/theme.css?v=20261230-v41">
-  <script defer src="/publish.js?v=20261230-v41"></script>
-  <script defer src="/write.js?v=20261230-v41"></script>
+  <link rel="stylesheet" href="/theme.css?v=20261230-v46">
+    <script defer src="/landscapes.js?v=20261230-v46"></script>
+<script defer src="/publish.js?v=20261230-v46"></script>
+  <script defer src="/write.js?v=20261230-v46"></script>
   <script defer src="/cloud.js?v=20261230-v41"></script>
   <script defer src="/site-boot.js?v=20261230-v41"></script>
   <script defer src="/nav.js?v=20261230-v41"></script>
@@ -56,7 +57,7 @@
     <div class="k-nav-panel" id="k-nav-panel" aria-hidden="true">
       <section class="k-nav-pane" data-nav-pane="explore" aria-hidden="true" aria-label="探索菜单">
         <div class="k-nav-pane-media">
-          <img src="/assets/nature-ridge.webp" alt="雾气中的山脊" loading="lazy" decoding="async" data-fallback>
+          <img src="/assets/landscapes/peaks-dawn.webp" alt="晨光中的群峰" loading="lazy" decoding="async" data-fallback>
           <div class="k-nav-pane-caption"><small>EXPLORE</small><strong>文章 · 精选 · 前沿</strong><span>从公开文章进入，沿着精选与前沿线索继续探索。</span></div>
         </div>
         <div class="k-nav-pane-links">
@@ -65,12 +66,14 @@
           <a href="/blog?category=__featured" tabindex="-1"><b>精选</b><span>六个书架各选一条</span><i aria-hidden="true">↗</i></a>
           <a href="/works" tabindex="-1"><b>作品</b><span>个人知识工作台与相关模块</span><i aria-hidden="true">↗</i></a>
           <a href="/guestbook" tabindex="-1"><b>留言</b><span>给 Xavier Lin 留下想法</span><i aria-hidden="true">↗</i></a>
+          <a href="/write?mode=diary" tabindex="-1"><b>写日记</b><span>只属于自己的日期记录</span><i aria-hidden="true">↗</i></a>
+          <a href="/write?mode=article" tabindex="-1"><b>写文章</b><span>长文、预览与公开发布</span><i aria-hidden="true">↗</i></a>
           <a href="/workspace#radar" tabindex="-1"><b>前沿</b><span>订阅来源与最新阅读线索</span><i aria-hidden="true">↗</i></a>
         </div>
       </section>
       <section class="k-nav-pane" data-nav-pane="shelves" aria-hidden="true" aria-label="书架菜单">
         <div class="k-nav-pane-media">
-          <img src="/assets/nature-lake.webp" alt="高山湖泊与云雾倒影" loading="lazy" decoding="async" data-fallback>
+          <img src="/assets/landscapes/lake-mist.webp" alt="雾中的湖面与松林倒影" loading="lazy" decoding="async" data-fallback>
           <div class="k-nav-pane-caption"><small>SHELVES</small><strong>六个领域，一张星图</strong><span>从熟悉的领域进入，再沿着标签和关联条目走向陌生问题。</span></div>
         </div>
         <div class="k-nav-pane-links k-nav-shelves">
@@ -123,30 +126,33 @@
     </nav></noscript>
   </header>
 
+  <div class="write-modes" role="tablist" aria-label="写作模块">
+    <button type="button" role="tab" id="mode-diary" aria-selected="true">写日记</button>
+    <button type="button" role="tab" id="mode-article" aria-selected="false">写文章</button>
+  </div>
+
   <main id="main-content" class="write-layout">
-    <aside class="write-side" aria-label="我的记录">
+    <aside class="write-side" aria-label="写作列表">
       <div class="write-side-head">
         <div>
-          <p class="write-kicker">MY RECORDS</p>
-          <h1>我的记录</h1>
+          <p class="write-kicker" id="write-kicker">DIARY</p>
+          <h1 id="write-heading">写日记</h1>
         </div>
         <span class="write-count" id="record-count">0 篇</span>
       </div>
       <div class="write-actions">
-        <button type="button" class="btn btn-primary" id="new-record">＋ 新建记录</button>
-        <button type="button" class="btn" id="today-record">今日记录</button>
+        <button type="button" class="btn btn-primary" id="new-record">＋ 新建</button>
+        <button type="button" class="btn" id="today-record">今日日记</button>
       </div>
       <label class="write-search">
-        <span class="sr-only">搜索记录</span>
-        <input id="record-search" type="search" placeholder="搜索标题、正文、标签…" autocomplete="off">
+        <span class="sr-only">搜索</span>
+        <input id="record-search" type="search" placeholder="搜索…" autocomplete="off">
       </label>
-      <div class="write-filters" id="category-filters" role="group" aria-label="按分类筛选"></div>
+      <div class="write-filters" id="category-filters" role="group" aria-label="筛选"></div>
       <div class="write-list" id="record-list"></div>
-      <p class="write-owner"><strong>Xavier Lin</strong><br><a href="mailto:zhangta521597@gmail.com">zhangta521597@gmail.com</a></p>
-      <p class="write-note" id="backup-status">记录默认保存在当前浏览器。登录站主后会自动同步到云端。</p>
-      <button type="button" class="btn btn-wide" id="export-all" disabled>导出全部记录 Markdown</button>
+      <p class="write-note" id="backup-status">日记始终只留给自己。登录站主后，日记和文章都会同步到云端。</p>
       <details class="owner-panel" data-owner-panel>
-        <summary>站主同步</summary>
+        <summary>同步与备份</summary>
         <p data-owner-status></p>
         <label>站主口令
           <input data-owner-secret type="password" autocomplete="current-password">
@@ -159,21 +165,16 @@
         <label class="file-btn">导入 JSON 备份到云端
           <input data-owner-import type="file" accept=".json,application/json">
         </label>
-      </details>
-      <p class="write-jump"><a href="#record-list">查看记录列表</a></p>
-      <details class="data-panel" id="data-panel">
-        <summary>导出与导入备份</summary>
-        <div class="data-panel-body">
-          <p>完整备份包含写作记录、书架条目、阅读规划与留言。导入会合并，不会清空已有记录。</p>
-          <div class="data-actions">
-            <button type="button" class="btn" id="export-backup">导出完整备份</button>
-            <label class="file-btn">导入完整备份
-              <input id="import-backup" type="file" accept=".json,application/json">
-            </label>
-          </div>
-          <p class="data-status" id="data-status" role="status" aria-live="polite"></p>
+        <div class="data-actions">
+          <button type="button" class="btn" id="export-backup">导出完整备份</button>
+          <button type="button" class="btn" id="export-all" disabled>导出 Markdown</button>
+          <label class="file-btn">导入完整备份
+            <input id="import-backup" type="file" accept=".json,application/json">
+          </label>
         </div>
+        <p class="data-status" id="data-status" role="status" aria-live="polite"></p>
       </details>
+      <p class="write-jump"><a href="#record-list">查看列表</a></p>
     </aside>
 
     <section class="write-main" aria-label="写作编辑器">
@@ -181,15 +182,40 @@
         <label class="write-title-label">标题
           <input id="field-title" class="write-title" type="text" placeholder="标题" maxlength="160" autocomplete="off">
         </label>
-        <div class="write-meta-row">
+        <div class="write-meta-row" id="article-meta">
           <label>分类
             <select id="field-category"></select>
           </label>
           <label class="write-tags-label">标签
             <input id="field-tags" type="text" placeholder="用逗号分隔，如 阅读， 复盘" autocomplete="off">
           </label>
-          <span class="write-status" id="save-status" role="status">尚未保存</span>
         </div>
+        <div class="write-meta-row diary-meta" id="diary-meta" hidden>
+          <label>日期
+            <input id="field-date" type="date">
+          </label>
+          <label>心情
+            <select id="field-mood">
+              <option value="">不记</option>
+              <option>平静</option>
+              <option>愉快</option>
+              <option>低落</option>
+              <option>疲惫</option>
+              <option>兴奋</option>
+            </select>
+          </label>
+          <label>天气
+            <select id="field-weather">
+              <option value="">不记</option>
+              <option>晴</option>
+              <option>阴</option>
+              <option>雨</option>
+              <option>雪</option>
+              <option>风</option>
+            </select>
+          </label>
+        </div>
+        <span class="write-status" id="save-status" role="status">尚未保存</span>
       </div>
 
       <div class="write-toolbar">
@@ -212,13 +238,15 @@
       <div class="write-footer">
         <span class="write-publish-state" id="publish-state">草稿</span>
         <div class="write-footer-actions">
-          <button type="button" class="btn" id="copy-record" disabled>复制一篇</button>
-          <button type="button" class="btn" id="export-one" disabled>导出本篇 Markdown</button>
+          <button type="button" class="btn" id="export-one" disabled>导出本篇</button>
           <button type="button" class="btn btn-danger" id="delete-record" disabled>删除</button>
-          <button type="button" class="btn" id="publish-package" disabled>生成公开文章包</button>
           <button type="button" class="btn" id="publish-public" disabled>公开发布</button>
           <button type="button" class="btn" id="unpublish-public" disabled>取消公开</button>
-          <button type="button" class="btn btn-primary" id="publish-record" disabled>发布到本机书架</button>
+        </div>
+        <div hidden>
+          <button type="button" id="copy-record"></button>
+          <button type="button" id="publish-package"></button>
+          <button type="button" id="publish-record"></button>
         </div>
       </div>
     </section>
