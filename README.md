@@ -98,7 +98,7 @@ npx wrangler d1 create knowledge
 | `works.html` / `works-data.js` | 作品列表与作品数据 |
 | `guestbook.html` | 访客留言板 |
 | `write.html` | 写作台：写日记与写文章。日记始终私密，只有文章可以公开发布 |
-| `assets/landscapes/` | 站点山水风景图。摄影：Dreamy Pixel、Vyacheslav Argenberg，CC BY 4.0。首页诗页的夜湖由雾湖照片压暗，只加了很淡的星点。摄影署名在联系页和更新记录页页脚 |
+| `assets/landscapes/` | 站点山水风景图。摄影：Dreamy Pixel、Vyacheslav Argenberg，CC BY 4.0。首页诗页暮湖：Eric Kilby，CC BY-SA 2.0。摄影署名在联系页和更新记录页页脚 |
 | `assets/fonts/` | 首页竖排诗所用的霞鹜文楷子集，许可为 SIL Open Font License 1.1 |
 | `functions/` | Pages Functions：登录、同步、留言 |
 | `cloud.js` | 前端同步与留言客户端 |

@@ -1,5 +1,5 @@
 /* Knowledge offline shell. API responses are never cached. */
-const CACHE = "knowledge-v53";
+const CACHE = "knowledge-v54";
 /* fp:start */
 const CORE = [
   "/",
@@ -14,15 +14,15 @@ const CORE = [
   "/workspace.html",
   "/write.html",
   "/404.html",
-  "/fp/home.5fe5e90266.css",
-  "/fp/page.2baeee5982.css",
-  "/fp/write.cf1c215c86.css",
-  "/fp/workspace.54900edc17.css",
+  "/fp/home.a365b99d4d.css",
+  "/fp/page.40b3f1609f.css",
+  "/fp/write.cb3e986b30.css",
+  "/fp/workspace.289432a434.css",
   "/fp/app.89f43248e7.js",
   "/fp/cloud.2fd742cd2c.js",
   "/fp/data.9d4951b009.js",
   "/fp/hero.1a53abd956.js",
-  "/fp/landscapes.0a48a952eb.js",
+  "/fp/landscapes.9bf2693b3e.js",
   "/fp/nav.ff8f8eb7a2.js",
   "/fp/particles.73ef708610.js",
   "/fp/portfolio.df7dcc1abb.js",
@@ -38,7 +38,7 @@ const CORE = [
   "/assets/landscapes/forest-path.webp",
   "/assets/landscapes/river-mist.webp",
   "/assets/landscapes/peaks-snow.webp",
-  "/assets/landscapes/lake-night.webp",
+  "/assets/landscapes/lake-dusk.webp",
   "/assets/fonts/poem-wenkai.woff2",
   "/assets/og-cover.jpg",
   "/assets/icon-192.png"

@@ -836,11 +836,11 @@ body.write-page.is-diary #field-body { min-height: 46vh; background: rgba(12, 18
 }
 .poem-lake::before {
   top: 0;
-  background: linear-gradient(180deg, #0b100e 0%, rgba(11, 16, 14, .55) 42%, transparent 100%);
+  background: linear-gradient(180deg, #0b100e 0%, rgba(11, 16, 14, .28) 48%, transparent 100%);
 }
 .poem-lake::after {
   bottom: 0;
-  background: linear-gradient(0deg, #0b100e 0%, rgba(11, 16, 14, .5) 46%, transparent 100%);
+  background: linear-gradient(0deg, #0b100e 0%, rgba(11, 16, 14, .26) 48%, transparent 100%);
 }
 .poem-backdrop {
   position: absolute;
@@ -849,15 +849,13 @@ body.write-page.is-diary #field-body { min-height: 46vh; background: rgba(12, 18
   height: 100%;
   max-width: none;
   object-fit: cover;
-  object-position: 36% 48%;
+  object-position: 42% 46%;
 }
 .poem-veil {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background:
-    linear-gradient(90deg, rgba(8, 14, 20, .04) 0%, rgba(8, 14, 20, .06) 38%, rgba(8, 14, 20, .42) 64%, rgba(8, 14, 20, .68) 100%),
-    linear-gradient(180deg, rgba(8, 14, 20, .18) 0%, transparent 24%, transparent 76%, rgba(8, 14, 20, .22) 100%);
+  background: radial-gradient(ellipse 46% 72% at 78% 52%, rgba(8, 12, 16, .46), rgba(8, 12, 16, .16) 58%, transparent 78%);
 }
 .poem-stage {
   position: relative;
@@ -876,7 +874,7 @@ body.write-page.is-diary #field-body { min-height: 46vh; background: rgba(12, 18
   margin: 0;
   font-weight: 400;
   line-height: 1;
-  text-shadow: 0 1px 2px rgba(4, 8, 12, .9), 0 2px 18px rgba(4, 8, 12, .82);
+  text-shadow: 0 1px 2px rgba(4, 8, 12, .95), 0 0 14px rgba(4, 8, 12, .78), 0 2px 22px rgba(4, 8, 12, .7);
 }
 .poem-sheet h2 {
   margin-block: 0 clamp(22px, 2.8vw, 40px);
@@ -945,12 +943,18 @@ body.write-page.is-diary #field-body { min-height: 46vh; background: rgba(12, 18
   to { opacity: 1; transform: none; }
 }
 @media (max-width: 640px) {
-  .poem-lake { justify-items: center; }
-  .poem-backdrop { object-position: 40% 46%; }
+  .poem-lake {
+    justify-items: center;
+    align-items: end;
+  }
+  .poem-backdrop { object-position: 34% 22%; }
+  .poem-veil {
+    background: radial-gradient(ellipse 78% 52% at 50% 78%, rgba(8, 12, 16, .5), rgba(8, 12, 16, .18) 62%, transparent 82%);
+  }
   .poem-stage {
-    margin: 92px 18px 48px;
+    margin: 0 16px 28px;
     padding: 4px 2px;
-    max-width: calc(100vw - 36px);
+    max-width: calc(100vw - 32px);
   }
   .poem-sheet h2 {
     margin-block-end: 14px;
@@ -958,12 +962,12 @@ body.write-page.is-diary #field-body { min-height: 46vh; background: rgba(12, 18
     letter-spacing: .22em;
   }
   .poem-sheet p {
-    margin-block-end: 11px;
-    font-size: clamp(30px, 5.6svh, 38px);
-    letter-spacing: .2em;
+    margin-block-end: 10px;
+    font-size: clamp(24px, 4svh, 28px);
+    letter-spacing: .1em;
   }
-  .poem-sheet p:nth-of-type(2) { padding-inline-start: .45em; }
-  .poem-sheet p:nth-of-type(4) { padding-inline-start: .7em; }
+  .poem-sheet p:nth-of-type(2) { padding-inline-start: .28em; }
+  .poem-sheet p:nth-of-type(4) { padding-inline-start: .42em; }
   .poem-sheet .poem-byline {
     padding-inline-start: .8em;
     font-size: 15px;

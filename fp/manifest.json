@@ -1,16 +1,16 @@
 {
   "bundles": {
-    "home": "/fp/home.5fe5e90266.css",
-    "page": "/fp/page.2baeee5982.css",
-    "write": "/fp/write.cf1c215c86.css",
-    "workspace": "/fp/workspace.54900edc17.css"
+    "home": "/fp/home.a365b99d4d.css",
+    "page": "/fp/page.40b3f1609f.css",
+    "write": "/fp/write.cb3e986b30.css",
+    "workspace": "/fp/workspace.289432a434.css"
   },
   "scripts": {
     "app.js": "/fp/app.89f43248e7.js",
     "cloud.js": "/fp/cloud.2fd742cd2c.js",
     "data.js": "/fp/data.9d4951b009.js",
     "hero.js": "/fp/hero.1a53abd956.js",
-    "landscapes.js": "/fp/landscapes.0a48a952eb.js",
+    "landscapes.js": "/fp/landscapes.9bf2693b3e.js",
     "nav.js": "/fp/nav.ff8f8eb7a2.js",
     "particles.js": "/fp/particles.73ef708610.js",
     "portfolio.js": "/fp/portfolio.df7dcc1abb.js",
