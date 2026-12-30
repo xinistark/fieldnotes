@@ -24,20 +24,19 @@
   <title>Xavier Lin · Knowledge</title>
   <link rel="alternate" type="application/rss+xml" title="Knowledge RSS" href="feed.xml">
   <link rel="preload" as="image" href="assets/nature-ridge.svg" fetchpriority="high">
-  <link rel="stylesheet" href="portfolio.css?v=20261230-v22">
-  <link rel="stylesheet" href="site.css?v=20261230-v22">
-  <link rel="stylesheet" href="fx.css?v=20261230-v22">
-  <link rel="stylesheet" href="cosmos.css?v=20261230-v22">
-  <link rel="stylesheet" href="nav.css?v=20261230-v22">
-  <link rel="stylesheet" href="lab.css?v=20261230-v22">
-  <link rel="stylesheet" href="nature.css?v=20261230-v22">
-  <link rel="stylesheet" href="perf.css?v=20261230-v22">
-  <script defer src="data.js?v=20261230-v22"></script>
-<script defer src="posts.js?v=20261230-v22"></script>
-  <script defer src="portfolio.js?v=20261230-v22"></script>
-  <script defer src="site.js?v=20261230-v22"></script>
+  <link rel="stylesheet" href="portfolio.css?v=20261230-v23">
+  <link rel="stylesheet" href="site.css?v=20261230-v23">
+  <link rel="stylesheet" href="cosmos.css?v=20261230-v23">
+  <link rel="stylesheet" href="nav.css?v=20261230-v23">
+  <link rel="stylesheet" href="lab.css?v=20261230-v23">
+  <link rel="stylesheet" href="nature.css?v=20261230-v23">
+  <link rel="stylesheet" href="perf.css?v=20261230-v23">
+  <script defer src="data.js?v=20261230-v23"></script>
+<script defer src="posts.js?v=20261230-v23"></script>
+  <script defer src="portfolio.js?v=20261230-v23"></script>
+  <script defer src="site.js?v=20261230-v23"></script>
 </head>
-<body class="home-v6 theme-blackhole lab-v20">
+<body class="home-v6 lab-v20">
   <a class="skip-link" href="#main-content">跳到主要内容</a>
   <header class="k-nav" data-k-nav>
     <div class="k-nav-bar">
@@ -63,7 +62,7 @@
         <div class="k-nav-pane-links">
           <a href="blog.html" tabindex="-1"><b>博客</b><span>全部公开导读与我的文章</span><i aria-hidden="true">↗</i></a>
           <a href="blog.html?category=__featured" tabindex="-1"><b>编辑精选</b><span>六个书架各选一条</span><i aria-hidden="true">↗</i></a>
-          <a href="index.html#latest" tabindex="-1"><b>最新文章</b><span>最近整理并发布的内容</span><i aria-hidden="true">↗</i></a>
+          <a href="index.html#collection" tabindex="-1"><b>最新文章</b><span>最近整理并发布的内容</span><i aria-hidden="true">↗</i></a>
           <a href="index.html#collection" tabindex="-1"><b>个人收藏</b><span>精选与最近更新先行展示</span><i aria-hidden="true">↗</i></a>
           <a href="updates.html" tabindex="-1"><b>更新记录</b><span>网站与内容的演进轨迹</span><i aria-hidden="true">↗</i></a>
         </div>
@@ -103,7 +102,7 @@
           <div class="k-nav-mobile-links"><div>
               <a href="blog.html"><b>博客</b><span>全部公开导读与我的文章</span></a>
               <a href="blog.html?category=__featured"><b>编辑精选</b><span>六个书架各选一条</span></a>
-              <a href="index.html#latest"><b>最新文章</b><span>最近整理并发布的内容</span></a>
+              <a href="index.html#collection"><b>最新文章</b><span>最近整理并发布的内容</span></a>
               <a href="index.html#collection"><b>个人收藏</b><span>精选与最近更新先行展示</span></a>
               <a href="updates.html"><b>更新记录</b><span>网站与内容的演进轨迹</span></a>
           </div></div>
@@ -149,9 +148,7 @@
     <!-- Hero：黑洞背景 + XAVIER LIN -->
     <section class="pf-hero" id="home">
       <div class="lab-hero-meta" aria-label="实验室状态">
-        <span><b>●</b> NATURE / LIQUID METAL LAB</span>
-        <span data-lab-coordinate>X 0500 / Y 0500</span>
-        <span>LOCAL TIME <span data-lab-clock>--:--:--</span></span>
+        <span><b>●</b> NATURE / LIQUID METAL LAB</span></span>
       </div>
       <div class="lab-hero-object" aria-hidden="true">
         <img decoding="async" data-fallback src="assets/nature-forest.svg" alt="" fetchpriority="high">
@@ -163,10 +160,6 @@
         <div><small>ROLE</small><strong>Visual Designer</strong></div>
         <div><small>FOCUS</small><strong>视觉系统 · AI 工具 · 知识产品</strong></div>
         <div><small>CONTACT</small><strong><a href="mailto:zhangta521597@gmail.com">zhangta521597@gmail.com</a></strong></div>
-        <div><small>STATUS</small><strong>持续实验中</strong></div>
-      </div>
-      <div class="pf-marquee" aria-label="主题书架与精选导读">
-        <div class="pf-marquee-track" id="pf-marquee-track"></div>
       </div>
     </section>
 
@@ -197,17 +190,7 @@
             <ul class="pf-skills" aria-label="能力标签">
               <li>视觉设计</li><li>知识管理</li><li>AI 工具</li><li>Vibe Coding</li>
             </ul>
-            <ol class="pf-timeline">
-              <li><time datetime="2026-01-30">2026 · 01</time><div><b>首批导读发布</b><span>六个主题书架与首批公开导读上线。</span></div></li>
-              <li><time datetime="2026-12-30">2026 · 12</time><div><b>补全与书架功能</b><span>公开笔记、RSS 订阅、我的书架、评分进度与摘录陆续补齐。</span></div></li>
-              <li><time>NOW</time><div><b>持续更新</b><span>新读到的好内容，会继续整理进这座书架。</span></div></li>
-            </ol>
           </div>
-          <div class="pf-metrics pf-reveal" aria-label="站点数据">
-            <div class="pf-metric"><b data-site-count="entries">30</b><span>条公开导读</span></div>
-            <div class="pf-metric"><b data-site-count="categories">6</b><span>个主题书架</span></div>
-            <div class="pf-metric"><b>18</b><span>个订阅来源</span></div>
-            <div class="pf-metric"><b>13</b><span>个 RSS 可订阅</span></div>
           </div>
         </div>
       </div>
@@ -256,61 +239,14 @@
       </div>
     </section>
 
-    <!-- 个人优势：能力卡片 -->
-    <section class="pf-dark pf-strengths" id="strengths">
-      <div class="pf-wrap">
-        <div class="pf-sec-head pf-reveal">
-          <span class="pf-kicker">03 / METHOD</span>
-          <h2>工作方法</h2>
-          <p>不堆砌标签，只保留这座知识书架已经实际用到的四种能力。</p>
-        </div>
-        <div class="pf-strength-grid">
-          <article class="pf-strength-card pf-reveal"><span>01</span><h3>知识管理</h3><p>把来源、分类、标签与笔记组织成可检索、可复用的结构。</p></article>
-          <article class="pf-strength-card pf-reveal"><span>02</span><h3>阅读整理</h3><p>从原文提炼摘要、要点、实践建议与值得继续追问的问题。</p></article>
-          <article class="pf-strength-card pf-reveal"><span>03</span><h3>AI 工具</h3><p>用 AI 辅助收集、归纳与更新，同时保留人工判断和来源核验。</p></article>
-          <article class="pf-strength-card pf-reveal"><span>04</span><h3>Vibe Coding</h3><p>把想法快速做成可打开、可使用、能持续迭代的个人产品。</p></article>
-        </div>
-      </div>
-    </section>
-
     <!-- 最新文章 + 个人卡/分类/标签侧栏（博客站版式） -->
-    <section class="pf-dark" id="latest">
-      <div class="pf-wrap">
-        <div class="pf-sec-head pf-reveal">
-          <span class="pf-kicker">04 / KNOWLEDGE INDEX</span>
-          <h2>知识索引</h2>
-          <p>最近整理并发布的公开导读与我的文章，全部内容在博客页。</p>
-        </div>
-        <div class="blog-layout">
-          <div id="latest-posts"></div>
-          <aside>
-            <div class="side-card profile-card">
-              <div class="profile-avatar" aria-hidden="true">X</div>
-              <h3>Xavier Lin</h3>
-              <p class="slogan">良马既闲，丽服有辉。</p>
-              <p class="profile-role">个人知识库书架的搭建者</p>
-              <p class="identity-email"><a href="mailto:zhangta521597@gmail.com">zhangta521597@gmail.com</a></p>
-              <p><a class="read-more" href="about.html">关于我 →</a> · <a class="read-more" href="https://github.com/xinistark">GitHub ↗</a></p>
-            </div>
-            <div class="side-card"><h3>分类</h3><ul class="side-cats" id="side-categories"></ul></div>
-            <div class="side-card"><h3>标签</h3><div class="side-tags" id="side-tags"></div></div>
-          </aside>
-        </div>
-        <a class="pf-all-link" href="blog.html">查看全部文章 <span aria-hidden="true">→</span></a>
-      </div>
-    </section>
-
-    <figure class="lab-nature-strip" aria-label="自然材料">
-      <img decoding="async" data-fallback src="assets/nature-coast.svg" alt="黑色沙滩、银色海浪与玄武岩悬崖" loading="lazy">
-      <figcaption><b>NATURE AS MATERIAL</b><br>山峦 / 森林 / 海岸 / 湖泊</figcaption>
-    </figure>
 
     <!-- 个人收藏画廊 -->
     <section class="pf-dark pf-collection" id="collection">
       <div class="pf-wrap">
         <div class="pf-sec-head pf-reveal">
-          <span class="pf-kicker">05 / MATERIAL LIBRARY</span>
-          <h2>材料库</h2>
+          <span class="pf-kicker">03 / KNOWLEDGE INDEX</span>
+          <h2>知识索引</h2>
           <p>编辑精选与最近更新先行展示；选择分类后，可查看该书架的全部内容。</p>
         </div>
         <div class="pf-filters" id="pf-filters" role="group" aria-label="按分类筛选收藏"></div>
@@ -324,11 +260,10 @@
   <!-- 联系方式：整屏收尾 -->
   <footer class="pf-footer" id="contact">
     <div class="pf-footer-inner">
-      <span class="pf-kicker pf-kicker-dark">06 / CONTACT</span>
+      <span class="pf-kicker pf-kicker-dark">04 / CONTACT</span>
       <h2 class="pf-footer-slogan">让想法<br>被看见。</h2>
       <p class="pf-contact-lead">视觉设计、知识产品、AI 工具或一次有趣的实验，都可以直接联系我。</p>
       <p class="pf-contact-identity"><strong>Xavier Lin</strong><a href="mailto:zhangta521597@gmail.com">zhangta521597@gmail.com</a></p>
-      <p class="pf-signature pf-signature-footer" aria-hidden="true">Xavier Lin</p>
       <div class="pf-footer-links">
         <a class="pf-btn pf-btn-dark" href="mailto:zhangta521597@gmail.com">发送邮件 <span aria-hidden="true">↗</span></a>
         <button class="pf-btn pf-btn-light" type="button" data-copy-email="zhangta521597@gmail.com">复制邮箱</button>
@@ -344,7 +279,7 @@
       </div>
     </div>
   </footer>
-  <script defer src="lab.js?v=20261230-v22"></script>
-  <script defer src="nav.js?v=20261230-v22"></script>
+  <script defer src="lab.js?v=20261230-v23"></script>
+  <script defer src="nav.js?v=20261230-v23"></script>
 </body>
 </html>

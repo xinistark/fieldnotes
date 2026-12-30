@@ -45,3 +45,18 @@ body::before,body::after,.fx-noise,.fx-aurora,.fx-particles,.cosmos-stars{displa
 @media (prefers-reduced-motion:reduce){
   .pf-marquee-track{animation:none!important}
 }
+
+
+/* v23 slim homepage */
+.article-cover{position:relative;height:clamp(220px,32vw,430px);overflow:hidden;margin:22px 0 8px}
+.article-cover b{position:absolute;left:22px;bottom:16px;z-index:1}
+.pf-dark{padding-block:clamp(72px,8vw,120px)!important}
+.pf-profile-visual{height:min(58vh,620px)}
+.pf-about-grid{grid-template-columns:minmax(0,980px)}
+.pf-work-cover{height:min(46vh,500px)}
+.lab-hero-data{grid-template-columns:1fr 1.2fr 1fr}
+@media (max-width:760px){
+  .lab-hero-data{grid-template-columns:1fr 1fr}
+  .lab-hero-data div:last-child{grid-column:1/-1}
+  .pf-profile-visual{height:48vh}
+}

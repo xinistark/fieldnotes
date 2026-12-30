@@ -6,23 +6,14 @@
   const fine = matchMedia("(hover: hover) and (pointer: fine)");
   const desktop = matchMedia("(min-width: 821px)");
 
-  if (desktop.matches && !reduced.matches) {
-    const field = document.createElement("div");
-    field.className = "lab-field";
-    field.setAttribute("aria-hidden", "true");
-    field.innerHTML = '<i class="lab-blob lab-blob-a"></i><i class="lab-blob lab-blob-b"></i>';
-    document.body.prepend(field);
-  }
 
   const object = document.querySelector(".lab-hero-object");
-  const readout = document.querySelector("[data-lab-coordinate]");
-  if (fine.matches && !reduced.matches && (object || readout)) {
+  if (fine.matches && !reduced.matches && object) {
     let raf = 0, x = .5, y = .5;
     const paint = () => {
       raf = 0;
       if (object) object.style.transform =
         "translate3d(" + ((x - .5) * -18).toFixed(1) + "px," + ((y - .5) * -12).toFixed(1) + "px,0)";
-      if (readout) readout.textContent =
         "X " + String(Math.round(x * 1000)).padStart(4, "0") +
         " / Y " + String(Math.round(y * 1000)).padStart(4, "0");
     };
@@ -33,23 +24,7 @@
     }, { passive: true });
   }
 
-  const clock = document.querySelector("[data-lab-clock]");
-  if (clock) {
-    const tick = () => {
-      clock.textContent = new Intl.DateTimeFormat("zh-CN", {
-        hour: "2-digit", minute: "2-digit", hour12: false
-      }).format(new Date());
-    };
-    tick();
-    setInterval(tick, 30000);
-  }
 
-  const marquee = document.querySelector(".pf-marquee-track");
-  if (marquee && "IntersectionObserver" in window) {
-    new IntersectionObserver(entries => {
-      marquee.style.animationPlayState = entries[0].isIntersecting ? "running" : "paused";
-    }).observe(marquee);
-  }
 
   document.querySelectorAll("[data-copy-email]").forEach(button => {
     button.addEventListener("click", async () => {

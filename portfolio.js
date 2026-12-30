@@ -55,40 +55,6 @@
     return node;
   };
 
-  /* Hero 底部 marquee：六大分类卡 + 每类一条精选导读，无缝循环 */
-  const track = document.getElementById("pf-marquee-track");
-  if (track) {
-    const cards = [];
-    CATEGORIES.forEach(category => {
-      const list = byCategory(category);
-      cards.push({
-        href: "blog.html?category=" + encodeURIComponent(category),
-        color: CATEGORY_COLORS[category],
-        small: CATEGORY_EN[category],
-        title: category,
-        meta: list.length + " 条导读 · 进入书架 →"
-      });
-      if (list[0]) {
-        cards.push({
-          href: entryHref(list[0]),
-          color: "#ffffff",
-          small: "精选导读 · " + category,
-          title: list[0].title,
-          meta: list[0].source || ""
-        });
-      }
-    });
-    const buildSet = hidden => cards.map(card => {
-      const a = el("a", "pf-marquee-card");
-      a.href = card.href;
-      a.style.setProperty("--cat", card.color);
-      if (hidden) { a.setAttribute("aria-hidden", "true"); a.tabIndex = -1; }
-      a.append(el("small", "", card.small), el("b", "", card.title), el("span", "", card.meta));
-      return a;
-    });
-    track.append(...buildSet(false), ...buildSet(true));
-  }
-
   /* 个人收藏画廊：最近精选 + 分类筛选 */
   const gallery = document.getElementById("pf-gallery");
   const filtersBox = document.getElementById("pf-filters");
@@ -131,7 +97,7 @@
       const featured = sorted.filter(entry => entry.featured);
       const featuredIds = new Set(featured.map(entry => entry.id));
       const list = filter === "全部"
-        ? [...featured, ...sorted.filter(entry => !featuredIds.has(entry.id))].slice(0, 12)
+        ? [...featured, ...sorted.filter(entry => !featuredIds.has(entry.id))].slice(0, 6)
         : byCategory(filter);
       gallery.replaceChildren(...list.map(galleryCard));
       if (countBox) {
@@ -143,21 +109,6 @@
     }
     renderGallery("全部");
   }
-
-  /* 导航高亮 */
-  const navLinks = [...document.querySelectorAll(".pf-nav-links a")];
-  const sections = [...document.querySelectorAll("main > section[id], footer[id]")];
-  function updateNavigation() {
-    const position = window.scrollY + 160;
-    let current = "home";
-    sections.forEach(section => { if (section.offsetTop <= position) current = section.id; });
-    navLinks.forEach(link => {
-      if (link.hash === "#" + current) link.setAttribute("aria-current", "page");
-      else link.removeAttribute("aria-current");
-    });
-  }
-  window.addEventListener("scroll", updateNavigation, { passive: true });
-  updateNavigation();
 
   /* 滚动 reveal */
   function observeReveals(nodes) {
