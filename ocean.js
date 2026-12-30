@@ -15,30 +15,31 @@
   let raf = 0;
   let running = false;
   let last = performance.now();
+  const pointer = { x: -1, y: -1 };
 
   const rand = (min, max) => min + Math.random() * (max - min);
-  const fish = Array.from({ length: 18 }, (_, i) => ({
-    x: rand(0.62, 0.83),
-    y: rand(0.30, 0.70),
-    size: rand(9, 22),
-    speed: rand(0.010, 0.026) * (i % 3 === 0 ? -1 : 1),
+  const fish = Array.from({ length: 26 }, (_, i) => ({
+    x: rand(0.54, 0.78),
+    y: rand(0.38, 0.60),
+    size: rand(10, 26),
+    speed: rand(0.022, 0.052) * (i % 3 === 0 ? -1 : 1),
     phase: rand(0, Math.PI * 2),
-    drift: rand(0.004, 0.012),
+    drift: rand(0.008, 0.020),
     hue: rand(24, 42),
     alpha: rand(0.58, 0.96)
   }));
-  const bubbles = Array.from({ length: 42 }, () => ({
-    x: rand(0.58, 0.88),
-    y: rand(0.18, 0.92),
+  const bubbles = Array.from({ length: 76 }, () => ({
+    x: rand(0.52, 0.80),
+    y: rand(0.36, 0.64),
     r: rand(0.7, 2.6),
-    speed: rand(0.008, 0.028),
+    speed: rand(0.018, 0.050),
     phase: rand(0, Math.PI * 2)
   }));
 
   function bounds() {
     return width < 820
-      ? { left: 0.46, right: 0.94, top: 0.24, bottom: 0.76 }
-      : { left: 0.595, right: 0.845, top: 0.25, bottom: 0.74 };
+      ? { left: 0.10, right: 0.88, top: 0.37, bottom: 0.61 }
+      : { left: 0.525, right: 0.795, top: 0.375, bottom: 0.605 };
   }
 
   function resize() {
@@ -127,6 +128,14 @@
     for (const f of fish) {
       if (!reduced && dt) {
         f.x += f.speed * dt;
+        const dx = f.x - pointer.x;
+        const dy = f.y - pointer.y;
+        const dist = Math.hypot(dx, dy);
+        if (dist > 0 && dist < 0.11) {
+          f.x += (dx / dist) * 0.10 * dt;
+          f.y += (dy / dist) * 0.055 * dt;
+          if (Math.abs(dx) > 0.015) f.speed = Math.sign(dx) * Math.abs(f.speed);
+        }
         f.y += Math.sin(time * 0.0007 + f.phase) * 0.000035;
         if (f.x > b.right) { f.x = b.right; f.speed = -Math.abs(f.speed); }
         if (f.x < b.left) { f.x = b.left; f.speed = Math.abs(f.speed); }
@@ -157,6 +166,12 @@
     cancelAnimationFrame(raf);
   }
 
+  hero.addEventListener('pointermove', event => {
+    const rect = hero.getBoundingClientRect();
+    pointer.x = (event.clientX - rect.left) / rect.width;
+    pointer.y = (event.clientY - rect.top) / rect.height;
+  }, { passive: true });
+  hero.addEventListener('pointerleave', () => { pointer.x = -1; pointer.y = -1; });
   resize();
   window.addEventListener('resize', resize, { passive: true });
   document.addEventListener('visibilitychange', () => document.hidden ? stop() : start());
