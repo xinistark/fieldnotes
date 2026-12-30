@@ -199,3 +199,10 @@ body.write-page{padding-top:84px}
 .write-owner{margin:14px 0 0;color:#aebdd2;font-size:13px;line-height:1.7}
 .write-owner strong{color:#fff}
 .write-owner a{color:#e6c37c;text-decoration:none;word-break:break-all}
+
+/* Keep navigation links reachable on short desktop viewports. */
+.k-nav-panel {
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}

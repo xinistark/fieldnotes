@@ -69,7 +69,7 @@
   if (!project) {
     set("project-title", "未找到该作品");
     set("project-summary", "这个链接指向的作品不存在。请返回作品集选择一个已有项目。");
-    document.getElementById("project-action").href = "index.html#works";
+    document.getElementById("project-action").href = "/#works";
     set("project-action", "返回作品集");
     document.getElementById("project-story").hidden = true;
     document.getElementById("project-meta").hidden = true;

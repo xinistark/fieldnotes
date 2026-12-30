@@ -120,6 +120,7 @@
       const normalized = normalizePlanning(next);
       localStorage.setItem(planningKey, JSON.stringify(normalized));
       planning = normalized;
+      if (window.KnowledgeCloud) window.KnowledgeCloud.schedulePush();
       return true;
     } catch (_) { toast("保存失败，请检查浏览器存储。"); return false; }
   }
@@ -137,7 +138,11 @@
   }
   const persist = () => {
     if (!demo) return true;
-    try { localStorage.setItem(storageKey, JSON.stringify(entries)); return true; }
+    try {
+      localStorage.setItem(storageKey, JSON.stringify(entries));
+      if (window.KnowledgeCloud) window.KnowledgeCloud.schedulePush();
+      return true;
+    }
     catch (_) { toast("保存失败，请检查浏览器存储。"); return false; }
   };
   async function restoreBackup(file) {
@@ -1008,4 +1013,5 @@
   render();
   openRouteEntry();
   warnUnknownRoute();
+  window.addEventListener("knowledge:cloud-sync", () => { location.reload(); });
 })();

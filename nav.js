@@ -82,6 +82,8 @@
     const name = trigger.dataset.navTrigger;
     trigger.addEventListener("pointerenter", event => {
       if (!finePointer.matches || event.pointerType === "touch") return;
+      if (pinned && active !== name) return;
+      if (active !== name && panes.some(pane => pane.contains(document.activeElement))) return;
       open(name, { pin: pinned && active === name });
     });
     trigger.addEventListener("click", () => {
@@ -106,7 +108,7 @@
     if (finePointer.matches && event.pointerType !== "touch") scheduleClose();
   });
   nav.addEventListener("focusout", event => {
-    if (!nav.contains(event.relatedTarget) && !pinned) scheduleClose();
+    if (!nav.contains(event.relatedTarget) && event.relatedTarget) close();
   });
   document.addEventListener("pointerdown", event => {
     if (active && !nav.contains(event.target)) close();
@@ -151,7 +153,10 @@
     nav.classList.toggle("is-mobile-open", openMobile);
     document.documentElement.style.overflow = openMobile ? "hidden" : "";
     if (burger) burger.setAttribute("aria-expanded", String(openMobile));
-    if (mobile) mobile.setAttribute("aria-hidden", String(!openMobile));
+    if (mobile) {
+      mobile.setAttribute("aria-hidden", String(!openMobile));
+      mobile.inert = !openMobile;
+    }
     if (openMobile) close();
   }
   if (burger) {
@@ -167,9 +172,13 @@
         item.classList.remove("is-open");
         item.querySelector("[data-mobile-trigger]")
           ?.setAttribute("aria-expanded", "false");
+        const links = item.querySelector(".k-nav-mobile-links");
+        if (links) links.inert = true;
       });
       section.classList.toggle("is-open", willOpen);
       trigger.setAttribute("aria-expanded", String(willOpen));
+      const links = section.querySelector(".k-nav-mobile-links");
+      if (links) links.inert = !willOpen;
     });
   });
   nav.querySelectorAll(".k-nav-mobile a").forEach(link => {
@@ -184,6 +193,8 @@
   });
   syncScrolled();
   close();
+  setMobile(false);
+  nav.querySelectorAll(".k-nav-mobile-links").forEach(links => { links.inert = true; });
 
   /* Image fallback: keep the gradient surface if a local asset ever fails. */
   document.querySelectorAll("img[data-fallback]").forEach(img => {

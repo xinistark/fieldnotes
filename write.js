@@ -228,9 +228,11 @@
     els.stats.textContent = wordCount(body) + " 字 · 约 " + readingMinutes(body) + " 分钟";
     updateActionState();
   }
+  const deletedIds = [];
   function persist(showStatus = true) {
     if (saveRecords(records)) {
       if (showStatus) els.status.textContent = "已保存 " + timeStr(Date.now());
+      if (window.KnowledgeCloud) window.KnowledgeCloud.schedulePush(deletedIds);
       return true;
     }
     els.status.textContent = "保存失败，请检查浏览器存储";
@@ -336,6 +338,7 @@
     if (!r) return;
     if (!window.confirm("删除「" + (r.title || "未命名记录") + "」？此操作不可恢复。")) return;
     if (r.status === "published") unpublishRecord(r);
+    deletedIds.push(r.id);
     records = records.filter(x => x.id !== r.id);
     currentId = records.length ? records[0].id : null;
     persist(); renderEditor(); renderList(); toast("已删除");
@@ -377,13 +380,15 @@
       : "上次完整备份：" + new Date(last).toLocaleString("zh-CN") + "。";
     els.backupStatus.classList.toggle("backup-warning", days >= 7);
   };
-  const tokenValue = () => {
-    const token = els.token.value.trim();
-    if (token) sessionStorage.setItem("knowledge-github-token-session", token);
-    return token || sessionStorage.getItem("knowledge-github-token-session") || "";
-  };
-  if (els.token) els.token.value = sessionStorage.getItem("knowledge-github-token-session") || "";
   refreshBackupStatus();
+  const reloadFromCloud = () => {
+    records = loadRecords();
+    if (currentId && !records.some(r => r.id === currentId)) currentId = records[0] ? records[0].id : null;
+    renderEditor();
+    renderList();
+  };
+  window.addEventListener("knowledge:cloud-sync", reloadFromCloud);
+  window.addEventListener("knowledge:owner-login", reloadFromCloud);
 
   $("export-backup").addEventListener("click", () => {
     if (current()) { collect(); persist(false); }
@@ -408,49 +413,6 @@
       toast(error.message || "无法导入备份");
     }
   });
-  $("clear-token").addEventListener("click", () => {
-    sessionStorage.removeItem("knowledge-github-token-session");
-    els.token.value = "";
-    setDataStatus("GitHub Token 已从本次会话清除。");
-  });
-  $("sync-upload").addEventListener("click", async () => {
-    if (current()) { collect(); persist(false); }
-    setDataStatus("正在加密并同步…");
-    try {
-      const result = await publishApi.uploadEncryptedSync({
-        token: tokenValue(),
-        passphrase: els.passphrase.value,
-        payload: publishApi.collectLocalData()
-      });
-      publishApi.markBackup();
-      refreshBackupStatus();
-      setDataStatus("加密同步完成：" + new Date(result.createdAt).toLocaleString("zh-CN") +
-        "。仓库中保存的只是密文。");
-      toast("加密同步完成");
-    } catch (error) {
-      setDataStatus(error.message || "加密同步失败");
-    }
-  });
-  $("sync-restore").addEventListener("click", async () => {
-    if (!window.confirm("恢复会先下载一份当前完整备份，再把加密同步内容合并进来。继续吗？")) return;
-    setDataStatus("正在下载并解密…");
-    try {
-      publishApi.downloadJson("knowledge-before-restore-" + todayStr().replace(/-/g, "") + ".json",
-        publishApi.collectLocalData());
-      const payload = await publishApi.downloadEncryptedSync({
-        token: tokenValue(),
-        passphrase: els.passphrase.value
-      });
-      const result = publishApi.importLocalData(payload);
-      records = loadRecords();
-      currentId = records.length ? records[0].id : null;
-      renderEditor(); renderList(); refreshBackupStatus();
-      setDataStatus("恢复完成：条目 " + result.entriesChanged + "，写作记录 " + result.writingChanged + "。");
-      toast("加密同步已恢复");
-    } catch (error) {
-      setDataStatus(error.message || "恢复失败");
-    }
-  });
   els.packageBtn.addEventListener("click", () => {
     const record = collect(); persist(false); renderList();
     try {
@@ -463,28 +425,43 @@
   });
   els.publicBtn.addEventListener("click", async () => {
     const record = collect(); persist(false); renderList();
-    if (!window.confirm("将把《" + record.title + "》发布到公开网站 awmd23.xyz，并同步 RSS、sitemap 与更新记录。继续吗？")) return;
+    if (!window.KnowledgeCloud || !window.KnowledgeCloud.state.owner) {
+      toast("请先登录站主账号，再公开发布");
+      return;
+    }
+    if (!window.confirm("将把《" + record.title + "》公开发布到网站。继续吗？")) return;
     els.publicBtn.disabled = true;
-    setDataStatus("正在发布到公开网站…");
+    setDataStatus("正在公开发布…");
     try {
-      const result = await publishApi.publishToGitHub({
-        token: tokenValue(),
-        record,
-        onStatus: setDataStatus
-      });
-      record.publicId = result.entry.id;
-      record.publicUrl = result.entry.url;
-      record.publicUpdatedAt = Date.parse(result.entry.publishedAt);
-      record.updatedAt = Date.now();
+      await window.KnowledgeCloud.pushNow(deletedIds);
+      const result = await window.KnowledgeCloud.publishRecord(record.id, "public");
+      if (!result.httpOk) throw new Error(result.error || "公开发布失败");
+      record.visibility = "public";
+      record.status = "published";
+      record.publishedAt = Date.now();
       persist(); renderEditor(); renderList();
-      setDataStatus("已提交到 GitHub（" + result.commitSha.slice(0, 7) +
-        "），Cloudflare 部署后即可在公开网站看到。");
-      toast("公开文章已提交，等待部署");
+      setDataStatus("已公开发布。访客可在博客中看到这篇文章。");
+      toast("已公开发布");
     } catch (error) {
-      setDataStatus(error.message || "公开网站发布失败");
+      setDataStatus(error.message || "公开发布失败");
     } finally {
       updateActionState();
     }
+  });
+  const unpublishBtn = $("unpublish-public");
+  if (unpublishBtn) unpublishBtn.addEventListener("click", async () => {
+    const record = current();
+    if (!record) return;
+    if (!window.KnowledgeCloud || !window.KnowledgeCloud.state.owner) {
+      toast("请先登录站主账号");
+      return;
+    }
+    const result = await window.KnowledgeCloud.publishRecord(record.id, "private");
+    if (!result.httpOk) { toast(result.error || "取消公开失败"); return; }
+    record.visibility = "private";
+    record.status = "draft";
+    persist(); renderEditor(); renderList();
+    toast("已取消公开");
   });
 
   window.addEventListener("beforeunload", () => { if (current()) { collect(); persist(false); } });

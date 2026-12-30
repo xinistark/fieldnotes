@@ -36,7 +36,7 @@ body.write-page{
   background:var(--panel);border:1px solid var(--line);border-radius:20px;
   backdrop-filter:blur(14px);box-shadow:0 24px 60px rgba(0,0,0,.42);
 }
-.write-side{padding:20px;position:sticky;top:84px;max-height:calc(100vh - 110px);display:flex;flex-direction:column}
+.write-side{padding:20px;position:sticky;top:84px;max-height:calc(100vh - 110px);display:flex;flex-direction:column;overflow:auto}
 .write-side-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
 .write-kicker{margin:0 0 4px;font-size:11px;letter-spacing:.24em;color:var(--faint)}
 .write-side h1{margin:0;font-size:24px}

@@ -2,7 +2,7 @@
   "use strict";
   const legacy = /^(#entry=|#(?:overview|radar|library|notes|tags|sources)(?:\?|$))/;
   if (legacy.test(location.hash)) {
-    location.replace("workspace.html" + location.hash);
+    location.replace("/workspace" + location.hash);
     return;
   }
   if (location.hash === "#knowledge") {
@@ -34,7 +34,7 @@
     rows.findIndex(row => row && row.id === entry.id) === index);
   const published = entries.filter(e => e.published === true && e.id && e.title);
   const byCategory = category => published.filter(e => e.category === category);
-  const entryHref = entry => "article.html?id=" + encodeURIComponent(entry.id);
+  const entryHref = entry => "/article?id=" + encodeURIComponent(entry.id);
   const entryTime = entry => Date.parse(entry.capturedAt || entry.publishedAt || "") || 0;
   document.querySelectorAll("[data-site-count]").forEach(node => {
     node.textContent = node.dataset.siteCount === "categories"
