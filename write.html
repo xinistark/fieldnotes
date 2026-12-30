@@ -23,14 +23,16 @@
   <title>写作台 · Knowledge</title>
   <link rel="alternate" type="application/rss+xml" title="Knowledge RSS" href="feed.xml">
   <link rel="preload" as="image" href="assets/cosmos-vortex.svg">
-  <link rel="stylesheet" href="write.css?v=20261230-v16">
-  <link rel="stylesheet" href="fx.css?v=20261230-v16">
-  <link rel="stylesheet" href="cosmos.css?v=20261230-v16">
-  <script defer src="write.js?v=20261230-v16"></script>
-  <script defer src="fx.js?v=20261230-v16"></script>
-  <script defer src="cosmos.js?v=20261230-v16"></script>
+  <link rel="stylesheet" href="write.css?v=20261230-v18">
+  <link rel="stylesheet" href="fx.css?v=20261230-v18">
+  <link rel="stylesheet" href="cosmos.css?v=20261230-v18">
+  <script defer src="publish.js?v=20261230-v18"></script>
+  <script defer src="write.js?v=20261230-v18"></script>
+  <script defer src="fx.js?v=20261230-v18"></script>
+  <script defer src="cosmos.js?v=20261230-v18"></script>
 </head>
 <body class="write-page theme-vortex">
+  <a class="skip-link" href="#main-content">跳到主要内容</a>
   <header class="write-top">
     <a class="write-brand" href="index.html" aria-label="Knowledge 首页"><span class="write-mark">K</span>knowledge</a>
     <nav class="write-nav" aria-label="网站导航">
@@ -43,7 +45,7 @@
     <a class="write-workspace" href="workspace.html?workspace=personal#overview">进入工作台 ↗</a>
   </header>
 
-  <main class="write-layout">
+  <main id="main-content" class="write-layout">
     <aside class="write-side" aria-label="我的记录">
       <div class="write-side-head">
         <div>
@@ -62,8 +64,35 @@
       </label>
       <div class="write-filters" id="category-filters" role="group" aria-label="按分类筛选"></div>
       <div class="write-list" id="record-list"></div>
-      <p class="write-note">内容只保存在当前浏览器。换设备或清缓存前，请导出备份：下方可导出全部 Markdown，工作台「工作流与备份」的 JSON 备份也包含写作记录。</p>
+      <p class="write-note" id="backup-status">内容默认保存在当前浏览器。建议定期导出完整备份，或使用加密同步。</p>
       <button type="button" class="btn btn-wide" id="export-all" disabled>导出全部记录 Markdown</button>
+      <details class="data-panel" id="data-panel">
+        <summary>数据、发布与加密同步</summary>
+        <div class="data-panel-body">
+          <p>完整备份包含写作记录、书架条目、阅读规划与本机留言。加密同步只把密文写入 GitHub 仓库。</p>
+          <div class="data-actions">
+            <button type="button" class="btn" id="export-backup">导出完整备份</button>
+            <label class="btn file-btn">导入完整备份
+              <input id="import-backup" type="file" accept=".json,application/json">
+            </label>
+          </div>
+          <label class="data-field">GitHub Token
+            <input id="github-token" type="password" autocomplete="off" placeholder="仅保存在本次浏览器会话">
+          </label>
+          <p class="data-help">需要对 xinistark/fieldnotes 的 Contents 读写权限。
+            <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">创建细粒度 Token ↗</a>
+          </p>
+          <label class="data-field">加密同步口令
+            <input id="sync-passphrase" type="password" autocomplete="new-password" placeholder="至少 12 个字符，请自行保管">
+          </label>
+          <div class="data-actions">
+            <button type="button" class="btn" id="sync-upload">加密同步到 GitHub</button>
+            <button type="button" class="btn" id="sync-restore">从加密同步恢复</button>
+            <button type="button" class="btn" id="clear-token">清除 Token</button>
+          </div>
+          <p class="data-status" id="data-status" role="status" aria-live="polite"></p>
+        </div>
+      </details>
     </aside>
 
     <section class="write-main" aria-label="写作编辑器">
@@ -103,7 +132,9 @@
           <button type="button" class="btn" id="copy-record" disabled>复制一篇</button>
           <button type="button" class="btn" id="export-one" disabled>导出本篇 Markdown</button>
           <button type="button" class="btn btn-danger" id="delete-record" disabled>删除</button>
-          <button type="button" class="btn btn-primary" id="publish-record" disabled>发布到书架</button>
+          <button type="button" class="btn" id="publish-package" disabled>生成公开文章包</button>
+          <button type="button" class="btn" id="publish-public" disabled>发布到公开网站</button>
+          <button type="button" class="btn btn-primary" id="publish-record" disabled>发布到本机书架</button>
         </div>
       </div>
     </section>

@@ -1,4 +1,4 @@
-/* Knowledge v16 image-led cosmos theme.
+/* Knowledge v18 image-led cosmos theme.
    The supplied black-hole / ring / star-wave / vortex images provide the visual system.
    This layer only adds a restrained three-depth star field; no generated planet or constellation. */
 (function () {
@@ -32,7 +32,7 @@
     document.body.prepend(el);
     return { el: el, depth: cfg.depth, scroll: cfg.scroll };
   });
-  window.KNOWLEDGE_COSMOS = { starLayers: starLayers.length, theme: "image-cosmos-v16" };
+  window.KNOWLEDGE_COSMOS = { starLayers: starLayers.length, theme: "image-cosmos-v18" };
 
   document.querySelectorAll("[data-copy-email]").forEach(function (button) {
     button.addEventListener("click", async function () {
@@ -75,3 +75,11 @@
     document.addEventListener("visibilitychange", requestParallax);
   }
 })();
+
+
+/* v18 offline shell; registration failures never block reading. */
+if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("sw.js").catch(function () {});
+  });
+}

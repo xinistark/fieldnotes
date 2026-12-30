@@ -10,17 +10,22 @@
     });
   };
   var CATS = ["科技与工程", "商业与产品", "经济与社会", "科学与自然", "人与组织", "文化与历史"];
-  var COLORS = { "科技与工程": "#7ec8f7", "商业与产品": "#ffd166", "经济与社会": "#b6f09c",
-    "科学与自然": "#8fe3c0", "人与组织": "#ffb3a0", "文化与历史": "#cdb6f5" };
-  var entries = ((window.FIELDNOTES_DATA || {}).entries || [])
-    .filter(function (e) { return e.published === true && e.id && e.title; });
+  var COLORS = { "科技与工程": "#8fc2ff", "商业与产品": "#e6c37c", "经济与社会": "#b9d9ff",
+    "科学与自然": "#dbe7f5", "人与组织": "#a9c6e8", "文化与历史": "#dbe7f5" };
+  var entries = [
+    ...(((window.FIELDNOTES_DATA || {}).entries) || []),
+    ...(Array.isArray(window.FIELDNOTES_POSTS) ? window.FIELDNOTES_POSTS : [])
+  ].filter(function (e, index, rows) {
+    return e && e.published === true && e.id && e.title &&
+      rows.findIndex(function (row) { return row && row.id === e.id; }) === index;
+  });
   var byDate = entries.slice().sort(function (a, b) {
     return (Date.parse(b.capturedAt || "") || 0) - (Date.parse(a.capturedAt || "") || 0);
   });
 
   /* ---------- 7. 六大分类自生成 SVG 封面（不同母题） ---------- */
   function coverSVG(cat) {
-    var c = COLORS[cat] || "#7ec8f7";
+    var c = COLORS[cat] || "#8fc2ff";
     var head = '<svg class="fx-cover-svg" viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">' +
       '<defs><linearGradient id="g' + CATS.indexOf(cat) + '" x1="0" y1="0" x2="1" y2="1">' +
       '<stop offset="0" stop-color="' + c + '"/><stop offset="1" stop-color="#ffffff" stop-opacity=".25"/></linearGradient></defs>' +
@@ -128,37 +133,9 @@
     footer.append(mark);
   });
 
-  /* ---------- 6. Bento 精选区（首页） ---------- */
-  var bento = document.getElementById("bento-grid");
-  if (bento && entries.length) {
-    var latest = byDate[0];
-    var tags = {};
-    entries.forEach(function (e) { (e.tags || []).forEach(function (t) { tags[t] = (tags[t] || 0) + 1; }); });
-    var topTags = Object.keys(tags).sort(function (a, b) { return tags[b] - tags[a]; }).slice(0, 5);
-    var random = entries[Math.floor(Math.random() * entries.length)];
-    bento.innerHTML =
-      '<a class="bento-card bento-big" href="article.html?id=' + encodeURIComponent(latest.id) + '">' +
-        '<span class="bento-cover">' + coverSVG(latest.category) + "</span>" +
-        "<small>最新导读 · " + esc(latest.category) + "</small><b>" + esc(latest.title) + "</b>" +
-        "<span>" + esc(latest.summary || "") + "</span></a>" +
-      '<div class="bento-card bento-stat"><small>公开导读</small><b>' + entries.length + "</b><span>六个书架持续整理中</span></div>" +
-      '<div class="bento-card bento-quote"><small>座右</small><b>良马既闲，丽服有辉。</b><span>把阅读变成可复用的思考</span></div>' +
-      '<div class="bento-card bento-wide"><small>主题书架</small><div class="bento-cats">' +
-        CATS.map(function (c) {
-          return '<a href="blog.html?category=' + encodeURIComponent(c) + '">' + esc(c) + "</a>";
-        }).join("") + "</div><span>按领域进入，点开一条继续探索</span></div>" +
-      '<a class="bento-card" id="bento-random" href="article.html?id=' + encodeURIComponent(random.id) + '">' +
-        "<small>随机翻一条</small><b>" + esc(random.title) + "</b><span>" + esc(random.category) + " · 换一条看看 →</span></a>" +
-      '<div class="bento-card"><small>常用标签</small><div class="bento-cats">' +
-        topTags.map(function (t) {
-          return '<a href="blog.html?tag=' + encodeURIComponent(t) + '"># ' + esc(t) + "</a>";
-        }).join("") + "</div></div>" +
-      '<a class="bento-card" href="feed.xml"><small>RSS 订阅</small><b>13 个来源可订阅</b><span>新导读第一时间送达 →</span></a>';
-  }
-
   /* ---------- 8. stagger reveal ---------- */
   var revealNodes = document.querySelectorAll(
-    ".bento-card,.post-card,.shelf-card,.side-card,.pf-metric,.page-head,.article-main>*");
+    ".post-card,.shelf-card,.side-card,.pf-metric,.page-head,.article-main>*");
   if ("IntersectionObserver" in window && !reduced.matches) {
     var io = new IntersectionObserver(function (items) {
       items.forEach(function (item) {
@@ -208,8 +185,6 @@
           var depth = i === 0 ? 26 : -18;
           orb.style.transform = "translate3d(" + dx * depth + "px," + dy * depth + "px,0)";
         });
-        var art = hero.querySelector(".pf-hero-art");
-        if (art) art.style.translate = (dx * -12) + "px " + (dy * -8) + "px";
       });
     }
   }
@@ -314,7 +289,7 @@
       requestAnimationFrame(follow);
     })();
 
-    var CARD_SEL = ".post-card,.pf-work-card,.pf-gallery-card,.shelf-card,.side-card,.bento-card";
+    var CARD_SEL = ".post-card,.pf-work-card,.pf-gallery-card,.shelf-card,.side-card";
     document.addEventListener("pointermove", function (ev) {
       var card = ev.target.closest(CARD_SEL);
       if (!card) return;
@@ -323,7 +298,7 @@
       var py = (ev.clientY - r.top) / r.height;
       card.style.setProperty("--mx", (px * 100) + "%");
       card.style.setProperty("--my", (py * 100) + "%");
-      if (card.matches(".pf-work-card,.pf-gallery-card,.shelf-card,.bento-card")) {
+      if (card.matches(".pf-work-card,.pf-gallery-card,.shelf-card")) {
         if (!card.querySelector(":scope > .fx-glare")) {
           var glare = document.createElement("span");
           glare.className = "fx-glare"; glare.setAttribute("aria-hidden", "true");

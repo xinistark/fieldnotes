@@ -80,7 +80,15 @@
       return (url.hostname.replace(/^www\./, "") + (path && path !== "/" ? path : "")).slice(0, 120);
     } catch (_) { return "未命名收藏"; }
   };
-  const initial = window.FIELDNOTES_DATA || { mode: "public", entries: [] };
+  const initialData = window.FIELDNOTES_DATA || { mode: "public", entries: [] };
+  const initial = {
+    ...initialData,
+    entries: [
+      ...(Array.isArray(initialData.entries) ? initialData.entries : []),
+      ...(Array.isArray(window.FIELDNOTES_POSTS) ? window.FIELDNOTES_POSTS : [])
+    ].filter((entry, index, rows) => entry && entry.id &&
+      rows.findIndex(row => row && row.id === entry.id) === index)
+  };
   const workspaceMode = new URLSearchParams(location.search || "").get("workspace");
   const personal = workspaceMode === "personal";
   const demo = personal || (workspaceMode !== "public" && initial.mode === "demo");
@@ -123,7 +131,7 @@
       if (Array.isArray(saved)) {
         // Keep existing edits and add newly bundled editorial guides once by ID.
         const savedIds = new Set(saved.map(e => String(e.id)));
-        entries = [...saved, ...entries.filter(e => String(e.id).startsWith("guide-") && !savedIds.has(String(e.id)))];
+        entries = [...saved, ...entries.filter(e => /^(guide|post)-/.test(String(e.id)) && !savedIds.has(String(e.id)))];
       }
     } catch (_) { /* The offline preview also works without browser storage. */ }
   }
@@ -201,6 +209,21 @@
           localStorage.setItem(key, JSON.stringify([...byId.values()]
             .sort((a, b) => (Number(b.updatedAt) || 0) - (Number(a.updatedAt) || 0))));
         } catch (_) { /* Writing records are optional in a backup. */ }
+      }
+      if (personal && !Array.isArray(backup) && backup.comments && typeof backup.comments === "object") {
+        try {
+          const key = "knowledge-comments-v1";
+          const existing = JSON.parse(localStorage.getItem(key) || "{}");
+          for (const [id, rows] of Object.entries(backup.comments)) {
+            const seen = new Set((existing[id] || []).map(row => [row.name, row.text, row.at].join("\u0000")));
+            existing[id] = [...(existing[id] || [])];
+            for (const row of Array.isArray(rows) ? rows : []) {
+              const marker = [row.name, row.text, row.at].join("\u0000");
+              if (!seen.has(marker)) existing[id].push(row);
+            }
+          }
+          localStorage.setItem(key, JSON.stringify(existing));
+        } catch (_) { /* Comments are optional in a backup. */ }
       }
       if (modal.open) modal.close();
       render();
@@ -901,7 +924,13 @@
     else if (el.hasAttribute("data-backup")) {
       let writing = [];
       try { writing = JSON.parse(localStorage.getItem("knowledge-writing-records-v1") || "[]"); } catch (_) { writing = []; }
-      const backup = personal ? { version: 4, entries, tools: planning, writing: Array.isArray(writing) ? writing : [] } : entries;
+      let comments = {};
+      try { comments = JSON.parse(localStorage.getItem("knowledge-comments-v1") || "{}"); } catch (_) { comments = {}; }
+      const backup = personal ? {
+        version: 5, exportedAt: new Date().toISOString(), entries, tools: planning,
+        writing: Array.isArray(writing) ? writing : [], comments
+      } : entries;
+      try { localStorage.setItem("knowledge-last-backup-at-v1", new Date().toISOString()); } catch (_) {}
       const blob = new Blob([JSON.stringify(backup, null, 2)], { type: "application/json" });
       const url = URL.createObjectURL(blob);
       const link = document.createElement("a");
@@ -944,7 +973,7 @@
     '<div class="modal-actions"><button class="secondary" data-backup>导出备份</button>' +
     '<button class="secondary" data-export-md>导出 Markdown 笔记</button></div>' +
     '<p><label>导入备份 <input id="restore-file" type="file" accept=".json,application/json"></label></p>' +
-    '<p>本机工作区尚未连接账号或云端，备份需要自行保管。</p>' :
+    '<p>完整备份包含条目、规划、写作记录与本机留言。写作台还可把备份加密后同步到 GitHub，换设备时用同一口令恢复。</p>' :
     '<h2 id="modal-title">工作流说明</h2><p>公开导读按固定流程整理：先从订阅来源与日常阅读中收集线索，再核对原文、写摘要与要点，最后发布到这个静态站点。</p>' +
     '<ol><li>从订阅目录与阅读中收集线索，按链接去重</li><li>核对来源，整理摘要、要点、实践建议与公开笔记</li><li>发布为静态页面，并通过 RSS 提供更新</li></ol>' +
     '<p>公开页面只展示已整理内容；收藏与私人笔记保存在本机工作区，不会出现在公开站点上。</p>' +

@@ -23,15 +23,17 @@
   <title>Xavier Lin · Knowledge</title>
   <link rel="alternate" type="application/rss+xml" title="Knowledge RSS" href="feed.xml">
   <link rel="preload" as="image" href="assets/cosmos-blackhole-wide.svg">
-  <link rel="stylesheet" href="portfolio.css?v=20261230-v16">
-  <link rel="stylesheet" href="site.css?v=20261230-v16">
-  <link rel="stylesheet" href="fx.css?v=20261230-v16">
-  <link rel="stylesheet" href="cosmos.css?v=20261230-v16">
-  <script defer src="data.js?v=20261230-v16"></script>
-  <script defer src="portfolio.js?v=20261230-v16"></script>
-  <script defer src="site.js?v=20261230-v16"></script>
+  <link rel="stylesheet" href="portfolio.css?v=20261230-v18">
+  <link rel="stylesheet" href="site.css?v=20261230-v18">
+  <link rel="stylesheet" href="fx.css?v=20261230-v18">
+  <link rel="stylesheet" href="cosmos.css?v=20261230-v18">
+  <script defer src="data.js?v=20261230-v18"></script>
+<script defer src="posts.js?v=20261230-v18"></script>
+  <script defer src="portfolio.js?v=20261230-v18"></script>
+  <script defer src="site.js?v=20261230-v18"></script>
 </head>
 <body class="home-v6 theme-blackhole">
+  <a class="skip-link" href="#main-content">跳到主要内容</a>
   <header class="pf-nav">
     <a class="pf-logo" href="#home" aria-label="Knowledge 首页"><span class="pf-logo-x">K</span>knowledge</a>
     <nav class="pf-nav-links" aria-label="网站导航">
@@ -45,7 +47,7 @@
     <a class="pf-nav-cta" href="workspace.html#overview">进入工作台 <span aria-hidden="true">↗</span></a>
   </header>
 
-  <main>
+  <main id="main-content">
     <!-- Hero：黑洞背景 + XAVIER LIN -->
     <section class="pf-hero" id="home">
       <div class="pf-hero-inner">
@@ -109,37 +111,31 @@
         </div>
         <div class="pf-work-grid">
           <article class="pf-work-card pf-reveal">
-            <div class="pf-work-cover pf-cover-workspace" aria-hidden="true">
-              <span class="pf-cover-tag">PROJECT / 01</span>
-              <div class="pf-mock"><i></i><i></i><i></i><b>知识工作台</b><span></span><span></span></div>
-            </div>
+            <div class="pf-work-cover pf-cover-workspace"><img src="assets/interface-workspace.svg" alt="个人知识工作台界面预览" loading="lazy"><span class="pf-cover-tag">PROJECT / 01</span></div>
             <div class="pf-work-body">
               <h3>个人知识工作台</h3>
               <p>集收藏、阅读、笔记与分类检索于一体的知识空间，公开浏览与本机工作区双模式。</p>
+              <p class="pf-work-outcome">成果：公开导读、本机书架、写作台与加密备份形成完整闭环。</p>
               <p class="pf-work-meta"><span class="pf-pill pf-pill-sm">持续更新</span> 角色：设计与实现 · 公开导读与本机记录双模式</p>
               <a class="pf-work-link" href="project.html?work=workspace">查看作品 <span aria-hidden="true">↗</span></a>
             </div>
           </article>
           <article class="pf-work-card pf-reveal">
-            <div class="pf-work-cover pf-cover-radar" aria-hidden="true">
-              <span class="pf-cover-tag">MODULE / 02</span>
-              <div class="pf-radar"><i></i><i></i><i></i><b></b></div>
-            </div>
+            <div class="pf-work-cover pf-cover-radar"><img src="assets/interface-radar.svg" alt="前沿情报雷达界面预览" loading="lazy"><span class="pf-cover-tag">MODULE / 02</span></div>
             <div class="pf-work-body">
               <h3>前沿情报雷达</h3>
               <p>聚合订阅线索，按收录时间与领域筛选值得阅读的内容，空窗时自动回退全部。</p>
+              <p class="pf-work-outcome">成果：18 个来源、13 个 RSS，空时间窗自动回退，不让访客看到空白。</p>
               <p class="pf-work-meta"><span class="pf-pill pf-pill-sm">工作台模块</span> 角色：设计与实现 · RSS 线索聚合与筛选</p>
               <a class="pf-work-link" href="project.html?work=radar">查看模块 <span aria-hidden="true">↗</span></a>
             </div>
           </article>
           <article class="pf-work-card pf-reveal">
-            <div class="pf-work-cover pf-cover-shelf" aria-hidden="true">
-              <span class="pf-cover-tag">MODULE / 03</span>
-              <div class="pf-spines"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-            </div>
+            <div class="pf-work-cover pf-cover-shelf"><img src="assets/interface-shelf.svg" alt="跨领域知识书架界面预览" loading="lazy"><span class="pf-cover-tag">MODULE / 03</span></div>
             <div class="pf-work-body">
               <h3>跨领域知识书架</h3>
               <p>围绕主题阅读导读、实践建议与关联知识，本机模式还能打星、记进度、存摘录。</p>
+              <p class="pf-work-outcome">成果：六个书架、编辑精选、阅读状态、评分、进度与摘录。</p>
               <p class="pf-work-meta"><span class="pf-pill pf-pill-sm">工作台模块</span> 角色：设计与实现 · 阅读状态、评分与摘录</p>
               <a class="pf-work-link" href="project.html?work=shelf">查看模块 <span aria-hidden="true">↗</span></a>
             </div>
@@ -171,7 +167,7 @@
         <div class="pf-sec-head pf-reveal">
           <span class="pf-kicker">LATEST POSTS</span>
           <h2>最新文章</h2>
-          <p>最近整理并发布的公开导读，全部文章在博客页。</p>
+          <p>最近整理并发布的公开导读与我的文章，全部内容在博客页。</p>
         </div>
         <div class="blog-layout">
           <div id="latest-posts"></div>
@@ -180,7 +176,7 @@
               <div class="profile-avatar" aria-hidden="true">X</div>
               <h3>Xavier Lin</h3>
               <p class="slogan">良马既闲，丽服有辉。</p>
-              <p class="profile-role">个人知识库书架的搭建者</p><div><b>6</b><span>分类</span></div><div><b>18</b><span>来源</span></div></div>
+              <p class="profile-role">个人知识库书架的搭建者</p>
               <p><a class="read-more" href="about.html">关于我 →</a> · <a class="read-more" href="https://github.com/xinistark">GitHub ↗</a></p>
             </div>
             <div class="side-card"><h3>分类</h3><ul class="side-cats" id="side-categories"></ul></div>
@@ -197,7 +193,7 @@
         <div class="pf-sec-head pf-reveal">
           <span class="pf-kicker">04 / COLLECTION</span>
           <h2>个人收藏</h2>
-          <p>先看最近整理的精选导读；选择分类后，可查看该书架的全部内容。</p>
+          <p>编辑精选与最近更新先行展示；选择分类后，可查看该书架的全部内容。</p>
         </div>
         <div class="pf-filters" id="pf-filters" role="group" aria-label="按分类筛选收藏"></div>
         <p class="pf-gallery-count" id="pf-gallery-count" aria-live="polite"></p>
@@ -229,7 +225,7 @@
       </div>
     </div>
   </footer>
-  <script defer src="fx.js?v=20261230-v16"></script>
-  <script defer src="cosmos.js?v=20261230-v16"></script>
+  <script defer src="fx.js?v=20261230-v18"></script>
+  <script defer src="cosmos.js?v=20261230-v18"></script>
 </body>
 </html>

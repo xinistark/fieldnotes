@@ -17,7 +17,10 @@ Xavier Lin 的个人知识库书架，部署到 awmd23.xyz。纯静态站点，�
 | `project.html` + `project.js` | 作品详情页（`?work=workspace|radar|shelf`） |
 | `updates.html` | 更新记录 |
 | `feed.xml` | RSS 订阅，由已发布导读生成 |
-| `data.js` | 公开导读数据（`window.FIELDNOTES_DATA`） |
+| `data.js` | 公开导读数据（`window.FIELDNOTES_DATA`，含编辑精选标记） |
+| `posts.js` | Xavier Lin 通过写作台发布的公开文章（`window.FIELDNOTES_POSTS`） |
+| `publish.js` | 公开文章包、GitHub 一键发布、完整备份与 AES-GCM 加密同步 |
+| `sw.js` | 离线外壳：HTML/数据网络优先，版本化资源后台更新 |
 | `sources.js` | 订阅来源目录（`window.FIELDNOTES_SOURCES` / `FIELDNOTES_DOMAINS`） |
 | `app.js` | 工作台逻辑（路由、筛选、搜索、条目详情） |
 | `portfolio.js` | 首页逻辑（marquee 卡带、收藏画廊与筛选、导航高亮、滚动 reveal） |
@@ -25,7 +28,8 @@ Xavier Lin 的个人知识库书架，部署到 awmd23.xyz。纯静态站点，�
 | `portfolio.css` | 首页 / 作品页 / 更新记录样式 |
 | `fx.css` / `fx.js` | v9 视觉增强层（极光背景、噪点、粒子、光标、tilt、磁吸、bento、分类 SVG 封面）；素材全部自生成（SVG / CSS / Canvas），无外部图片与字体依赖，`prefers-reduced-motion` 与触屏自动降级 |
 | `cosmos.css` / `cosmos.js` | v15 四图宇宙主题层（黑洞、蓝色光环、银色星尘浪潮、星尘漩涡；全站与工作台黑蓝银玻璃体系、克制星空视差） |
-| `assets/cosmos-*.svg` | Xavier Lin 提供的四张宇宙图片及横向裁切版本，用于首页、子页面、写作台与工作台背景 |
+| `assets/cosmos-*.svg` | Xavier Lin 提供的四张宇宙图片及横向裁切版本，用于章节背景 |
+| `assets/interface-*.svg` | 工作台、情报雷达与知识书架界面预览，用于项目展示 |
 | `robots.txt` / `sitemap.xml` / `404.html` / `manifest.webmanifest` / `_headers` | 搜索收录、站点地图、错误页、PWA 信息与 Cloudflare 响应头 |
 
 ## 本地预览
@@ -41,7 +45,7 @@ python3 -m http.server 8000
 
 - Cloudflare Pages：连接 Git 仓库或直接上传本目录，构建命令留空，输出目录为仓库根目录。
 - 自定义域名 `awmd23.xyz` 在 Cloudflare 控制台绑定到该 Pages 项目。
-- 更新内容后重新部署即可；HTML 引用的 CSS/JS 带版本号参数（如 `app.js?v=20261230-v16`），改动脚本后记得同步提升版本号以刷新缓存。
+- 更新内容后重新部署即可；HTML 引用的 CSS/JS 带版本号参数（如 `app.js?v=20261230-v18`），改动脚本后记得同步提升版本号以刷新缓存。
 
 ## 内容维护
 
@@ -70,7 +74,7 @@ python3 -m http.server 8000
 
 ## 视觉设计
 
-v16 首页为暗色、高级、克制的单页作品集：整屏黑洞 Hero 仅保留 XAVIER LIN，导航含联系与工作台入口；随后为个人经历、精选项目大卡、个人优势卡片、最新文章与个人收藏精选，底部联系方式为整屏星尘漩涡收尾，并提供邮箱、X 与 GitHub。PC 版心最大 1700px。四张宇宙图片分别承担 Hero、项目/导航、阅读/工作台、人物/写作/联系视觉，统一黑、深蓝、银白与克制金色。工作台侧栏使用蓝色光环，概览 Hero 使用星尘漩涡，主区域使用银色星尘浪潮，卡片为黑蓝玻璃。动效包括 Hero 图片缓慢漂移、星空视差、滚动 reveal 与卡片悬停；均在 `prefers-reduced-motion` 下降级。
+v18 首页为暗色、高级、克制的单页作品集：整屏黑洞 Hero 仅保留 XAVIER LIN；随后为个人经历、使用真实界面预览的精选项目、个人优势、最新文章与编辑精选收藏，底部联系方式为整屏星尘漩涡收尾，并提供邮箱、X 与 GitHub。PC 版心最大 1700px。四张宇宙图片分别承担 Hero、项目/导航、阅读/工作台、人物/写作/联系视觉，统一黑、深蓝、银白与克制金色。工作台侧栏使用蓝色光环，概览 Hero 使用星尘漩涡，主区域使用银色星尘浪潮，卡片为黑蓝玻璃。动效包括 Hero 图片缓慢漂移、星空视差、滚动 reveal 与卡片悬停；均在 `prefers-reduced-motion` 下降级。
 
 ## 页面结构（v8）
 
@@ -87,3 +91,13 @@ v16 首页为暗色、高级、克制的单页作品集：整屏黑洞 Hero 仅�
 - 「今日记录」按日期建一篇日记模板；左侧列表可搜索、按分类筛选，支持新建、复制、删除。
 - 「发布到书架」把记录写入本机工作区条目，在工作台「我的书架 / 我的笔记」可见，可撤回为草稿。
 - 导出：单篇或全部记录导出 Markdown；工作台「工作流与备份」的 JSON 导出/导入也包含写作记录。内容只在本机，换设备前务必导出。
+
+
+## 公开文章发布与加密同步（v18）
+
+- 在写作台写完标题和正文后，可「生成公开文章包」下载 JSON；包内包含公开条目、Markdown、RSS item 与 sitemap 地址。
+- 也可在「数据、发布与加密同步」中填写对 `xinistark/fieldnotes` 具有 Contents 读写权限的细粒度 GitHub Token，再点「发布到公开网站」。Token 只保存在当前浏览器会话的 `sessionStorage`，不会写入仓库或备份。
+- 一键发布会原子更新 `posts.js`、`feed.xml`、`sitemap.xml` 与 `updates.html`。公开文章在博客、首页、工作台与文章详情中与导读合并展示，正文按安全 Markdown 渲染。
+- 「导出完整备份」生成 v5 JSON，包含写作记录、书架条目、阅读规划与本机留言；导入时按更新时间和私人内容合并。
+- 「加密同步到 GitHub」使用 PBKDF2-SHA256（210,000 次）派生密钥和 AES-GCM-256 加密完整备份，只把密文写入 `sync/knowledge-encrypted-backup.json`。口令至少 12 个字符且不会保存；忘记口令将无法恢复密文，请同时保留一份本地完整备份。
+- 每日自动更新导读时必须保留 `posts.js`、`publish.js`、`sw.js` 与 `sync/`，不要用旧版本文件覆盖它们。

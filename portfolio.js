@@ -27,7 +27,11 @@
     "文化与历史": "CULTURE & HISTORY"
   };
 
-  const entries = (window.FIELDNOTES_DATA || {}).entries || [];
+  const entries = [
+    ...(((window.FIELDNOTES_DATA || {}).entries) || []),
+    ...(Array.isArray(window.FIELDNOTES_POSTS) ? window.FIELDNOTES_POSTS : [])
+  ].filter((entry, index, rows) => entry && entry.id &&
+    rows.findIndex(row => row && row.id === entry.id) === index);
   const published = entries.filter(e => e.published === true && e.id && e.title);
   const byCategory = category => published.filter(e => e.category === category);
   const entryHref = entry => "article.html?id=" + encodeURIComponent(entry.id);
@@ -105,13 +109,14 @@
     function galleryCard(entry) {
       const card = el("a", "pf-gallery-card pf-reveal");
       card.href = entryHref(entry);
-      card.style.setProperty("--cat", CATEGORY_COLORS[entry.category] || "#7ec8f7");
+      card.style.setProperty("--cat", CATEGORY_COLORS[entry.category] || "#8fc2ff");
       const cover = el("div", "pf-gallery-cover", CATEGORY_EN[entry.category] || "KNOWLEDGE");
       cover.dataset.cat = entry.category || "";
       const body = el("div", "pf-gallery-body");
       body.append(
         el("h3", "", entry.title),
         el("p", "", entry.summary || ""),
+        ...(entry.featured ? [el("span", "featured-badge", "编辑精选")] : []),
         el("div", "pf-gallery-meta",
           [entry.category || "知识导读", dateText(entry), entry.source || ""].filter(Boolean).join(" · "))
       );
@@ -123,11 +128,15 @@
       buttons.forEach(button =>
         button.setAttribute("aria-pressed", button.dataset.filter === filter ? "true" : "false"));
       const sorted = [...published].sort((a, b) => entryTime(b) - entryTime(a));
-      const list = filter === "全部" ? sorted.slice(0, 12) : byCategory(filter);
+      const featured = sorted.filter(entry => entry.featured);
+      const featuredIds = new Set(featured.map(entry => entry.id));
+      const list = filter === "全部"
+        ? [...featured, ...sorted.filter(entry => !featuredIds.has(entry.id))].slice(0, 12)
+        : byCategory(filter);
       gallery.replaceChildren(...list.map(galleryCard));
       if (countBox) {
         countBox.textContent = filter === "全部"
-          ? "最近精选 " + list.length + " 条 · 全部 " + published.length + " 条在博客"
+          ? "编辑精选与最近更新 " + list.length + " 条 · 全部 " + published.length + " 条在博客"
           : "「" + filter + "」共 " + list.length + " 条导读";
       }
       observeReveals(gallery.querySelectorAll(".pf-reveal"));

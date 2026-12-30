@@ -1,4 +1,4 @@
-/* Knowledge v9 视觉增强：aurora / noise / cursor / tilt / magnetic / bento / 自生成SVG封面
+/* Knowledge v9 视觉增强：aurora / noise / cursor / tilt / magnetic / 自生成SVG封面
    全部素材自生成（CSS 渐变、SVG 图案、Canvas 粒子），无外部图片与字体依赖。 */
 
 /* ---------- 1. Aurora 动态渐变 + 噪点颗粒 ---------- */
@@ -20,7 +20,7 @@ body>*{position:relative;z-index:1}
 
 /* ---------- 8. 顶部滚动进度条 ---------- */
 .fx-progress{position:fixed;top:0;left:0;height:3px;width:100%;z-index:90;pointer-events:none;
-background:linear-gradient(90deg,#b6f09c,#7ec8f7,#c65df0,#ff8a70);transform-origin:0 50%;
+background:linear-gradient(90deg,#b9d9ff,#8fc2ff,#5d8fc2,#e6c37c);transform-origin:0 50%;
 transform:scaleX(0);border-radius:0 3px 3px 0;box-shadow:0 0 12px rgba(126,200,247,.65)}
 
 /* ---------- 3. 光标光晕 + 细环（仅桌面指针，不隐藏原生光标） ---------- */
@@ -36,15 +36,15 @@ body.fx-pointer-on .fx-cursor-glow,body.fx-pointer-on .fx-cursor-ring{opacity:1}
 @media (pointer:coarse){.fx-cursor-glow,.fx-cursor-ring{display:none}}
 
 /* ---------- 3/4. 卡片 spotlight 边框光 + tilt + glare ---------- */
-.post-card,.pf-work-card,.pf-gallery-card,.shelf-card,.side-card,.bento-card,.pf-metric{
+.post-card,.pf-work-card,.pf-gallery-card,.shelf-card,.side-card,.pf-metric{
 position:relative}
 .post-card::after,.pf-work-card::after,.pf-gallery-card::after,.shelf-card::after,
-.side-card::after,.bento-card::after{content:"";position:absolute;inset:0;border-radius:inherit;
+.side-card::after::after{content:"";position:absolute;inset:0;border-radius:inherit;
 pointer-events:none;opacity:0;transition:opacity .3s ease;
 background:radial-gradient(320px circle at var(--mx,50%) var(--my,50%),
 rgba(255,255,255,.16),rgba(182,240,156,.07) 42%,transparent 68%)}
 .post-card:hover::after,.pf-work-card:hover::after,.pf-gallery-card:hover::after,
-.shelf-card:hover::after,.side-card:hover::after,.bento-card:hover::after{opacity:1}
+.shelf-card:hover::after,.side-card:hover::after::after{opacity:1}
 .fx-tilt{transform-style:preserve-3d;will-change:transform}
 .fx-glare{position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;
 transition:opacity .3s ease;background:linear-gradient(115deg,transparent 32%,
@@ -59,7 +59,6 @@ background-position:var(--gx,80%) var(--gy,20%)}
 .pf-hero{isolation:isolate}
 .fx-particles{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
 .pf-hero-inner,.pf-marquee{position:relative;z-index:3}
-.pf-hero-art{z-index:2}
 .fx-orb{position:absolute;border-radius:50%;pointer-events:none;z-index:1;filter:blur(2px);
 will-change:transform}
 .fx-orb-a{width:190px;height:190px;right:9%;top:12%;
@@ -69,7 +68,7 @@ background:radial-gradient(circle at 32% 30%,rgba(255,255,255,.9),rgba(255,138,1
 .fx-char{display:inline-block;opacity:0;transform:translateY(.55em) rotate(3deg);
 animation:fx-char-in .85s cubic-bezier(.2,.85,.25,1.15) forwards;animation-delay:calc(var(--i)*55ms)}
 @keyframes fx-char-in{to{opacity:1;transform:none}}
-.pf-hero-slogan{background:linear-gradient(100deg,#0b1e3a 18%,#7c5cc4 38%,#ff8a70 52%,#0b7ea4 66%,#0b1e3a 84%);
+.pf-hero-slogan{background:linear-gradient(100deg,#0b1e3a 18%,#315f96 38%,#e6c37c 52%,#0b7ea4 66%,#0b1e3a 84%);
 background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
 animation:fx-flow 7s ease-in-out infinite}
 @keyframes fx-flow{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
@@ -82,31 +81,6 @@ position:relative;display:block}
 margin-left:-2.5px;border-radius:3px;background:#0b1e3a;animation:fx-scroll-dot 1.9s ease-in-out infinite}
 @keyframes fx-scroll-dot{0%{transform:translateY(0);opacity:1}65%{transform:translateY(13px);opacity:0}
 100%{transform:translateY(0);opacity:0}}
-
-/* ---------- 6. Bento grid 精选区 ---------- */
-.bento-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:minmax(128px,auto);
-gap:16px;margin-top:8px}
-.bento-card{border:1px solid rgba(255,255,255,.13);border-radius:22px;padding:22px;overflow:hidden;
-background:linear-gradient(155deg,rgba(255,255,255,.09),rgba(255,255,255,.03));
-backdrop-filter:blur(10px);color:#f2eefb;text-decoration:none;display:flex;flex-direction:column;
-justify-content:flex-end;gap:6px;transition:transform .3s ease,box-shadow .3s ease}
-.bento-card:hover{transform:translateY(-4px);box-shadow:0 22px 48px rgba(0,0,0,.42)}
-.bento-card small{letter-spacing:.22em;font-size:11px;font-weight:800;color:#b6f09c}
-.bento-card b{font-size:20px;line-height:1.35}
-.bento-card span{color:#b3a9cc;font-size:14px;line-height:1.6}
-.bento-big{grid-column:span 2;grid-row:span 2;justify-content:flex-end;min-height:280px}
-.bento-big b{font-size:clamp(24px,3vw,34px);font-family:"Noto Serif SC","Songti SC",serif}
-.bento-wide{grid-column:span 2}
-.bento-stat b{font-size:44px;line-height:1;background:linear-gradient(120deg,#b6f09c,#7ec8f7,#cdb6f5);
--webkit-background-clip:text;background-clip:text;color:transparent}
-.bento-quote b{font-family:"Noto Serif SC","Songti SC",serif;font-size:23px}
-.bento-cats{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
-.bento-cats a{border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:3px 12px;
-font-size:13px;color:#e9e2fb;text-decoration:none}
-.bento-cats a:hover{border-color:#b6f09c;color:#b6f09c}
-.bento-cover{position:absolute;inset:0;width:100%;height:100%;opacity:.5;pointer-events:none}
-.bento-card>*{position:relative;z-index:1}
-.bento-card>.bento-cover{z-index:0}
 
 /* ---------- 7. 分类 SVG 封面 ---------- */
 .post-cover,.pf-gallery-cover{position:relative;overflow:hidden}
@@ -136,7 +110,7 @@ color:transparent;-webkit-text-stroke:1.5px rgba(11,30,58,.16);pointer-events:no
 .pf-footer-inner{position:relative;z-index:1}
 .fx-backtop{position:fixed;right:20px;bottom:22px;z-index:85;width:50px;height:50px;border:none;
 border-radius:50%;cursor:pointer;display:grid;place-items:center;color:#0b1e3a;font-weight:900;
-background:conic-gradient(#b6f09c calc(var(--p,0)*1turn),rgba(255,255,255,.18) 0);
+background:conic-gradient(#b9d9ff calc(var(--p,0)*1turn),rgba(255,255,255,.18) 0);
 box-shadow:0 14px 34px rgba(0,0,0,.35);opacity:0;pointer-events:none;transform:translateY(12px);
 transition:opacity .3s ease,transform .3s ease}
 .fx-backtop::before{content:"";position:absolute;inset:4px;border-radius:50%;
@@ -146,15 +120,9 @@ background:linear-gradient(145deg,#ffffff,#dcefff)}
 
 /* ---------- 移动端 / 降级 ---------- */
 @media (max-width:860px){
- .bento-grid{grid-template-columns:repeat(2,1fr)}
- .bento-big{grid-column:span 2;min-height:230px}
  .fx-scroll-hint{display:none}
  .fx-orb-a{width:120px;height:120px}.fx-orb-b{width:76px;height:76px}
  .article-cover{height:150px}
-}
-@media (max-width:420px){
- .bento-grid{grid-template-columns:1fr 1fr;gap:12px}
- .bento-card{padding:16px}.bento-stat b{font-size:34px}
 }
 @media (prefers-reduced-motion:reduce){
  .fx-aurora,.pf-hero-slogan,.fx-scroll-hint i::after{animation:none!important}

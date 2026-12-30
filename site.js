@@ -3,8 +3,11 @@
   const CATEGORIES = ["科技与工程", "商业与产品", "经济与社会", "科学与自然", "人与组织", "文化与历史"];
   const COLORS = { "科技与工程": "#8fc2ff", "商业与产品": "#e6c37c", "经济与社会": "#b9d9ff",
     "科学与自然": "#dbe7f5", "人与组织": "#a9c6e8", "文化与历史": "#cbb27a" };
-  const entries = ((window.FIELDNOTES_DATA || {}).entries || [])
-    .filter(e => e.published === true && e.id && e.title);
+  const entries = [
+    ...(((window.FIELDNOTES_DATA || {}).entries) || []),
+    ...(Array.isArray(window.FIELDNOTES_POSTS) ? window.FIELDNOTES_POSTS : [])
+  ].filter((e, index, rows) => e && e.published === true && e.id && e.title &&
+    rows.findIndex(row => row && row.id === e.id) === index);
   const time = e => Date.parse(e.capturedAt || e.publishedAt || "") || 0;
   const byDateDesc = [...entries].sort((a, b) => time(b) - time(a));
   const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g,
@@ -15,6 +18,51 @@
       { year: "numeric", month: "long", day: "numeric" }).format(d) : "日期未知";
   };
   const articleHref = e => "article.html?id=" + encodeURIComponent(e.id);
+  const renderInline = text => {
+    let out = esc(text);
+    out = out.replace(/`([^`]+)`/g, "<code>$1</code>");
+    out = out.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+    out = out.replace(/(^|[^*])\*([^\*\n]+)\*/g, "$1<em>$2</em>");
+    out = out.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,
+      (match, label, url) => '<a href="' + url.replace(/"/g, "%22") +
+        '" target="_blank" rel="noopener noreferrer">' + label + "</a>");
+    return out.replace(/\[([^\]]+)\]\([^\s)]+\)/g, "$1");
+  };
+  const renderMarkdown = md => {
+    const html = [];
+    let list = null, quote = [];
+    const flushList = () => { if (list) { html.push("</" + list + ">"); list = null; } };
+    const flushQuote = () => {
+      if (quote.length) {
+        html.push("<blockquote>" + quote.map(renderInline).join("<br>") + "</blockquote>");
+        quote = [];
+      }
+    };
+    for (const line of String(md || "").split(/\r?\n/)) {
+      const heading = line.match(/^(#{1,3})\s+(.*)$/);
+      const ul = line.match(/^\s*[-*]\s+(.*)$/);
+      const ol = line.match(/^\s*\d+[.、]\s+(.*)$/);
+      const bq = line.match(/^>\s?(.*)$/);
+      if (heading) {
+        flushList(); flushQuote();
+        html.push("<h" + heading[1].length + ">" + renderInline(heading[2]) + "</h" + heading[1].length + ">");
+      } else if (ul || ol) {
+        flushQuote();
+        const type = ul ? "ul" : "ol";
+        if (list !== type) { flushList(); html.push("<" + type + ">"); list = type; }
+        html.push("<li>" + renderInline((ul || ol)[1]) + "</li>");
+      } else if (bq) {
+        flushList(); quote.push(bq[1]);
+      } else if (!line.trim()) {
+        flushList(); flushQuote();
+      } else {
+        flushList(); flushQuote();
+        html.push("<p>" + renderInline(line) + "</p>");
+      }
+    }
+    flushList(); flushQuote();
+    return html.join("\n");
+  };
   const tagCounts = () => {
     const m = new Map();
     entries.forEach(e => (e.tags || []).forEach(t => m.set(t, (m.get(t) || 0) + 1)));
@@ -22,11 +70,12 @@
   };
 
   function postCard(e) {
-    return '<article class="post-card" style="--cat:' + (COLORS[e.category] || "#7ec8f7") + '">' +
+    return '<article class="post-card" style="--cat:' + (COLORS[e.category] || "#8fc2ff") + '">' +
       '<div class="post-cover" data-cat="' + esc(e.category || "") + '" aria-hidden="true"><span>' + esc(e.category || "知识导读") + "</span></div>" +
       '<div class="post-body"><p class="post-meta"><time>' + esc(dateText(e)) + "</time> · " +
       esc(e.category || "") + " · " + esc(e.source || "") + "</p>" +
-      '<h3><a href="' + articleHref(e) + '">' + esc(e.title) + "</a></h3>" +
+      '<h3><a href="' + articleHref(e) + '">' + esc(e.title) + "</a>" +
+      (e.featured ? ' <span class="featured-badge">编辑精选</span>' : "") + "</h3>" +
       "<p>" + esc(e.summary || "") + "</p>" +
       '<p class="post-tags">' + (e.tags || []).map(t =>
         '<a class="tag-chip" href="blog.html?tag=' + encodeURIComponent(t) + '"># ' + esc(t) + "</a>").join("") +
@@ -59,7 +108,7 @@
 
     function filtered() {
       let list = entries.filter(e =>
-        (!state.category || e.category === state.category) &&
+        (!state.category || (state.category === "__featured" ? e.featured === true : e.category === state.category)) &&
         (!state.tag || (e.tags || []).includes(state.tag)));
       if (state.query) {
         const q = state.query.toLowerCase();
@@ -92,8 +141,9 @@
         b.setAttribute("aria-pressed", b.dataset.tag === state.tag ? "true" : "false"));
     }
     if (catBox) {
-      catBox.innerHTML = ["", ...CATEGORIES].map(c =>
-        '<button type="button" data-category="' + esc(c) + '">' + esc(c || "全部") + "</button>").join("");
+      catBox.innerHTML = ["", "__featured", ...CATEGORIES].map(c =>
+        '<button type="button" data-category="' + esc(c) + '">' +
+        esc(c === "__featured" ? "编辑精选" : c || "全部") + "</button>").join("");
       catBox.addEventListener("click", ev => {
         const b = ev.target.closest("button"); if (!b) return;
         state.category = b.dataset.category; state.page = 1; render();
@@ -176,7 +226,11 @@
         '<p class="post-tags">' + (e.tags || []).map(t =>
           '<a class="tag-chip" href="blog.html?tag=' + encodeURIComponent(t) + '"># ' + esc(t) + "</a>").join("") + "</p>" +
         '<p class="article-lead">' + esc(e.summary || "") + "</p>" +
-        "<h2>核心要点</h2><ul>" + (e.points || []).map(p => "<li>" + esc(p) + "</li>").join("") + "</ul>" +
+        (e.featured ? '<p><span class="featured-badge">编辑精选</span></p>' : "") +
+        (e.bodyMarkdown ? '<div class="article-body">' + renderMarkdown(e.bodyMarkdown) + "</div>" : "") +
+        ((e.points || []).length ? "<h2>核心要点</h2><ul>" +
+          e.points.map(p => "<li>" + esc(p) + "</li>").join("") + "</ul>" : "") +
+        (e.authorNote ? "<h2>作者注</h2><p>" + esc(e.authorNote) + "</p>" : "") +
         (e.publicNotes ? "<h2>公开笔记</h2><p>" + esc(e.publicNotes) + "</p>" : "") +
         (e.practice ? "<h2>实践建议</h2><p>" + esc(e.practice) + "</p>" : "") +
         (e.question ? "<h2>思考问题</h2><p>" + esc(e.question) + "</p>" : "") +

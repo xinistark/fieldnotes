@@ -21,11 +21,12 @@
   <script>if("scrollRestoration" in history)history.scrollRestoration="manual";</script>
   <title>更新记录 · Knowledge</title>
   <link rel="alternate" type="application/rss+xml" title="Knowledge RSS" href="feed.xml">
-  <link rel="stylesheet" href="portfolio.css?v=20261230-v16">
-  <link rel="stylesheet" href="fx.css?v=20261230-v16">
-  <link rel="stylesheet" href="cosmos.css?v=20261230-v16">
+  <link rel="stylesheet" href="portfolio.css?v=20261230-v18">
+  <link rel="stylesheet" href="fx.css?v=20261230-v18">
+  <link rel="stylesheet" href="cosmos.css?v=20261230-v18">
 </head>
 <body class="theme-vortex">
+  <a class="skip-link" href="#main-content">跳到主要内容</a>
   <header class="masthead">
     <div class="nav-wrap">
       <a class="wordmark" href="index.html#home" aria-label="Knowledge 首页">
@@ -44,13 +45,23 @@
       <a class="nav-action" href="workspace.html#overview">进入工作台 <span aria-hidden="true">↗</span></a>
     </div>
   </header>
-  <main>
+  <main id="main-content">
     <section class="section">
       <div class="section-head">
         <div><div class="kicker"><span>04</span> UPDATES</div><h2>更新记录</h2></div>
         <p>站点结构与内容的重要变化会记录在这里。也可以通过 <a href="feed.xml">RSS</a> 订阅导读更新。</p>
       </div>
       <div class="updates-list">
+        <article>
+          <time datetime="2026-12-30">2026 年 12 月 30 日</time>
+          <h3>数据闭环（v18）</h3>
+          <p>写作台新增公开文章发布：可生成公开文章包，或填写仅保存在本次会话的 GitHub Token 后，一键把文章原子提交到 posts.js，并同步 RSS、sitemap 与更新记录。完整备份升级为 v5，包含写作记录、书架条目、阅读规划与本机留言；还可使用至少 12 个字符的口令进行 AES-GCM 加密同步，GitHub 仓库中只保存密文，换设备时可解密恢复。站点同时加入离线外壳、跳到主要内容链接，并清理旧 Bento、云朵与多色强调样式。</p>
+        </article>
+        <article>
+          <time datetime="2026-12-30">2026 年 12 月 30 日</time>
+          <h3>真实内容层（v17）</h3>
+          <p>精选项目、作品页与作品详情改用工作台、情报雷达和知识书架的界面预览，并补齐成果说明；六个书架各选一条编辑精选，首页收藏优先展示精选与最近更新，博客新增编辑精选筛选。文章、收藏与书架封面改用分类母题，个人优势改为安静的能力卡，减少四张宇宙图片在内容区的重复使用。公开文章支持完整 Markdown 正文与作者注。</p>
+        </article>
         <article>
           <time datetime="2026-12-30">2026 年 12 月 30 日</time>
           <h3>第一批体验修复（v16）</h3>
@@ -143,7 +154,7 @@
     </section>
   </main>
   <footer class="site-footer"><span>© 2026 Xavier Lin · KNOWLEDGE / 个人知识作品集</span><span class="footer-links"><a href="https://x.com/xinistark1">X</a><a href="feed.xml">RSS</a><a href="index.html#home">作品集首页 ↑</a></span></footer>
-  <script defer src="fx.js?v=20261230-v16"></script>
-  <script defer src="cosmos.js?v=20261230-v16"></script>
+  <script defer src="fx.js?v=20261230-v18"></script>
+  <script defer src="cosmos.js?v=20261230-v18"></script>
 </body>
 </html>

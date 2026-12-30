@@ -23,7 +23,10 @@
       status: raw.status === "published" ? "published" : "draft",
       createdAt: Number.isFinite(raw.createdAt) ? raw.createdAt : Date.now(),
       updatedAt: Number.isFinite(raw.updatedAt) ? raw.updatedAt : Date.now(),
-      publishedAt: Number.isFinite(raw.publishedAt) ? raw.publishedAt : null
+      publishedAt: Number.isFinite(raw.publishedAt) ? raw.publishedAt : null,
+      publicId: typeof raw.publicId === "string" ? raw.publicId.slice(0, 100) : "",
+      publicUrl: typeof raw.publicUrl === "string" ? raw.publicUrl.slice(0, 300) : "",
+      publicUpdatedAt: Number.isFinite(raw.publicUpdatedAt) ? raw.publicUpdatedAt : null
     };
   }
   function loadRecords() {
@@ -154,7 +157,9 @@
     preview: $("write-preview"), panes: $("write-panes"), status: $("save-status"), stats: $("write-stats"),
     publishState: $("publish-state"), publishBtn: $("publish-record"), toast: $("write-toast"),
     copyBtn: $("copy-record"), exportOneBtn: $("export-one"), deleteBtn: $("delete-record"),
-    exportAllBtn: $("export-all")
+    exportAllBtn: $("export-all"), packageBtn: $("publish-package"), publicBtn: $("publish-public"),
+    backupStatus: $("backup-status"), dataStatus: $("data-status"), token: $("github-token"),
+    passphrase: $("sync-passphrase")
   };
   let records = loadRecords();
   let currentId = null;
@@ -181,6 +186,8 @@
     els.exportOneBtn.disabled = !hasContent;
     els.deleteBtn.disabled = !r;
     els.publishBtn.disabled = !hasContent && !(r && r.status === "published");
+    els.packageBtn.disabled = !(els.title.value.trim() && els.body.value.trim());
+    els.publicBtn.disabled = els.packageBtn.disabled;
     els.exportAllBtn.disabled = !records.some(x => x.title.trim() || x.body.trim());
   }
   function renderList() {
@@ -208,7 +215,8 @@
     els.tags.value = r ? r.tags.join("，") : "";
     els.body.value = r ? r.body : "";
     updatePreview();
-    els.publishState.textContent = r && r.status === "published" ? "已发布到本机书架" : "草稿";
+    els.publishState.textContent = r && r.publicUrl ? "已发布到公开网站" :
+      r && r.status === "published" ? "已发布到本机书架" : "草稿";
     els.publishState.classList.toggle("published", !!(r && r.status === "published"));
     els.publishBtn.textContent = r && r.status === "published" ? "撤回为草稿" : "发布到书架";
     updateActionState();
@@ -349,6 +357,136 @@
     download("knowledge-records-" + todayStr().replace(/-/g, "") + ".md", allMarkdown(records));
     toast("全部记录 Markdown 已导出");
   });
+
+  const publishApi = window.KnowledgePublish;
+  const setDataStatus = message => { if (els.dataStatus) els.dataStatus.textContent = message; };
+  const refreshBackupStatus = () => {
+    if (!els.backupStatus || !publishApi) return;
+    const last = publishApi.lastBackupAt();
+    const hasData = records.length > 0;
+    if (!last) {
+      els.backupStatus.textContent = hasData
+        ? "尚未导出完整备份。换设备或清缓存前，请先备份或加密同步。"
+        : "内容默认保存在当前浏览器。建议定期导出完整备份，或使用加密同步。";
+      els.backupStatus.classList.toggle("backup-warning", hasData);
+      return;
+    }
+    const days = Math.floor((Date.now() - Date.parse(last)) / 86400000);
+    els.backupStatus.textContent = days >= 7
+      ? "上次完整备份已是 " + days + " 天前，建议重新备份或加密同步。"
+      : "上次完整备份：" + new Date(last).toLocaleString("zh-CN") + "。";
+    els.backupStatus.classList.toggle("backup-warning", days >= 7);
+  };
+  const tokenValue = () => {
+    const token = els.token.value.trim();
+    if (token) sessionStorage.setItem("knowledge-github-token-session", token);
+    return token || sessionStorage.getItem("knowledge-github-token-session") || "";
+  };
+  if (els.token) els.token.value = sessionStorage.getItem("knowledge-github-token-session") || "";
+  refreshBackupStatus();
+
+  $("export-backup").addEventListener("click", () => {
+    if (current()) { collect(); persist(false); }
+    publishApi.downloadJson("knowledge-complete-backup-" + todayStr().replace(/-/g, "") + ".json",
+      publishApi.collectLocalData());
+    publishApi.markBackup();
+    refreshBackupStatus();
+    toast("完整备份已导出");
+  });
+  $("import-backup").addEventListener("change", async event => {
+    const file = event.target.files && event.target.files[0];
+    event.target.value = "";
+    if (!file) return;
+    if (!window.confirm("导入会合并备份与当前数据，写作记录保留更新时间较新的一版。继续吗？")) return;
+    try {
+      const result = publishApi.importLocalData(JSON.parse(await file.text()));
+      records = loadRecords();
+      currentId = records.length ? records[0].id : null;
+      renderEditor(); renderList(); refreshBackupStatus();
+      toast("备份已合并：条目 " + result.entriesChanged + "，写作记录 " + result.writingChanged);
+    } catch (error) {
+      toast(error.message || "无法导入备份");
+    }
+  });
+  $("clear-token").addEventListener("click", () => {
+    sessionStorage.removeItem("knowledge-github-token-session");
+    els.token.value = "";
+    setDataStatus("GitHub Token 已从本次会话清除。");
+  });
+  $("sync-upload").addEventListener("click", async () => {
+    if (current()) { collect(); persist(false); }
+    setDataStatus("正在加密并同步…");
+    try {
+      const result = await publishApi.uploadEncryptedSync({
+        token: tokenValue(),
+        passphrase: els.passphrase.value,
+        payload: publishApi.collectLocalData()
+      });
+      publishApi.markBackup();
+      refreshBackupStatus();
+      setDataStatus("加密同步完成：" + new Date(result.createdAt).toLocaleString("zh-CN") +
+        "。仓库中保存的只是密文。");
+      toast("加密同步完成");
+    } catch (error) {
+      setDataStatus(error.message || "加密同步失败");
+    }
+  });
+  $("sync-restore").addEventListener("click", async () => {
+    if (!window.confirm("恢复会先下载一份当前完整备份，再把加密同步内容合并进来。继续吗？")) return;
+    setDataStatus("正在下载并解密…");
+    try {
+      publishApi.downloadJson("knowledge-before-restore-" + todayStr().replace(/-/g, "") + ".json",
+        publishApi.collectLocalData());
+      const payload = await publishApi.downloadEncryptedSync({
+        token: tokenValue(),
+        passphrase: els.passphrase.value
+      });
+      const result = publishApi.importLocalData(payload);
+      records = loadRecords();
+      currentId = records.length ? records[0].id : null;
+      renderEditor(); renderList(); refreshBackupStatus();
+      setDataStatus("恢复完成：条目 " + result.entriesChanged + "，写作记录 " + result.writingChanged + "。");
+      toast("加密同步已恢复");
+    } catch (error) {
+      setDataStatus(error.message || "恢复失败");
+    }
+  });
+  els.packageBtn.addEventListener("click", () => {
+    const record = collect(); persist(false); renderList();
+    try {
+      const pack = publishApi.buildPublishPackage(record);
+      publishApi.downloadJson(pack.entry.id + "-publish-package.json", pack);
+      toast("公开文章包已生成");
+    } catch (error) {
+      toast(error.message || "无法生成公开文章包");
+    }
+  });
+  els.publicBtn.addEventListener("click", async () => {
+    const record = collect(); persist(false); renderList();
+    if (!window.confirm("将把《" + record.title + "》发布到公开网站 awmd23.xyz，并同步 RSS、sitemap 与更新记录。继续吗？")) return;
+    els.publicBtn.disabled = true;
+    setDataStatus("正在发布到公开网站…");
+    try {
+      const result = await publishApi.publishToGitHub({
+        token: tokenValue(),
+        record,
+        onStatus: setDataStatus
+      });
+      record.publicId = result.entry.id;
+      record.publicUrl = result.entry.url;
+      record.publicUpdatedAt = Date.parse(result.entry.publishedAt);
+      record.updatedAt = Date.now();
+      persist(); renderEditor(); renderList();
+      setDataStatus("已提交到 GitHub（" + result.commitSha.slice(0, 7) +
+        "），Cloudflare 部署后即可在公开网站看到。");
+      toast("公开文章已提交，等待部署");
+    } catch (error) {
+      setDataStatus(error.message || "公开网站发布失败");
+    } finally {
+      updateActionState();
+    }
+  });
+
   window.addEventListener("beforeunload", () => { if (current()) { collect(); persist(false); } });
 
   const hashId = decodeURIComponent((location.hash || "").slice(1));
