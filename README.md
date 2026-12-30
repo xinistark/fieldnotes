@@ -46,7 +46,7 @@ python3 -m http.server 8000
 
 - Cloudflare Pages：连接 Git 仓库或直接上传本目录，构建命令留空，输出目录为仓库根目录。
 - 自定义域名 `awmd23.xyz` 在 Cloudflare 控制台绑定到该 Pages 项目。
-- 更新内容后重新部署即可；HTML 引用的 CSS/JS 带版本号参数（如 `app.js?v=20261230-v28`），改动脚本后记得同步提升版本号以刷新缓存。
+- 更新内容后重新部署即可；HTML 引用的 CSS/JS 带版本号参数（如 `app.js?v=20261230-v29`），改动脚本后记得同步提升版本号以刷新缓存。
 
 ## 内容维护
 
@@ -150,3 +150,8 @@ v20 首页为液态金属实验室视觉系统、高级、克制的单页作品�
 ## Bounce In 首屏动画（v28）
 
 首页标题、副标题和进一步了解链接使用 Animate.css 4.1.1 Bounce In（MIT），依次延迟 0 / 0.14 / 0.28 秒。保留 reduced-motion 降级。
+
+
+## 沉浸式海洋首页（v29）
+
+首页首屏为原创生成的深海透明水体光柱视觉，左侧大标题、右下滚动提示、白色胶囊按钮；保留 Bounce In 与下方 Apple 式内容区。每日更新必须保留 `ocean.css` 与 `assets/ocean-cube.svg`。
