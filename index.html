@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171923">
+  <title>Fieldnotes · 个人知识作品集</title>
+  <link rel="stylesheet" href="portfolio.css?v=2">
+  <script defer src="data.js?v=3"></script>
+  <script defer src="portfolio.js?v=3"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="nav-wrap">
+      <a class="wordmark" href="#home" aria-label="Fieldnotes 首页">
+        <span class="mark" aria-hidden="true">F<span>.</span></span>
+        <span>Fieldnotes<small>个人知识作品集</small></span>
+      </a>
+      <nav class="nav-links" aria-label="网站导航">
+        <a href="#home" aria-current="page">首页</a>
+        <a href="#works">精选作品</a>
+        <a href="#knowledge">知识书架</a>
+        <a href="#about">关于本站</a>
+        <a href="https://x.com/xinistark1">联系</a>
+      </nav>
+      <a class="nav-action" href="workspace.html#overview">进入工作台 <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+  <main>
+    <section class="hero-stage" id="home">
+      <div class="stage-grid" aria-hidden="true"></div>
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="live-dot"></span> PERSONAL KNOWLEDGE PORTFOLIO</div>
+          <h1>把知识，<br><em>做成作品。</em></h1>
+          <p>一个持续更新的个人知识作品集。探索前沿资讯、整理跨领域知识，把每一次阅读变成可复用的思考。</p>
+          <div class="hero-actions">
+            <a class="button button-bright" href="#works">探索精选作品 <span aria-hidden="true">↗</span></a>
+            <a class="button button-ghost" href="workspace.html#overview">打开知识工作台 <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <div class="visual-halo"></div>
+          <canvas id="sculpture" width="720" height="660"></canvas>
+          <span class="visual-label visual-label-top">FIG. 01</span>
+          <span class="visual-label visual-label-bottom">KNOWLEDGE IN MOTION</span>
+        </div>
+      </div>
+      <div class="stage-bottom"><span>FIELDNOTES / PORTFOLIO</span><a href="#works">向下浏览 <span aria-hidden="true">↓</span></a></div>
+    </section>
+    <section class="section works-section" id="works">
+      <div class="section-head">
+        <div><div class="kicker"><span>01</span> SELECTED WORK</div><h2>精选作品</h2></div>
+        <p>从资讯接收到知识沉淀，探索工作台的核心模块。</p>
+      </div>
+      <div class="work-grid">
+        <article class="work-card">
+          <div class="work-art art-workspace" aria-hidden="true">
+            <div class="mock-window">
+              <div class="mock-bar"><i></i><i></i><i></i><span>Fieldnotes</span></div>
+              <div class="mock-body"><div class="mock-side"><b>F.</b><i></i><i></i><i></i></div>
+                <div class="mock-content"><b>知识工作台</b><div class="mock-stats"><i></i><i></i><i></i></div>
+                  <div class="mock-lines"><i></i><i></i><i></i></div></div></div>
+            </div>
+          </div>
+          <div class="work-copy"><div class="card-index">PROJECT / 01</div><h3>个人知识工作台</h3>
+            <p>集收藏、阅读、笔记与分类检索于一体的知识空间。</p>
+            <a href="project.html?work=workspace">查看作品 <span aria-hidden="true">↗</span></a></div>
+        </article>
+        <article class="work-card">
+          <div class="work-art art-radar" aria-hidden="true"><div class="radar-graphic"><i></i><i></i><i></i><b></b></div></div>
+          <div class="work-copy"><div class="card-index">MODULE / 02</div><h3>前沿情报雷达</h3>
+            <p>聚合订阅线索，按来源与领域筛选值得阅读的内容。</p>
+            <a href="project.html?work=radar">查看模块 <span aria-hidden="true">↗</span></a></div>
+        </article>
+        <article class="work-card">
+          <div class="work-art art-shelf" aria-hidden="true"><div class="book-stack"><i></i><i></i><i></i><i></i></div></div>
+          <div class="work-copy"><div class="card-index">MODULE / 03</div><h3>跨领域知识书架</h3>
+            <p>围绕主题阅读导读、实践建议与关联知识。</p>
+            <a href="project.html?work=shelf">查看模块 <span aria-hidden="true">↗</span></a></div>
+        </article>
+      </div>
+    </section>
+    <section class="knowledge-section" id="knowledge">
+      <div class="section">
+        <div class="section-head">
+          <div><div class="kicker"><span>02</span> KNOWLEDGE LIBRARY</div><h2>知识书架</h2></div>
+          <p>六个领域、三十条公开导读都在这里。点开一条，看摘要、要点和实践。</p>
+        </div>
+        <div class="knowledge-grid" id="knowledge-grid"></div>
+        <a class="all-link" href="workspace.html#library">浏览全部知识 <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+    <section class="section about-section" id="about">
+      <div><div class="kicker"><span>03</span> ABOUT</div><h2>关于 Fieldnotes</h2></div>
+      <div class="about-copy">
+        <p>这是 Xavier 的公开阅读笔记。站点上只放已经整理过的导读：每条都有摘要、核心要点、一个可以马上做的练习，和原文链接。</p>
+        <p>六个书架分别是科技与工程、商业与产品、经济与社会、科学与自然、人与组织、文化与历史。收藏、私人笔记和未发布的线索不放在这个网站上。</p>
+        <p>联系与更新：<a href="https://x.com/xinistark1">x.com/xinistark1</a></p>
+        <a class="all-link" href="workspace.html#overview">进入个人工作台 <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer"><span>FIELDNOTES / Xavier</span><a href="https://x.com/xinistark1">X</a><a href="#home">回到顶部 ↑</a></footer>
+</body>
+</html>
