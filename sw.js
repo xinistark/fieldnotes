@@ -1,16 +1,16 @@
-/* Knowledge v29 offline shell.
+/* Knowledge v30 offline shell.
    HTML/data: network first. Versioned assets/images: stale while revalidate. */
-const CACHE = "knowledge-v29";
+const CACHE = "knowledge-v30";
 const CORE = [
   "/", "/index.html", "/blog.html", "/article.html", "/works.html", "/about.html",
   "/project.html", "/updates.html", "/workspace.html", "/write.html", "/404.html",
-  "/portfolio.css?v=20261230-v29", "/site.css?v=20261230-v29",
-  "/styles.css?v=20261230-v29", "/write.css?v=20261230-v29", "/cosmos.css?v=20261230-v29",
-  "/data.js?v=20261230-v29", "/posts.js?v=20261230-v29", "/sources.js?v=20261230-v29",
-  "/portfolio.js?v=20261230-v29", "/site.js?v=20261230-v29", "/app.js?v=20261230-v29",
-  "/project.js?v=20261230-v29", "/write.js?v=20261230-v29", "/publish.js?v=20261230-v29",
-  "/nav.css?v=20261230-v29", "/nav.js?v=20261230-v29",
-  "/lab.css?v=20261230-v29", "/lab.js?v=20261230-v29", "/nature.css?v=20261230-v29", "/perf.css?v=20261230-v29", "/observatory.css?v=20261230-v29", "/apple.css?v=20261230-v29", "/ocean.css?v=20261230-v29", "/assets/ocean-cube.svg",
+  "/portfolio.css?v=20261230-v30", "/site.css?v=20261230-v30",
+  "/styles.css?v=20261230-v30", "/write.css?v=20261230-v30", "/cosmos.css?v=20261230-v30",
+  "/data.js?v=20261230-v30", "/posts.js?v=20261230-v30", "/sources.js?v=20261230-v30",
+  "/portfolio.js?v=20261230-v30", "/site.js?v=20261230-v30", "/app.js?v=20261230-v30",
+  "/project.js?v=20261230-v30", "/write.js?v=20261230-v30", "/publish.js?v=20261230-v30",
+  "/nav.css?v=20261230-v30", "/nav.js?v=20261230-v30",
+  "/lab.css?v=20261230-v30", "/lab.js?v=20261230-v30", "/nature.css?v=20261230-v30", "/perf.css?v=20261230-v30", "/observatory.css?v=20261230-v30", "/apple.css?v=20261230-v30", "/ocean.css?v=20261230-v30", "/ocean.js?v=20261230-v30", "/assets/ocean-cube.svg",
   "/assets/nature-ridge.svg", "/assets/nature-forest.svg", "/assets/nature-lake.svg",
   "/assets/interface-workspace.svg", "/assets/interface-radar.svg", "/assets/interface-shelf.svg"
 ];

@@ -80,3 +80,10 @@
   .home-v6 .pf-hero::before{animation:none}
   .ocean-primary{transition:none}
 }
+
+
+.ocean-fish-canvas{
+  position:absolute;inset:0;z-index:0;pointer-events:none;
+}
+.home-v6 .pf-hero::before{z-index:0}
+.ocean-hero{z-index:1}
