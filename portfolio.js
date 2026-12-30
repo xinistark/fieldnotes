@@ -79,12 +79,17 @@
       const cover = el("div", "pf-gallery-cover", CATEGORY_EN[entry.category] || "KNOWLEDGE");
       cover.dataset.cat = entry.category || "";
       const body = el("div", "pf-gallery-body");
+      const meta = el("div", "pf-gallery-meta");
+      meta.append(
+        el("span", "", entry.category || "知识导读"),
+        el("span", "", dateText(entry)),
+        ...(entry.source ? [el("span", "", entry.source)] : [])
+      );
       body.append(
         el("h3", "", entry.title),
         el("p", "", entry.summary || ""),
         ...(entry.featured ? [el("span", "featured-badge", "编辑精选")] : []),
-        el("div", "pf-gallery-meta",
-          [entry.category || "知识导读", dateText(entry), entry.source || ""].filter(Boolean).join(" · "))
+        meta
       );
       card.append(cover, body);
       return card;

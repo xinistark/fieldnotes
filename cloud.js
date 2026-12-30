@@ -261,6 +261,14 @@
 
   function bindOwnerPanel() {
     const panel = document.querySelector("[data-owner-panel]");
+    const entry = document.querySelector("[data-owner-entry]");
+    if (entry && panel) {
+      entry.addEventListener("click", () => {
+        panel.hidden = false;
+        panel.classList.add("is-open");
+        panel.querySelector("[data-owner-secret]")?.focus();
+      });
+    }
     if (!panel) return;
     const status = panel.querySelector("[data-owner-status]");
     const secret = panel.querySelector("[data-owner-secret]");
@@ -271,6 +279,11 @@
       else if (state.owner) status.textContent = "已登录。笔记、书架和阅读规划会自动同步。";
       else status.textContent = "登录后可跨设备同步，并公开发布记录。";
       panel.classList.toggle("is-owner", state.owner);
+      if (panel.hasAttribute("hidden") || panel.dataset.ownerPanel === "") {
+        const discreet = Boolean(entry);
+        if (discreet) panel.hidden = !(state.owner || panel.classList.contains("is-open"));
+      }
+      if (state.owner && panel.tagName === "DETAILS") panel.open = true;
     };
     panel.querySelector("[data-owner-login]")?.addEventListener("click", async () => {
       const result = await login(secret && secret.value);

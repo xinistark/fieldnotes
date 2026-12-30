@@ -25,14 +25,14 @@
   <title>写作台 · Knowledge</title>
   <link rel="alternate" type="application/rss+xml" title="Knowledge RSS" href="/feed.xml">
   <link rel="preload" as="image" href="assets/nature-lake.webp">
-  <link rel="stylesheet" href="/write.css?v=20261230-v39">
-<link rel="stylesheet" href="/nav.css?v=20261230-v39">
-  <link rel="stylesheet" href="/theme.css?v=20261230-v39">
-  <script defer src="/publish.js?v=20261230-v39"></script>
-  <script defer src="/write.js?v=20261230-v39"></script>
-  <script defer src="/cloud.js?v=20261230-v39"></script>
-  <script defer src="/site-boot.js?v=20261230-v39"></script>
-  <script defer src="/nav.js?v=20261230-v39"></script>
+  <link rel="stylesheet" href="/write.css?v=20261230-v40">
+<link rel="stylesheet" href="/nav.css?v=20261230-v40">
+  <link rel="stylesheet" href="/theme.css?v=20261230-v40">
+  <script defer src="/publish.js?v=20261230-v40"></script>
+  <script defer src="/write.js?v=20261230-v40"></script>
+  <script defer src="/cloud.js?v=20261230-v40"></script>
+  <script defer src="/site-boot.js?v=20261230-v40"></script>
+  <script defer src="/nav.js?v=20261230-v40"></script>
 </head>
 <body class="write-page lab-v20" data-nature="lake">
   <div class="site-loader" role="status" aria-label="页面加载中">
@@ -53,7 +53,7 @@
       </nav>
       <a class="k-nav-cta" href="/workspace?workspace=personal#overview">进入工作台 <span aria-hidden="true">↗</span></a>
       <button class="k-nav-burger" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="k-nav-mobile">
-        <span aria-hidden="true"></span><span aria-hidden="true"></span>
+        <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
       </button>
     </div>
     <div class="k-nav-panel" id="k-nav-panel" aria-hidden="true">
@@ -144,28 +144,29 @@
       <p class="write-owner"><strong>Xavier Lin</strong><br><a href="mailto:zhangta521597@gmail.com">zhangta521597@gmail.com</a></p>
       <p class="write-note" id="backup-status">记录默认保存在当前浏览器。登录站主后会自动同步到云端。</p>
       <button type="button" class="btn btn-wide" id="export-all" disabled>导出全部记录 Markdown</button>
-      <section class="owner-panel" data-owner-panel>
-        <h2>站主同步</h2>
+      <details class="owner-panel" data-owner-panel>
+        <summary>站主同步</summary>
         <p data-owner-status></p>
         <label>站主口令
           <input data-owner-secret type="password" autocomplete="current-password">
         </label>
-        <div class="data-actions">
+        <div class="owner-actions">
           <button type="button" class="btn" data-owner-login>登录并同步</button>
           <button type="button" class="btn" data-owner-logout>退出</button>
           <button type="button" class="btn" data-owner-migrate>迁移本机记录</button>
         </div>
-        <label class="btn file-btn">导入 JSON 备份到云端
+        <label class="file-btn">导入 JSON 备份到云端
           <input data-owner-import type="file" accept=".json,application/json">
         </label>
-      </section>
+      </details>
+      <p class="write-jump"><a href="#record-list">查看记录列表</a></p>
       <details class="data-panel" id="data-panel">
         <summary>导出与导入备份</summary>
         <div class="data-panel-body">
           <p>完整备份包含写作记录、书架条目、阅读规划与留言。导入会合并，不会清空已有记录。</p>
           <div class="data-actions">
             <button type="button" class="btn" id="export-backup">导出完整备份</button>
-            <label class="btn file-btn">导入完整备份
+            <label class="file-btn">导入完整备份
               <input id="import-backup" type="file" accept=".json,application/json">
             </label>
           </div>

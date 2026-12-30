@@ -76,10 +76,11 @@
   function postCard(e) {
     return '<article class="post-card" style="--cat:' + (COLORS[e.category] || "#8fc2ff") + '">' +
       '<div class="post-cover" data-cat="' + esc(e.category || "") + '" aria-hidden="true"><span>' + esc(e.category || "知识导读") + "</span></div>" +
-      '<div class="post-body"><p class="post-meta"><time>' + esc(dateText(e)) + "</time> · " +
-      esc(e.category || "") + " · " + esc(e.source || "") + "</p>" +
-      '<h3><a href="' + articleHref(e) + '">' + esc(e.title) + "</a>" +
-      (e.featured ? ' <span class="featured-badge">编辑精选</span>' : "") + "</h3>" +
+      '<div class="post-body"><p class="post-meta"><time>' + esc(dateText(e)) + "</time>" +
+      "<span>" + esc(e.category || "") + "</span>" +
+      (e.source ? "<span>" + esc(e.source) + "</span>" : "") + "</p>" +
+      (e.featured ? '<p class="post-featured"><span class="featured-badge">编辑精选</span></p>' : "") +
+      '<h3><a href="' + articleHref(e) + '">' + esc(e.title) + "</a></h3>" +
       "<p>" + esc(e.summary || "") + "</p>" +
       '<p class="post-tags">' + (e.tags || []).map(t =>
         '<a class="tag-chip" href="/blog?tag=' + encodeURIComponent(t) + '"># ' + esc(t) + "</a>").join("") +

@@ -21,9 +21,9 @@
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <link rel="manifest" href="/manifest.webmanifest">
   <title>留言 · Knowledge</title>
-  <link rel="stylesheet" href="/site.css?v=20261230-v39">
-  <link rel="stylesheet" href="/nav.css?v=20261230-v39">
-  <link rel="stylesheet" href="/theme.css?v=20261230-v39">
+  <link rel="stylesheet" href="/site.css?v=20261230-v40">
+  <link rel="stylesheet" href="/nav.css?v=20261230-v40">
+  <link rel="stylesheet" href="/theme.css?v=20261230-v40">
 </head>
 <body class="site-page" data-nature="lake">
   <div class="site-loader" role="status" aria-label="页面加载中">
@@ -44,7 +44,7 @@
       </nav>
       <a class="k-nav-cta" href="/workspace#overview">进入工作台 <span aria-hidden="true">↗</span></a>
       <button class="k-nav-burger" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="k-nav-mobile">
-        <span aria-hidden="true"></span><span aria-hidden="true"></span>
+        <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
       </button>
     </div>
     <div class="k-nav-panel" id="k-nav-panel" aria-hidden="true">
@@ -122,29 +122,29 @@
         <label class="hp-field">网站
           <input name="website" tabindex="-1" autocomplete="off">
         </label>
-        <button type="submit">发表留言</button>
+        <button class="btn-solid" type="submit">发表留言</button>
         <p data-guestbook-status role="status" aria-live="polite"></p>
       </form>
       <div data-guestbook-list></div>
     </section>
-    <section class="owner-panel" data-owner-panel>
+    <section class="owner-panel" data-owner-panel hidden>
       <h2>站主管理</h2>
       <p data-owner-status></p>
       <label>站主口令
         <input data-owner-secret type="password" autocomplete="current-password">
       </label>
-      <p>
-        <button type="button" data-owner-login>登录</button>
-        <button type="button" data-owner-logout>退出</button>
-      </p>
+      <div class="owner-actions">
+        <button class="btn-solid" type="button" data-owner-login>登录</button>
+        <button class="btn-ghost" type="button" data-owner-logout>退出</button>
+      </div>
     </section>
   </main>
   <footer class="site-footer">
     <span>© 2026 Xavier Lin · KNOWLEDGE / 个人知识库书架</span>
-    <span><a href="/blog">博客</a><a href="/works">作品</a><a href="/guestbook">留言</a><a href="/about">联系</a></span>
+    <span><a href="/blog">博客</a><a href="/works">作品</a><a href="/guestbook">留言</a><a href="/about">联系</a><button type="button" class="owner-entry" data-owner-entry>站主</button></span>
   </footer>
-  <script defer src="/cloud.js?v=20261230-v39"></script>
-  <script defer src="/site-boot.js?v=20261230-v39"></script>
-  <script defer src="/nav.js?v=20261230-v39"></script>
+  <script defer src="/cloud.js?v=20261230-v40"></script>
+  <script defer src="/site-boot.js?v=20261230-v40"></script>
+  <script defer src="/nav.js?v=20261230-v40"></script>
 </body>
 </html>

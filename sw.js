@@ -1,16 +1,16 @@
 /* Knowledge v39 offline shell. API responses are never cached. */
-const CACHE = "knowledge-v39";
+const CACHE = "knowledge-v40";
 const CORE = [
   "/", "/index.html", "/blog.html", "/article.html", "/works.html", "/about.html",
   "/guestbook.html", "/project.html", "/updates.html", "/workspace.html", "/write.html", "/404.html",
-  "/portfolio.css?v=20261230-v39", "/site.css?v=20261230-v39",
-  "/styles.css?v=20261230-v39", "/write.css?v=20261230-v39", "/theme.css?v=20261230-v39",
-  "/nav.css?v=20261230-v39", "/nav.js?v=20261230-v39",
-  "/data.js?v=20261230-v39", "/posts.js?v=20261230-v39", "/sources.js?v=20261230-v39",
-  "/works-data.js?v=20261230-v39", "/portfolio.js?v=20261230-v39", "/site.js?v=20261230-v39",
-  "/app.js?v=20261230-v39", "/project.js?v=20261230-v39", "/write.js?v=20261230-v39",
-  "/publish.js?v=20261230-v39", "/cloud.js?v=20261230-v39", "/site-boot.js?v=20261230-v39",
-  "/hero.js?v=20261230-v39",
+  "/portfolio.css?v=20261230-v40", "/site.css?v=20261230-v40",
+  "/styles.css?v=20261230-v40", "/write.css?v=20261230-v40", "/theme.css?v=20261230-v40",
+  "/nav.css?v=20261230-v40", "/nav.js?v=20261230-v40",
+  "/data.js?v=20261230-v40", "/posts.js?v=20261230-v40", "/sources.js?v=20261230-v40",
+  "/works-data.js?v=20261230-v40", "/portfolio.js?v=20261230-v40", "/site.js?v=20261230-v40",
+  "/app.js?v=20261230-v40", "/project.js?v=20261230-v40", "/write.js?v=20261230-v40",
+  "/publish.js?v=20261230-v40", "/cloud.js?v=20261230-v40", "/site-boot.js?v=20261230-v40",
+  "/hero.js?v=20261230-v40",
   "/assets/nature-lake.webp", "/assets/nature-forest.webp", "/assets/nature-coast.webp",
   "/assets/nature-ridge.webp", "/assets/og-cover.jpg", "/assets/icon-192.png",
   "/assets/interface-workspace.svg", "/assets/interface-radar.svg", "/assets/interface-shelf.svg"
