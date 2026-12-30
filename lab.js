@@ -27,3 +27,21 @@
     addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}), { once: true });
   }
 })();
+
+
+/* Hide the site loader after load, with a short minimum display. */
+(() => {
+  const loader = document.querySelector('.site-loader');
+  if (!loader) return;
+  const started = performance.now();
+  const hide = () => {
+    const wait = Math.max(0, 750 - (performance.now() - started));
+    window.setTimeout(() => {
+      loader.classList.add('is-done');
+      window.setTimeout(() => loader.remove(), 650);
+    }, wait);
+  };
+  if (document.readyState === 'complete') hide();
+  else window.addEventListener('load', hide, { once: true });
+  window.setTimeout(hide, 3500);
+})();

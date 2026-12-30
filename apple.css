@@ -195,3 +195,36 @@ button,.btn,.button{border-radius:999px!important}
 @media print,(prefers-reduced-motion:reduce){
   .animate__animated{animation-duration:1ms!important;transition-duration:1ms!important;animation-iteration-count:1!important}
 }
+
+
+/* Site loader · adapted from Uiverse loaderRectangle by abrahamcalsin (MIT) */
+.site-loader{
+  position:fixed;inset:0;z-index:9999;display:grid;place-content:center;justify-items:center;gap:22px;
+  background:linear-gradient(180deg,#eaf9ff 0%,#cdefff 52%,#a8dcf5 100%);
+  transition:opacity .55s ease,visibility .55s ease;
+}
+.site-loader span{
+  color:#06283d;font-size:13px;font-weight:650;letter-spacing:.34em;text-transform:uppercase;
+}
+.site-loader.is-done{opacity:0;visibility:hidden;pointer-events:none}
+.loaderRectangle{display:flex;justify-content:center;align-items:center;gap:0 3px;height:54px}
+.loaderRectangle div{
+  width:10px;height:16px;border-radius:3px;
+  animation:.9s ease-in-out infinite;
+  background:linear-gradient(180deg,#00a6d6,#183153);
+  box-shadow:0 0 20px rgba(18,31,53,.3);
+}
+.loaderRectangle div:nth-child(1){animation-name:rectangleOneAnim;animation-delay:.05s}
+.loaderRectangle div:nth-child(2){animation-name:rectangleTwoAnim;animation-delay:.15s}
+.loaderRectangle div:nth-child(3){animation-name:rectangleThreeAnim;animation-delay:.25s}
+.loaderRectangle div:nth-child(4){animation-name:rectangleFourAnim;animation-delay:.35s}
+.loaderRectangle div:nth-child(5){animation-name:rectangleFiveAnim;animation-delay:.45s}
+@keyframes rectangleOneAnim{0%,100%{height:15px}40%{height:30px}}
+@keyframes rectangleTwoAnim{0%,100%{height:15px}40%{height:40px}}
+@keyframes rectangleThreeAnim{0%,100%{height:15px}40%{height:50px}}
+@keyframes rectangleFourAnim{0%,100%{height:15px}40%{height:40px}}
+@keyframes rectangleFiveAnim{0%,100%{height:15px}40%{height:30px}}
+@media (prefers-reduced-motion:reduce){
+  .site-loader{transition:none}
+  .loaderRectangle div{animation:none}
+}
