@@ -1,5 +1,5 @@
 /* Knowledge offline shell. API responses are never cached. */
-const CACHE = "knowledge-v50";
+const CACHE = "knowledge-v51";
 /* fp:start */
 const CORE = [
   "/",
@@ -14,10 +14,10 @@ const CORE = [
   "/workspace.html",
   "/write.html",
   "/404.html",
-  "/fp/home.ef75981d3e.css",
-  "/fp/page.b1d3541747.css",
-  "/fp/write.1e35b6ff92.css",
-  "/fp/workspace.9a5750567c.css",
+  "/fp/home.50281b80d3.css",
+  "/fp/page.28473da49b.css",
+  "/fp/write.6fdd4fa16d.css",
+  "/fp/workspace.63f266f068.css",
   "/fp/app.89f43248e7.js",
   "/fp/cloud.2fd742cd2c.js",
   "/fp/data.9d4951b009.js",
@@ -38,6 +38,8 @@ const CORE = [
   "/assets/landscapes/forest-path.webp",
   "/assets/landscapes/river-mist.webp",
   "/assets/landscapes/peaks-snow.webp",
+  "/assets/landscapes/lake-night.webp",
+  "/assets/fonts/poem-wenkai.woff2",
   "/assets/og-cover.jpg",
   "/assets/icon-192.png"
 ];

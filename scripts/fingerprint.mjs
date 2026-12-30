@@ -87,6 +87,7 @@ const core = [
   ...Object.values(manifest.scripts),
   "/assets/landscapes/lake-mirror.webp", "/assets/landscapes/forest-path.webp",
   "/assets/landscapes/river-mist.webp", "/assets/landscapes/peaks-snow.webp",
+  "/assets/landscapes/lake-night.webp", "/assets/fonts/poem-wenkai.woff2",
   "/assets/og-cover.jpg", "/assets/icon-192.png"
 ];
 const block = `/* fp:start */\nconst CORE = ${JSON.stringify(core, null, 2)};\n/* fp:end */`;
