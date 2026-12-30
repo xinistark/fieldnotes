@@ -1,19 +1,19 @@
-/* Knowledge v20 offline shell.
+/* Knowledge v21 offline shell.
    HTML/data: network first. Versioned assets/images: stale while revalidate. */
-const CACHE = "knowledge-v20";
+const CACHE = "knowledge-v21";
 const CORE = [
   "/", "/index.html", "/blog.html", "/article.html", "/works.html", "/about.html",
   "/project.html", "/updates.html", "/workspace.html", "/write.html", "/404.html",
-  "/portfolio.css?v=20261230-v20", "/site.css?v=20261230-v20",
-  "/styles.css?v=20261230-v20", "/write.css?v=20261230-v20",
-  "/fx.css?v=20261230-v20", "/cosmos.css?v=20261230-v20",
-  "/data.js?v=20261230-v20", "/posts.js?v=20261230-v20", "/sources.js?v=20261230-v20",
-  "/portfolio.js?v=20261230-v20", "/site.js?v=20261230-v20", "/app.js?v=20261230-v20",
-  "/project.js?v=20261230-v20", "/write.js?v=20261230-v20", "/publish.js?v=20261230-v20",
-  "/fx.js?v=20261230-v20", "/cosmos.js?v=20261230-v20",
-  "/nav.css?v=20261230-v20", "/nav.js?v=20261230-v20",
-  "/lab.css?v=20261230-v20", "/lab.js?v=20261230-v20",
-  "/assets/cosmos-blackhole-wide.svg", "/assets/cosmos-vortex-wide.svg",
+  "/portfolio.css?v=20261230-v21", "/site.css?v=20261230-v21",
+  "/styles.css?v=20261230-v21", "/write.css?v=20261230-v21",
+  "/fx.css?v=20261230-v21", "/cosmos.css?v=20261230-v21",
+  "/data.js?v=20261230-v21", "/posts.js?v=20261230-v21", "/sources.js?v=20261230-v21",
+  "/portfolio.js?v=20261230-v21", "/site.js?v=20261230-v21", "/app.js?v=20261230-v21",
+  "/project.js?v=20261230-v21", "/write.js?v=20261230-v21", "/publish.js?v=20261230-v21",
+  "/fx.js?v=20261230-v21", "/cosmos.js?v=20261230-v21",
+  "/nav.css?v=20261230-v21", "/nav.js?v=20261230-v21",
+  "/lab.css?v=20261230-v21", "/lab.js?v=20261230-v21", "/nature.css?v=20261230-v21",
+  "/assets/nature-ridge.svg", "/assets/nature-forest.svg", "/assets/nature-lake.svg",
   "/assets/interface-workspace.svg", "/assets/interface-radar.svg", "/assets/interface-shelf.svg"
 ];
 self.addEventListener("install", event => {
