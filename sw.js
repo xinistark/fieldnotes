@@ -1,17 +1,18 @@
-/* Knowledge v19 offline shell.
+/* Knowledge v20 offline shell.
    HTML/data: network first. Versioned assets/images: stale while revalidate. */
-const CACHE = "knowledge-v19";
+const CACHE = "knowledge-v20";
 const CORE = [
   "/", "/index.html", "/blog.html", "/article.html", "/works.html", "/about.html",
   "/project.html", "/updates.html", "/workspace.html", "/write.html", "/404.html",
-  "/portfolio.css?v=20261230-v19-1", "/site.css?v=20261230-v19-1",
-  "/styles.css?v=20261230-v19-1", "/write.css?v=20261230-v19-1",
-  "/fx.css?v=20261230-v19-1", "/cosmos.css?v=20261230-v19-1",
-  "/data.js?v=20261230-v19-1", "/posts.js?v=20261230-v19-1", "/sources.js?v=20261230-v19-1",
-  "/portfolio.js?v=20261230-v19-1", "/site.js?v=20261230-v19-1", "/app.js?v=20261230-v19-1",
-  "/project.js?v=20261230-v19-1", "/write.js?v=20261230-v19-1", "/publish.js?v=20261230-v19-1",
-  "/fx.js?v=20261230-v19-1", "/cosmos.js?v=20261230-v19-1",
-  "/nav.css?v=20261230-v19-1", "/nav.js?v=20261230-v19-1",
+  "/portfolio.css?v=20261230-v20", "/site.css?v=20261230-v20",
+  "/styles.css?v=20261230-v20", "/write.css?v=20261230-v20",
+  "/fx.css?v=20261230-v20", "/cosmos.css?v=20261230-v20",
+  "/data.js?v=20261230-v20", "/posts.js?v=20261230-v20", "/sources.js?v=20261230-v20",
+  "/portfolio.js?v=20261230-v20", "/site.js?v=20261230-v20", "/app.js?v=20261230-v20",
+  "/project.js?v=20261230-v20", "/write.js?v=20261230-v20", "/publish.js?v=20261230-v20",
+  "/fx.js?v=20261230-v20", "/cosmos.js?v=20261230-v20",
+  "/nav.css?v=20261230-v20", "/nav.js?v=20261230-v20",
+  "/lab.css?v=20261230-v20", "/lab.js?v=20261230-v20",
   "/assets/cosmos-blackhole-wide.svg", "/assets/cosmos-vortex-wide.svg",
   "/assets/interface-workspace.svg", "/assets/interface-radar.svg", "/assets/interface-shelf.svg"
 ];
