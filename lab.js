@@ -7,22 +7,6 @@
   const desktop = matchMedia("(min-width: 821px)");
 
 
-  const object = document.querySelector(".lab-hero-object");
-  if (fine.matches && !reduced.matches && object) {
-    let raf = 0, x = .5, y = .5;
-    const paint = () => {
-      raf = 0;
-      if (object) object.style.transform =
-        "translate3d(" + ((x - .5) * -18).toFixed(1) + "px," + ((y - .5) * -12).toFixed(1) + "px,0)";
-        "X " + String(Math.round(x * 1000)).padStart(4, "0") +
-        " / Y " + String(Math.round(y * 1000)).padStart(4, "0");
-    };
-    addEventListener("pointermove", event => {
-      x = event.clientX / innerWidth;
-      y = event.clientY / innerHeight;
-      if (!raf) raf = requestAnimationFrame(paint);
-    }, { passive: true });
-  }
 
 
 

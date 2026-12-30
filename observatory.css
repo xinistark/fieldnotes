@@ -192,3 +192,12 @@ button,.btn,.button{border-radius:999px}
 @media (prefers-reduced-motion:reduce){
   .pf-work-card,.pf-gallery-card,.post-card{transition:none!important}
 }
+
+
+/* v25 pure nature hero */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.home-v6 .pf-hero{
+  min-height:100svh;
+  background:url("assets/nature-ridge.svg") center/cover no-repeat!important;
+}
+.home-v6 .pf-hero::before,.home-v6 .pf-hero::after{display:none!important}
