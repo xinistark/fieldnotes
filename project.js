@@ -37,7 +37,7 @@
       challenge: "内容更新节奏不稳定时，按固定时间窗筛选容易出现空页面。解法是当所选时间窗内无内容时自动回退显示全部条目，并明确提示最近收录日期，避免访客看到空白。",
       outcome: "18 个来源按 6 个领域组织，13 个可直接 RSS 订阅，其余标注网站访问或邮件通讯方式。",
       relation: "模块关系：雷达是工作台的入口模块，线索经整理后进入知识书架成为导读；订阅目录为雷达提供来源清单。",
-      action: "workspace.html#radar", actionLabel: "打开情报雷达 ↗", preview: "/assets/landscapes/lake-fog.webp", previewAlt: "云雾中的高山湖泊",
+      action: "workspace.html#radar", actionLabel: "打开情报雷达 ↗", preview: "/assets/landscapes/lake-mist.webp", previewAlt: "雾中的湖面与松林倒影",
       steps: [
         ["查看来源", "从订阅目录选择关注的领域和来源。"],
         ["筛选线索", "按时间范围与领域筛选近期收录内容。"],

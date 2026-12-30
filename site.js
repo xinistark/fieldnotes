@@ -224,12 +224,20 @@
       const related = entries.filter(x => x.id !== e.id && x.category === e.category)
         .sort((a, b) => (b.tags || []).filter(t => (e.tags || []).includes(t)).length -
           (a.tags || []).filter(t => (e.tags || []).includes(t)).length).slice(0, 3);
-      articleBox.innerHTML =
-        '<p class="post-meta"><a href="/blog">博客</a> / ' +
+      const land = window.KnowledgeLandscapes;
+      const coverKey = land ? land.categoryKey(e.category) : "lake-winter";
+      const coverSrc = land ? land.src(coverKey) : "/assets/landscapes/lake-winter.webp";
+      const coverAlt = land ? land.alt(coverKey) : "冬日湖面倒映的群山";
+      const banner = document.createElement("figure");
+      banner.className = "page-banner article-banner";
+      banner.innerHTML = '<img src="' + coverSrc + '" alt="' + esc(coverAlt) + '" decoding="async">' +
+        '<figcaption class="page-banner-copy"><p class="post-meta"><a href="/blog">博客</a> / ' +
         '<a href="/blog?category=' + encodeURIComponent(e.category || "") + '">' + esc(e.category || "") + "</a></p>" +
         "<h1>" + esc(e.title) + "</h1>" +
-        '<p class="post-meta"><time>' + esc(dateText(e)) + "</time> · " + esc(e.source || "") + " · Xavier Lin 整理</p>" +
-        '<div class="article-cover" data-cat="' + esc(e.category || "") + '" aria-hidden="true"><b>' + esc(e.category || "知识导读") + "</b></div>" +
+        '<p class="post-meta"><time>' + esc(dateText(e)) + "</time> · " + esc(e.source || "") + " · Xavier Lin 整理</p></figcaption>";
+      const main = document.getElementById("main-content");
+      if (main && !document.querySelector(".page-banner")) main.parentNode.insertBefore(banner, main);
+      articleBox.innerHTML =
         '<p class="post-tags">' + (e.tags || []).map(t =>
           '<a class="tag-chip" href="/blog?tag=' + encodeURIComponent(t) + '"># ' + esc(t) + "</a>").join("") + "</p>" +
         '<p class="article-lead">' + esc(e.summary || "") + "</p>" +

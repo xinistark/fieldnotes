@@ -6,21 +6,18 @@
     "lake-clear": { file: "lake-clear", alt: "山谷湖泊与倒映的山脊" },
     "forest-path": { file: "forest-path", alt: "雾气中的林间小路" },
     "peaks-snow": { file: "peaks-snow", alt: "覆雪的山峰与松林" },
-    "lake-fog": { file: "lake-fog", alt: "云雾中的高山湖泊" },
     "river-mist": { file: "river-mist", alt: "雾中的山谷与峭壁" },
     "peaks-dawn": { file: "peaks-dawn", alt: "晨光中的群峰" },
     "lake-mirror": { file: "lake-mirror", alt: "湖面倒映的雪山" },
     "lake-winter": { file: "lake-winter", alt: "冬日湖面倒映的群山" },
-    "lake-autumn": { file: "lake-autumn", alt: "秋日湖面倒映的山谷" },
-    "forest-mist": { file: "forest-mist", alt: "雾中的疏林与雪原" },
-    "lake-pine": { file: "lake-pine", alt: "湖畔孤树与雪山倒影" }
+    "lake-autumn": { file: "lake-autumn", alt: "秋日湖面倒映的山谷" }
   };
   const categories = {
-    "科技与工程": "peaks-dawn",
+    "科技与工程": "peaks-snow",
     "商业与产品": "lake-autumn",
     "经济与社会": "river-mist",
-    "科学与自然": "forest-path",
-    "人与组织": "forest-mist",
+    "科学与自然": "lake-clear",
+    "人与组织": "lake-mist",
     "文化与历史": "lake-winter"
   };
   const pages = {
@@ -28,13 +25,13 @@
     "/blog": "lake-mist",
     "/article": "lake-winter",
     "/works": "lake-clear",
-    "/project": "lake-fog",
+    "/project": "lake-mirror",
     "/about": "peaks-dawn",
-    "/guestbook": "lake-pine",
-    "/write": "forest-path",
+    "/guestbook": "lake-winter",
+    "/write": "lake-mist",
     "/workspace": "peaks-snow",
     "/updates": "lake-autumn",
-    "/404": "forest-mist"
+    "/404": "river-mist"
   };
   const src = (key, small) => root + (shots[key] || shots["lake-mirror"]).file + (small ? "-900" : "") + ".webp";
   const alt = key => (shots[key] || shots["lake-mirror"]).alt;
@@ -43,27 +40,34 @@
   window.KnowledgeLandscapes = { shots, categories, pages, src, alt, categoryKey };
 
   const path = location.pathname.replace(/\.html$/, "").replace(/\/$/, "") || "/";
-  const pageKey = pages[path] || (path.indexOf("404") >= 0 ? "forest-mist" : "lake-mirror");
+  const pageKey = pages[path] || (path.indexOf("404") >= 0 ? "river-mist" : "lake-mirror");
   document.documentElement.style.setProperty("--landscape", "url('" + src(pageKey) + "')");
   document.body && document.body.setAttribute("data-landscape", pageKey);
 
   const explore = document.querySelector('[data-nav-pane="explore"] .k-nav-pane-media img');
   const shelves = document.querySelector('[data-nav-pane="shelves"] .k-nav-pane-media img');
-  if (explore) { explore.src = src("peaks-dawn"); explore.alt = alt("peaks-dawn"); }
-  if (shelves) { shelves.src = src("lake-mist"); shelves.alt = alt("lake-mist"); }
+  if (explore) { explore.src = src("lake-mist"); explore.alt = alt("lake-mist"); }
+  if (shelves) { shelves.src = src("lake-winter"); shelves.alt = alt("lake-winter"); }
 
-  if (path !== "/" && document.querySelector("main") && !document.querySelector(".page-banner")) {
+  const skipBanner = path === "/" || path === "/article" || path === "/project";
+  if (!skipBanner && document.querySelector("main") && !document.querySelector(".page-banner")) {
     const banner = document.createElement("figure");
-    banner.className = "page-banner";
+    banner.className = "page-banner" + (path === "/write" ? " page-banner-short" : "");
     const img = document.createElement("img");
     img.src = src(pageKey);
     img.srcset = src(pageKey, true) + " 900w, " + src(pageKey) + " 1600w";
     img.sizes = "100vw";
     img.alt = alt(pageKey);
     img.decoding = "async";
-    banner.append(img);
-    const anchor = document.querySelector(".write-modes") || document.querySelector("main");
-    anchor.parentNode.insertBefore(banner, anchor);
+    const copy = document.createElement("figcaption");
+    copy.className = "page-banner-copy";
+    banner.append(img, copy);
+    const head = document.querySelector(".page-head");
+    const modes = document.querySelector(".write-modes");
+    const main = document.querySelector("main");
+    main.parentNode.insertBefore(banner, modes || main);
+    if (head) copy.append(head);
+    else if (modes) copy.append(modes);
   }
 
   document.querySelectorAll(".site-footer, .pf-footer-bar, .footer").forEach(footer => {

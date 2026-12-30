@@ -220,7 +220,11 @@
     els.articleMeta.hidden = mode !== "article";
     els.diaryMeta.hidden = mode !== "diary";
     els.todayBtn.hidden = mode !== "diary";
-    els.newBtn.textContent = mode === "diary" ? "＋ 新建日记" : "＋ 新建文章";
+    els.newBtn.hidden = mode === "diary";
+    els.newBtn.textContent = "＋ 新建文章";
+    document.body.classList.toggle("is-diary", mode === "diary");
+    if (mode === "diary") setPane("edit");
+    else if (window.innerWidth >= 900) setPane("split");
     els.publicBtn.hidden = mode !== "article";
     els.unpublishBtn.hidden = mode !== "article";
     els.filters.hidden = mode !== "article";

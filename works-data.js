@@ -20,8 +20,8 @@ window.KNOWLEDGE_WORKS = [
     summary: "聚合订阅线索，按收录时间与领域筛选值得阅读的内容，空窗时自动回退全部。",
     outcome: "成果：18 个来源、13 个 RSS，空时间窗自动回退，不让访客看到空白。",
     meta: "工作台模块 · 角色：设计与实现 · RSS 线索聚合与筛选",
-    preview: "/assets/landscapes/lake-fog.webp",
-    previewAlt: "云雾中的高山湖泊",
+    preview: "/assets/landscapes/lake-mist.webp",
+    previewAlt: "雾中的湖面与松林倒影",
     href: "/project?work=radar",
     linkLabel: "查看模块"
   },
