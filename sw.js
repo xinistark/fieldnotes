@@ -1,16 +1,16 @@
-/* Knowledge v32 offline shell.
+/* Knowledge v33 offline shell.
    HTML/data: network first. Versioned assets/images: stale while revalidate. */
-const CACHE = "knowledge-v32";
+const CACHE = "knowledge-v33";
 const CORE = [
   "/", "/index.html", "/blog.html", "/article.html", "/works.html", "/about.html",
   "/project.html", "/updates.html", "/workspace.html", "/write.html", "/404.html",
-  "/portfolio.css?v=20261230-v32", "/site.css?v=20261230-v32",
-  "/styles.css?v=20261230-v32", "/write.css?v=20261230-v32", "/cosmos.css?v=20261230-v32",
-  "/data.js?v=20261230-v32", "/posts.js?v=20261230-v32", "/sources.js?v=20261230-v32",
-  "/portfolio.js?v=20261230-v32", "/site.js?v=20261230-v32", "/app.js?v=20261230-v32",
-  "/project.js?v=20261230-v32", "/write.js?v=20261230-v32", "/publish.js?v=20261230-v32",
-  "/nav.css?v=20261230-v32", "/nav.js?v=20261230-v32",
-  "/lab.css?v=20261230-v32", "/lab.js?v=20261230-v32", "/nature.css?v=20261230-v32", "/perf.css?v=20261230-v32", "/observatory.css?v=20261230-v32", "/apple.css?v=20261230-v32", "/ocean.css?v=20261230-v32", "/ocean.js?v=20261230-v32", "/assets/ocean-tank.svg",
+  "/portfolio.css?v=20261230-v33", "/site.css?v=20261230-v33",
+  "/styles.css?v=20261230-v33", "/write.css?v=20261230-v33", "/cosmos.css?v=20261230-v33",
+  "/data.js?v=20261230-v33", "/posts.js?v=20261230-v33", "/sources.js?v=20261230-v33",
+  "/portfolio.js?v=20261230-v33", "/site.js?v=20261230-v33", "/app.js?v=20261230-v33",
+  "/project.js?v=20261230-v33", "/write.js?v=20261230-v33", "/publish.js?v=20261230-v33",
+  "/nav.css?v=20261230-v33", "/nav.js?v=20261230-v33",
+  "/lab.css?v=20261230-v33", "/lab.js?v=20261230-v33", "/nature.css?v=20261230-v33", "/perf.css?v=20261230-v33", "/observatory.css?v=20261230-v33", "/apple.css?v=20261230-v33", "/ocean.css?v=20261230-v33", "/ocean.js?v=20261230-v33", "/motion.css?v=20261230-v33", "/motion.js?v=20261230-v33", "/assets/ocean-tank.svg",
   "/assets/nature-ridge.svg", "/assets/nature-forest.svg", "/assets/nature-lake.svg",
   "/assets/interface-workspace.svg", "/assets/interface-radar.svg", "/assets/interface-shelf.svg"
 ];
