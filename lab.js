@@ -1,44 +1,35 @@
-/* Knowledge v20 · Liquid Metal Lab field and instrument readout. */
+/* Knowledge v22 · lightweight lab interactions.
+   No particle canvas, no cursor trail, no scroll repaint loop. */
 (function () {
   "use strict";
-  const field = document.createElement("div");
-  field.className = "lab-field";
-  field.setAttribute("aria-hidden", "true");
-  field.innerHTML = '<i class="lab-blob lab-blob-a"></i><i class="lab-blob lab-blob-b"></i><i class="lab-blob lab-blob-c"></i>';
-  document.body.prepend(field);
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  const fine = matchMedia("(hover: hover) and (pointer: fine)");
+  const desktop = matchMedia("(min-width: 821px)");
 
-  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
-  const fine = window.matchMedia("(hover: hover) and (pointer: fine)");
-  let raf = 0;
-  function paint() {
-    raf = 0;
-    const max = Math.max(1, document.documentElement.scrollHeight - innerHeight);
-    document.documentElement.style.setProperty("--lab-scroll", String(scrollY / max));
-    field.style.transform = "translate3d(0," + (-scrollY * 0.035) + "px,0)";
+  if (desktop.matches && !reduced.matches) {
+    const field = document.createElement("div");
+    field.className = "lab-field";
+    field.setAttribute("aria-hidden", "true");
+    field.innerHTML = '<i class="lab-blob lab-blob-a"></i><i class="lab-blob lab-blob-b"></i>';
+    document.body.prepend(field);
   }
-  function requestPaint() {
-    if (!raf) raf = requestAnimationFrame(paint);
-  }
-  addEventListener("scroll", requestPaint, { passive: true });
-  addEventListener("resize", requestPaint);
-  paint();
 
-  if (fine.matches && !reduced.matches) {
+  const object = document.querySelector(".lab-hero-object");
+  const readout = document.querySelector("[data-lab-coordinate]");
+  if (fine.matches && !reduced.matches && (object || readout)) {
+    let raf = 0, x = .5, y = .5;
+    const paint = () => {
+      raf = 0;
+      if (object) object.style.transform =
+        "translate3d(" + ((x - .5) * -18).toFixed(1) + "px," + ((y - .5) * -12).toFixed(1) + "px,0)";
+      if (readout) readout.textContent =
+        "X " + String(Math.round(x * 1000)).padStart(4, "0") +
+        " / Y " + String(Math.round(y * 1000)).padStart(4, "0");
+    };
     addEventListener("pointermove", event => {
-      const x = event.clientX / innerWidth;
-      const y = event.clientY / innerHeight;
-      document.documentElement.style.setProperty("--lab-mx", (x * 100).toFixed(2) + "%");
-      document.documentElement.style.setProperty("--lab-my", (y * 100).toFixed(2) + "%");
-      const readout = document.querySelector("[data-lab-coordinate]");
-      if (readout) {
-        readout.textContent =
-          "X " + String(Math.round(x * 1000)).padStart(4, "0") +
-          " / Y " + String(Math.round(y * 1000)).padStart(4, "0");
-      }
-      const object = document.querySelector(".lab-hero-object");
-      if (object) {
-        object.style.translate = ((x - .5) * -22) + "px " + ((y - .5) * -16) + "px";
-      }
+      x = event.clientX / innerWidth;
+      y = event.clientY / innerHeight;
+      if (!raf) raf = requestAnimationFrame(paint);
     }, { passive: true });
   }
 
@@ -46,10 +37,34 @@
   if (clock) {
     const tick = () => {
       clock.textContent = new Intl.DateTimeFormat("zh-CN", {
-        hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false
+        hour: "2-digit", minute: "2-digit", hour12: false
       }).format(new Date());
     };
     tick();
-    setInterval(tick, 1000);
+    setInterval(tick, 30000);
+  }
+
+  const marquee = document.querySelector(".pf-marquee-track");
+  if (marquee && "IntersectionObserver" in window) {
+    new IntersectionObserver(entries => {
+      marquee.style.animationPlayState = entries[0].isIntersecting ? "running" : "paused";
+    }).observe(marquee);
+  }
+
+  document.querySelectorAll("[data-copy-email]").forEach(button => {
+    button.addEventListener("click", async () => {
+      const email = button.dataset.copyEmail;
+      const status = document.querySelector("[data-copy-status]");
+      try {
+        await navigator.clipboard.writeText(email);
+        if (status) status.textContent = "邮箱已复制：" + email;
+      } catch (_) {
+        if (status) status.textContent = "复制失败，请手动复制：" + email;
+      }
+    });
+  });
+
+  if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
+    addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}), { once: true });
   }
 })();

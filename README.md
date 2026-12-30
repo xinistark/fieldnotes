@@ -46,7 +46,7 @@ python3 -m http.server 8000
 
 - Cloudflare Pages：连接 Git 仓库或直接上传本目录，构建命令留空，输出目录为仓库根目录。
 - 自定义域名 `awmd23.xyz` 在 Cloudflare 控制台绑定到该 Pages 项目。
-- 更新内容后重新部署即可；HTML 引用的 CSS/JS 带版本号参数（如 `app.js?v=20261230-v21`），改动脚本后记得同步提升版本号以刷新缓存。
+- 更新内容后重新部署即可；HTML 引用的 CSS/JS 带版本号参数（如 `app.js?v=20261230-v22`），改动脚本后记得同步提升版本号以刷新缓存。
 
 ## 内容维护
 
@@ -120,3 +120,8 @@ v20 首页为液态金属实验室视觉系统、高级、克制的单页作品�
 ## 自然材料实验室（v21）
 
 自然风景是 v20 液态金属实验室的材料层：`assets/nature-ridge.svg`（雾气山峦）、`assets/nature-forest.svg`（古老森林）、`assets/nature-coast.svg`（黑色海岸）、`assets/nature-lake.svg`（高山湖泊）。首屏、液态金属形体、个人视觉、自然横幅、联系结尾、导航面板、子页面标题区、工作台侧栏与写作台分别使用这些图片；内容区保持克制。每日自动更新时必须保留 `nature.css` 与四张 nature 图片。
+
+
+## 流畅度优化（v22）
+
+页面不再加载旧 `fx.js` / `cosmos.js` 特效引擎；`lab.js` 只保留桌面端轻量位移、坐标读数、时钟、复制邮箱、跑马灯暂停与 Service Worker 注册。`perf.css` 关闭大面积混合模式、移动端背景模糊和形体轮廓动画，并启用 `content-visibility`。每日自动更新时必须保留 `perf.css`，不要重新引入粒子/星场脚本。
