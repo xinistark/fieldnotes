@@ -89,7 +89,42 @@ p, li, .page-head p, .pf-work-card p, .pf-gallery-card p, .post-card p { color: 
   background: linear-gradient(145deg, rgba(255,255,255,.08), rgba(255,255,255,.02) 42%, rgba(0,0,0,.28)), var(--ink-panel);
   border: 1px solid rgba(255,255,255,.14);
 }
-.pf-gallery-card h3, .pf-gallery-body h3, .post-card h3 a { color: #f5f7fb; }
+.pf-gallery-card h3, .pf-gallery-body h3, .post-card h3 a, .pf-index-item h3 { color: #f5f7fb; }
+.home-v6 .pf-gallery { display: block; }
+.pf-shelf { margin: 0 0 28px; }
+.pf-shelf-head {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
+  margin: 0 0 12px; padding: 12px 4px; text-decoration: none;
+  border-bottom: 1px solid rgba(255,255,255,.12);
+}
+.pf-shelf-head strong { color: #f5f7fb; font-size: 22px; }
+.pf-shelf-head span { color: #c5d4e8; font-size: 13px; }
+.pf-shelf-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.pf-index-item {
+  display: block; padding: 16px 18px; border-radius: 16px; text-decoration: none;
+  background: rgba(8, 12, 20, .72); border: 1px solid rgba(255,255,255,.12);
+  border-left: 3px solid var(--cat, #8fc2ff);
+}
+.pf-index-item:hover, .pf-index-item:focus-visible { border-color: rgba(243, 214, 150, .55); }
+.pf-index-item-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }
+.pf-index-item h3 { margin: 0; font-size: 18px; line-height: 1.4; }
+.pf-index-meta, .pf-index-summary, .pf-index-points, .pf-index-tags { margin: 8px 0 0; }
+.pf-index-meta { color: #c5d4e8; font-size: 13px; line-height: 1.6; }
+.pf-index-summary { color: rgba(226, 234, 246, .86); font-size: 14px; line-height: 1.7; }
+.pf-index-points { padding-left: 18px; color: rgba(226, 234, 246, .78); font-size: 13px; line-height: 1.65; }
+.pf-index-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.pf-index-tags span {
+  padding: 2px 8px; border-radius: 999px; border: 1px solid rgba(255,255,255,.12);
+  color: #d7e7f8; font-size: 12px;
+}
+@media (max-width: 800px) {
+  .pf-shelf-list { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .pf-shelf-head { flex-direction: column; align-items: flex-start; gap: 4px; }
+  .pf-index-item { padding: 14px; }
+  .pf-index-item h3 { font-size: 16px; }
+}
 .pf-gallery-body p, .pf-gallery-meta, .post-meta { color: rgba(226, 234, 246, .78); }
 
 .home-v6 .pf-hero.nature-hero {

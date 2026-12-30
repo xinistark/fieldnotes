@@ -1,13 +1,13 @@
 /* Knowledge v39 offline shell. API responses are never cached. */
-const CACHE = "knowledge-v41";
+const CACHE = "knowledge-v43";
 const CORE = [
   "/", "/index.html", "/blog.html", "/article.html", "/works.html", "/about.html",
   "/guestbook.html", "/project.html", "/updates.html", "/workspace.html", "/write.html", "/404.html",
   "/portfolio.css?v=20261230-v41", "/site.css?v=20261230-v41",
-  "/styles.css?v=20261230-v41", "/write.css?v=20261230-v41", "/theme.css?v=20261230-v42",
+  "/styles.css?v=20261230-v41", "/write.css?v=20261230-v41", "/theme.css?v=20261230-v43",
   "/nav.css?v=20261230-v41", "/nav.js?v=20261230-v41",
   "/data.js?v=20261230-v41", "/posts.js?v=20261230-v41", "/sources.js?v=20261230-v41",
-  "/works-data.js?v=20261230-v41", "/portfolio.js?v=20261230-v41", "/site.js?v=20261230-v41",
+  "/works-data.js?v=20261230-v41", "/portfolio.js?v=20261230-v43", "/site.js?v=20261230-v41",
   "/app.js?v=20261230-v41", "/project.js?v=20261230-v41", "/write.js?v=20261230-v41",
   "/publish.js?v=20261230-v41", "/cloud.js?v=20261230-v41", "/site-boot.js?v=20261230-v41",
   "/hero.js?v=20261230-v41", "/particles.js?v=20261230-v42",

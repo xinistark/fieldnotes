@@ -27,13 +27,16 @@
     "文化与历史": "CULTURE & HISTORY"
   };
 
-  const entries = [
-    ...(((window.FIELDNOTES_DATA || {}).entries) || []),
-    ...(Array.isArray(window.FIELDNOTES_POSTS) ? window.FIELDNOTES_POSTS : [])
-  ].filter((entry, index, rows) => entry && entry.id &&
-    rows.findIndex(row => row && row.id === entry.id) === index);
-  const published = entries.filter(e => e.published === true && e.id && e.title);
-  const byCategory = category => published.filter(e => e.category === category);
+  function collectPublished() {
+    const rows = [
+      ...(((window.FIELDNOTES_DATA || {}).entries) || []),
+      ...(Array.isArray(window.FIELDNOTES_POSTS) ? window.FIELDNOTES_POSTS : [])
+    ].filter((entry, index, list) => entry && entry.id &&
+      list.findIndex(item => item && item.id === entry.id) === index);
+    return rows.filter(entry => entry.published === true && entry.id && entry.title);
+  }
+  let published = collectPublished();
+  const byCategory = category => published.filter(entry => entry.category === category);
   const entryHref = entry => "/article?id=" + encodeURIComponent(entry.id);
   const entryTime = entry => Date.parse(entry.capturedAt || entry.publishedAt || "") || 0;
   document.querySelectorAll("[data-site-count]").forEach(node => {
@@ -55,64 +58,94 @@
     return node;
   };
 
-  /* 个人收藏画廊：最近精选 + 分类筛选 */
+  /* 知识索引：按书架列出全部公开导读，整卡进入文章 */
   const gallery = document.getElementById("pf-gallery");
   const filtersBox = document.getElementById("pf-filters");
   const countBox = document.getElementById("pf-gallery-count");
   if (gallery && filtersBox) {
-    const filterNames = ["全部", ...CATEGORIES];
-    const buttons = filterNames.map(name => {
-      const count = name === "全部" ? published.length : byCategory(name).length;
-      const button = el("button", "pf-filter", name + " · " + count);
-      button.type = "button";
-      button.dataset.filter = name;
-      button.setAttribute("aria-pressed", name === "全部" ? "true" : "false");
-      button.addEventListener("click", () => renderGallery(name));
-      filtersBox.append(button);
-      return button;
-    });
+    let currentFilter = "全部";
+    const categoryHref = category => "/blog?category=" + encodeURIComponent(category);
 
-    function galleryCard(entry) {
-      const card = el("a", "pf-gallery-card pf-reveal");
+    function indexItem(entry) {
+      const card = el("a", "pf-index-item");
       card.href = entryHref(entry);
       card.style.setProperty("--cat", CATEGORY_COLORS[entry.category] || "#8fc2ff");
-      const cover = el("div", "pf-gallery-cover", CATEGORY_EN[entry.category] || "KNOWLEDGE");
-      cover.dataset.cat = entry.category || "";
-      const body = el("div", "pf-gallery-body");
-      const meta = el("div", "pf-gallery-meta");
-      meta.append(
-        el("span", "", entry.category || "知识导读"),
-        el("span", "", dateText(entry)),
-        ...(entry.source ? [el("span", "", entry.source)] : [])
-      );
-      body.append(
-        el("h3", "", entry.title),
-        el("p", "", entry.summary || ""),
-        ...(entry.featured ? [el("span", "featured-badge", "编辑精选")] : []),
-        meta
-      );
-      card.append(cover, body);
+      const head = el("div", "pf-index-item-head");
+      head.append(el("h3", "", entry.title));
+      if (entry.featured) head.append(el("span", "featured-badge", "编辑精选"));
+      const meta = el("p", "pf-index-meta");
+      meta.textContent = [dateText(entry), entry.source || "", entry.category || "知识导读"].filter(Boolean).join(" · ");
+      card.append(head, meta);
+      if (entry.summary) card.append(el("p", "pf-index-summary", entry.summary));
+      const points = Array.isArray(entry.points) ? entry.points.filter(Boolean).slice(0, 2) : [];
+      if (points.length) {
+        const list = el("ul", "pf-index-points");
+        points.forEach(point => list.append(el("li", "", point)));
+        card.append(list);
+      }
+      const tags = Array.isArray(entry.tags) ? entry.tags.filter(Boolean).slice(0, 4) : [];
+      if (tags.length) {
+        const tagRow = el("p", "pf-index-tags");
+        tags.forEach(tag => tagRow.append(el("span", "", tag)));
+        card.append(tagRow);
+      }
       return card;
     }
 
-    function renderGallery(filter) {
-      buttons.forEach(button =>
-        button.setAttribute("aria-pressed", button.dataset.filter === filter ? "true" : "false"));
-      const sorted = [...published].sort((a, b) => entryTime(b) - entryTime(a));
-      const featured = sorted.filter(entry => entry.featured);
-      const featuredIds = new Set(featured.map(entry => entry.id));
-      const list = filter === "全部"
-        ? [...featured, ...sorted.filter(entry => !featuredIds.has(entry.id))].slice(0, 6)
-        : byCategory(filter);
-      gallery.replaceChildren(...list.map(galleryCard));
-      if (countBox) {
-        countBox.textContent = filter === "全部"
-          ? "编辑精选与最近更新 " + list.length + " 条 · 全部 " + published.length + " 条在博客"
-          : "「" + filter + "」共 " + list.length + " 条导读";
-      }
-      observeReveals(gallery.querySelectorAll(".pf-reveal"));
+    function shelfSection(category, items) {
+      const section = el("section", "pf-shelf");
+      section.id = "shelf-" + category;
+      const head = el("a", "pf-shelf-head");
+      head.href = categoryHref(category);
+      head.append(
+        el("strong", "", category),
+        el("span", "", items.length + " 条 · 查看该书架")
+      );
+      const list = el("div", "pf-shelf-list");
+      items.forEach(entry => list.append(indexItem(entry)));
+      section.append(head, list);
+      return section;
     }
+
+    function renderFilters() {
+      const names = ["全部", ...CATEGORIES];
+      const extras = [...new Set(published.map(entry => entry.category).filter(name => name && !CATEGORIES.includes(name)))];
+      filtersBox.replaceChildren(...[...names, ...extras].map(name => {
+        const count = name === "全部" ? published.length : byCategory(name).length;
+        const button = el("button", "pf-filter", name + " · " + count);
+        button.type = "button";
+        button.dataset.filter = name;
+        button.setAttribute("aria-pressed", name === currentFilter ? "true" : "false");
+        button.addEventListener("click", () => renderGallery(name));
+        return button;
+      }));
+    }
+
+    function renderGallery(filter) {
+      currentFilter = filter || "全部";
+      published = collectPublished();
+      renderFilters();
+      const groups = currentFilter === "全部"
+        ? [...CATEGORIES, ...new Set(published.map(entry => entry.category).filter(name => name && !CATEGORIES.includes(name)))]
+        : [currentFilter];
+      const sections = groups.map(category => {
+        const items = byCategory(category).sort((a, b) => entryTime(b) - entryTime(a));
+        return items.length ? shelfSection(category, items) : null;
+      }).filter(Boolean);
+      gallery.replaceChildren(...sections);
+      if (countBox) {
+        countBox.textContent = currentFilter === "全部"
+          ? "共 " + published.length + " 条公开内容，按六个书架排列。点任意一条进入文章。"
+          : "「" + currentFilter + "」共 " + byCategory(currentFilter).length + " 条。点分类标题可打开博客中的该书架。";
+      }
+    }
+
     renderGallery("全部");
+    const refresh = () => renderGallery(currentFilter);
+    if (window.KnowledgeCloud && window.KnowledgeCloud.state && window.KnowledgeCloud.state.ready) {
+      Promise.resolve(window.KnowledgeCloud.state.ready).then(refresh).catch(() => {});
+    }
+    window.addEventListener("knowledge:cloud-ready", refresh);
   }
 
   /* 滚动 reveal */
