@@ -23,17 +23,12 @@
   <script>if("scrollRestoration" in history)history.scrollRestoration="manual";</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "Knowledge", "url": "https://awmd23.xyz/", "author": {"@id": "https://awmd23.xyz/#xavier-lin"}}, {"@type": "Person", "@id": "https://awmd23.xyz/#xavier-lin", "name": "Xavier Lin", "email": "mailto:zhangta521597@gmail.com", "url": "https://awmd23.xyz/about", "sameAs": ["https://x.com/xinistark1", "https://github.com/xinistark"]}]}</script>
   <title>Xavier Lin · Knowledge</title>
-  <link rel="stylesheet" href="/fp/home.3596ffb032.css">
+  <link rel="stylesheet" href="/fp/home.d8a9c75321.css">
 <link rel="alternate" type="application/rss+xml" title="Knowledge RSS" href="/feed.xml">
   <link rel="preload" as="image" href="/media/hero-wine-poster.webp?v=11" fetchpriority="high">
   <link rel="preload" as="font" href="/assets/fonts/hero-serif.woff" type="font/woff" crossorigin>
-  <link rel="preload" as="font" href="/assets/fonts/poem-wenkai.woff2" type="font/woff2" crossorigin>
-<script defer src="/fp/landscapes.ac0178939a.js"></script>
-<script defer src="/fp/data.cef2de0e8e.js"></script>
-<script defer src="/fp/posts.35f1e79d0a.js"></script>
+<script defer src="/fp/landscapes.d22e919783.js"></script>
   <script defer src="/fp/cloud.810bdb091d.js"></script>
-  <script defer src="/fp/portfolio.5e4eba1ff4.js"></script>
-  <script defer src="/fp/site.50e484cee2.js"></script>
   <script>
   (function () {
     var root = document.documentElement;
@@ -139,58 +134,42 @@
         <p class="hero-tagline" lang="en">Slow pour, deep thoughts.</p>
         <div class="hero-actions">
           <a class="hero-primary" href="#works">作品</a>
-          <a class="hero-secondary" href="#collection">浏览知识索引</a>
+          <a class="hero-secondary" href="/explore">浏览知识索引</a>
         </div>
       </div>
     </section>
 
-    <!-- 精选项目：大卡片图片展示 -->
-    <section class="pf-dark pf-works" id="works">
-      <div class="pf-wrap">
-        <div class="pf-sec-head pf-reveal">
-          <span class="pf-kicker">01 / WORKS</span>
+    <!-- 弧形螺旋楼梯个人作品集 -->
+    <section class="stairs-section" id="works" aria-label="个人作品集">
+      <div class="stairs-stage" data-stairs-stage>
+        <canvas class="stairs-canvas" data-stairs-canvas aria-hidden="true"></canvas>
+        <div class="stairs-cards-layer" data-stairs-cards aria-label="作品封面展示"></div>
+        <div class="stairs-info">
+          <p class="stairs-eyebrow" lang="en">SELECTED WORKS</p>
+          <p class="stairs-counter" aria-live="polite">
+            <span class="stairs-counter-current" data-stairs-current>01</span>
+            <span class="stairs-counter-sep" aria-hidden="true">/</span>
+            <span class="stairs-counter-total" data-stairs-total>06</span>
+          </p>
+          <div class="stairs-copy" data-stairs-copy>
+            <h2 class="stairs-title" data-stairs-title></h2>
+            <p class="stairs-summary" data-stairs-summary></p>
+            <div class="stairs-meta" data-stairs-meta></div>
+            <a class="stairs-cta" data-stairs-cta href="/works">查看作品</a>
+          </div>
+        </div>
+        <div class="stairs-rail" data-stairs-rail aria-label="作品切换刻度"></div>
+        <div class="stairs-hint" data-stairs-hint aria-hidden="true">
+          <span class="stairs-hint-line"></span>
+          <span>向下滚动沿阶浏览</span>
+        </div>
+      </div>
+      <div class="stairs-fallback">
+        <div class="stairs-fallback-head">
+          <p class="stairs-eyebrow" lang="en">SELECTED WORKS</p>
           <h2>作品</h2>
-          <p>视觉设计与知识产品的现有作品。之后新增作品只需写入 works-data.js。</p>
         </div>
-        <div class="pf-work-grid" id="home-works"></div>
-      </div>
-    </section>
-
-    <section class="poem-lake" id="about" aria-labelledby="poem-title">
-      <img class="poem-backdrop" src="/assets/landscapes/lake-dusk.webp" srcset="/assets/landscapes/lake-dusk-900.webp 900w, /assets/landscapes/lake-dusk.webp 1600w" sizes="100vw" alt="暮色中的湖面倒映着山峰与松林" loading="lazy" decoding="async">
-      <div class="poem-veil" aria-hidden="true"></div>
-      <div class="poem-stage pf-reveal">
-        <div class="poem-sheet">
-          <h2 id="poem-title">题龙阳县青草湖</h2>
-          <p>西风吹老洞庭波</p>
-          <p>一夜湘君白发多</p>
-          <p>醉后不知天在水</p>
-          <p>满船清梦压星河</p>
-          <p class="poem-byline">唐<span aria-hidden="true">·</span>唐温如<span class="poem-seal" aria-hidden="true">温如</span></p>
-        </div>
-      </div>
-    </section>
-
-
-
-
-
-
-
-
-    <!-- 最新文章 + 个人卡/分类/标签侧栏（博客站版式） -->
-
-    <!-- 个人收藏画廊 -->
-    <section class="pf-dark pf-collection" id="collection">
-      <div class="pf-wrap">
-        <div class="pf-sec-head pf-reveal">
-          <span class="pf-kicker">03 / KNOWLEDGE INDEX</span>
-          <h2>知识索引</h2>
-        </div>
-        <div class="pf-filters" id="pf-filters" role="group" aria-label="按分类筛选收藏"></div>
-        <p class="pf-gallery-count" id="pf-gallery-count" hidden></p>
-        <div class="pf-gallery" id="pf-gallery"></div>
-        <a class="pf-all-link" href="/blog">在博客浏览全部文章 <span aria-hidden="true">→</span></a>
+        <div class="stairs-stagger" data-stairs-fallback></div>
       </div>
     </section>
   </main>
@@ -207,7 +186,10 @@
       </div>
     </div>
   </footer>
-  <script defer src="/fp/works-data.db75b086d7.js"></script>
+  <script defer src="/vendor/gsap.min.js"></script>
+  <script defer src="/vendor/ScrollTrigger.min.js"></script>
+  <script defer src="/fp/stairs-works.d8fd6b179a.js"></script>
+  <script type="module" src="/fp/stairs-portfolio.727874415c.js"></script>
   <script defer src="/fp/site-boot.31dcec72c0.js"></script>
   <script defer src="/fp/hero.460e1c0ffa.js"></script>
   <script defer src="/fp/particles.135f6091b4.js"></script>

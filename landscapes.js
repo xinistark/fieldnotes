@@ -76,7 +76,7 @@
     if (footer.querySelector(".photo-credit")) return;
     const credit = document.createElement("p");
     credit.className = "photo-credit";
-    credit.innerHTML = '风景摄影：<a href="https://commons.wikimedia.org/wiki/User:Dreamy_Pixel">Dreamy Pixel</a>、<a href="https://commons.wikimedia.org/wiki/User:Argenberg">Vyacheslav Argenberg</a>（<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>）；诗页暮湖：<a href="https://commons.wikimedia.org/wiki/File:Lago_di_Calaita_Sunset_Reflection_(52530010188).jpg">Eric Kilby</a>（<a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>）';
+    credit.innerHTML = '风景摄影：<a href="https://commons.wikimedia.org/wiki/User:Dreamy_Pixel">Dreamy Pixel</a>、<a href="https://commons.wikimedia.org/wiki/User:Argenberg">Vyacheslav Argenberg</a>（<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>）';
     footer.append(credit);
   });
 })();

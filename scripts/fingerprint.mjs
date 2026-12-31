@@ -19,7 +19,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const outDir = join(root, "fp");
 
 const bundles = {
-  home: ["portfolio.css", "nav.css", "theme.css"],
+  home: ["portfolio.css", "nav.css", "theme.css", "stairs.css"],
   page: ["site.css", "nav.css", "theme.css"],
   write: ["write.css", "nav.css", "theme.css"],
   workspace: ["styles.css", "theme.css"]
@@ -35,8 +35,8 @@ const pageBundle = {
 
 const scripts = [
   "app.js", "cloud.js", "data.js", "hero.js", "landscapes.js", "nav.js",
-  "particles.js", "portfolio.js", "posts.js", "project.js", "publish.js",
-  "site-boot.js", "site.js", "sources.js", "works-data.js", "write.js", "books.js", "reader.js"
+  "particles.js", "posts.js", "project.js", "publish.js",
+  "site-boot.js", "site.js", "sources.js", "works-data.js", "write.js", "books.js", "reader.js", "stairs-works.js", "stairs-portfolio.js"
 ];
 
 const hash = text => createHash("sha256").update(text).digest("hex").slice(0, 10);
@@ -104,7 +104,6 @@ const core = [
   ...Object.values(manifest.scripts),
   "/assets/landscapes/lake-mirror.webp", "/assets/landscapes/forest-path.webp",
   "/assets/landscapes/river-mist.webp", "/assets/landscapes/peaks-snow.webp",
-  "/assets/landscapes/lake-dusk.webp", "/assets/fonts/poem-wenkai.woff2",
   "/assets/og-cover.jpg",
   "/shelves", "/shelves.html", "/read", "/read.html",
   ...readdirSync(join(root, "books")).filter(name => name.endsWith(".json")).sort().map(name => "/books/" + name),
