@@ -12,9 +12,6 @@
   const panes = [...nav.querySelectorAll("[data-nav-pane]")];
   const burger = nav.querySelector(".k-nav-burger");
   const mobile = nav.querySelector(".k-nav-mobile");
-  const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
-  const widths = { explore: 900, projects: 1020, shelves: 820 };
-
   let active = "";
   let pinned = false;
   let closeTimer = 0;
@@ -23,12 +20,18 @@
   const paneFor = name => panes.find(pane => pane.dataset.navPane === name);
   const triggerFor = name => triggers.find(trigger => trigger.dataset.navTrigger === name);
 
-  function syncPanelSize() {
+  function placePanel() {
     if (!panel || !active) return;
-    const pane = paneFor(active);
-    if (!pane) return;
-    panel.style.width = "min(" + (widths[active] || 900) + "px, calc(100vw - 32px))";
-    panel.style.height = Math.min(pane.scrollHeight, window.innerHeight - 112) + "px";
+    const trigger = triggerFor(active);
+    if (!trigger) return;
+    const navBox = nav.getBoundingClientRect();
+    const box = trigger.getBoundingClientRect();
+    const width = Math.min(560, window.innerWidth - 32);
+    panel.style.width = width + "px";
+    let left = box.left - navBox.left + box.width / 2 - width / 2;
+    left = Math.max(16, Math.min(left, window.innerWidth - width - 16));
+    panel.style.left = left + "px";
+    panel.style.right = "auto";
   }
 
   function open(name, options) {
@@ -51,7 +54,7 @@
       });
     });
     if (panel) panel.setAttribute("aria-hidden", "false");
-    requestAnimationFrame(syncPanelSize);
+    placePanel();
   }
 
   function close(options) {
@@ -81,12 +84,17 @@
   triggers.forEach(trigger => {
     const name = trigger.dataset.navTrigger;
     trigger.addEventListener("pointerenter", event => {
-      if (!finePointer.matches || event.pointerType === "touch") return;
+      if (event.pointerType === "touch") return;
+      if (active !== name && panes.some(pane => pane.contains(document.activeElement))) return;
       open(name, { pin: pinned && active === name });
     });
-    trigger.addEventListener("click", () => {
+    trigger.addEventListener("click", event => {
       lastTrigger = trigger;
-      if (active === name && pinned) close();
+      if (event.pointerType !== "touch" && active === name && !pinned) {
+        open(name, { pin: true });
+        return;
+      }
+      if (active === name) close();
       else open(name, { pin: true });
     });
     trigger.addEventListener("keydown", event => {
@@ -103,10 +111,10 @@
 
   nav.addEventListener("pointerenter", () => window.clearTimeout(closeTimer));
   nav.addEventListener("pointerleave", event => {
-    if (finePointer.matches && event.pointerType !== "touch") scheduleClose();
+    if (event.pointerType !== "touch") scheduleClose();
   });
   nav.addEventListener("focusout", event => {
-    if (!nav.contains(event.relatedTarget) && !pinned) scheduleClose();
+    if (!nav.contains(event.relatedTarget) && event.relatedTarget) close();
   });
   document.addEventListener("pointerdown", event => {
     if (active && !nav.contains(event.target)) close();
@@ -151,7 +159,10 @@
     nav.classList.toggle("is-mobile-open", openMobile);
     document.documentElement.style.overflow = openMobile ? "hidden" : "";
     if (burger) burger.setAttribute("aria-expanded", String(openMobile));
-    if (mobile) mobile.setAttribute("aria-hidden", String(!openMobile));
+    if (mobile) {
+      mobile.setAttribute("aria-hidden", String(!openMobile));
+      mobile.inert = !openMobile;
+    }
     if (openMobile) close();
   }
   if (burger) {
@@ -167,23 +178,33 @@
         item.classList.remove("is-open");
         item.querySelector("[data-mobile-trigger]")
           ?.setAttribute("aria-expanded", "false");
+        const links = item.querySelector(".k-nav-mobile-links");
+        if (links) links.inert = true;
       });
       section.classList.toggle("is-open", willOpen);
       trigger.setAttribute("aria-expanded", String(willOpen));
+      const links = section.querySelector(".k-nav-mobile-links");
+      if (links) links.inert = !willOpen;
     });
   });
   nav.querySelectorAll(".k-nav-mobile a").forEach(link => {
     link.addEventListener("click", () => setMobile(false));
   });
 
-  const syncScrolled = () => nav.classList.toggle("is-scrolled", window.scrollY > 24);
+  const syncScrolled = () => {
+    const banner = document.querySelector(".nature-hero, .page-banner, .project-hero");
+    const pastBanner = banner ? banner.getBoundingClientRect().bottom <= 72 : window.scrollY > 24;
+    nav.classList.toggle("is-scrolled", pastBanner);
+  };
   window.addEventListener("scroll", syncScrolled, { passive: true });
   window.addEventListener("resize", () => {
-    syncPanelSize();
+    placePanel();
     if (window.innerWidth > 980 && nav.classList.contains("is-mobile-open")) setMobile(false);
   });
   syncScrolled();
   close();
+  setMobile(false);
+  nav.querySelectorAll(".k-nav-mobile-links").forEach(links => { links.inert = true; });
 
   /* Image fallback: keep the gradient surface if a local asset ever fails. */
   document.querySelectorAll("img[data-fallback]").forEach(img => {

@@ -699,3 +699,11 @@ blockquote.excerpt {
   .entry-card::before { display: none; }
   .book-card:hover, .entry-card:hover, .side-nav a:hover { transform: none; }
 }
+
+/* Loaded only as a source file. Pages use the hashed bundle in /fp/.
+   If this stylesheet is requested without the current theme, keep the ink background. */
+html, body, body.workspace-page {
+  background: #0b100e;
+  background-image: none;
+  color: #f4efe4;
+}

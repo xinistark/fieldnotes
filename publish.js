@@ -37,6 +37,9 @@
   };
 
   function buildPublicEntry(record, now) {
+    const tags = Array.isArray(record && record.tags) ? record.tags : [];
+    const diary = record && (record.kind === "diary" || (record.kind !== "article" && (record.category === "随记" || tags.includes("日记"))));
+    if (diary) throw new Error("日记只留给自己，不能公开发布");
     if (!record || !String(record.title || "").trim() || !String(record.body || "").trim()) {
       throw new Error("公开文章需要标题和正文");
     }

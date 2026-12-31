@@ -1,0 +1,726 @@
+/* 弧形螺旋楼梯个人作品集区域（延续首屏红酒质感） */
+.stairs-section {
+  --wine-bg-top: #050002;
+  --wine-bg: #050002;
+  --wine-primary: #8B0A1A;
+  --wine-bright: #C8102E;
+  --wine-cream: #EDE6DA;
+  --wine-gold: #D9BC8C;
+  --wine-muted: rgba(237, 230, 218, .74);
+  --wine-serif: "Hero Serif", Georgia, "Times New Roman", var(--serif);
+
+  position: relative;
+  margin: 0;
+  padding: 0;
+  background: linear-gradient(180deg, var(--wine-bg-top) 0%, var(--wine-bg) 14%, var(--wine-bg) 100%);
+  color: var(--wine-cream);
+  isolation: isolate;
+}
+
+/* 桌面端固定舞台 */
+.stairs-stage {
+  position: relative;
+  width: 100%;
+  height: 100svh;
+  min-height: 640px;
+  overflow: hidden;
+  background: var(--wine-bg);
+}
+
+/* 居中柔光氛围（烘托中央螺旋楼梯） */
+.stairs-stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 38% 58% at 50% 52%, rgba(139, 10, 26, .24), rgba(139, 10, 26, .06) 54%, transparent 78%),
+    radial-gradient(ellipse 24% 38% at 52% 48%, rgba(200, 16, 46, .12), transparent 72%);
+}
+
+/* 上下边缘柔化遮罩：让楼梯两端自然隐入纯黑，与首屏和页脚零分界线 */
+.stairs-stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(5, 0, 2, 1.0000) 0.00%, rgba(5, 0, 2, 0.9803) 1.83%, rgba(5, 0, 2, 0.9259) 3.67%, rgba(5, 0, 2, 0.8438) 5.50%, rgba(5, 0, 2, 0.7407) 7.33%, rgba(5, 0, 2, 0.6238) 9.17%, rgba(5, 0, 2, 0.5000) 11.00%, rgba(5, 0, 2, 0.3762) 12.83%, rgba(5, 0, 2, 0.2593) 14.67%, rgba(5, 0, 2, 0.1563) 16.50%, rgba(5, 0, 2, 0.0741) 18.33%, rgba(5, 0, 2, 0.0197) 20.17%, rgba(5, 0, 2, 0.0000) 22.00%, rgba(5, 0, 2, 0) 84%, #050002 100%);
+}
+
+.stairs-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+
+/* 左侧作品文案区：左边距与首屏 .hero-content 严格对齐，留出中央楼梯空间 */
+.stairs-info {
+  position: absolute;
+  inset: 0 auto 0 0;
+  z-index: 4;
+  width: min(33vw, 450px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 88px 20px 64px clamp(32px, 5.8vw, 116px);
+  box-sizing: border-box;
+  pointer-events: none;
+}
+
+.stairs-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0 0 22px;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: .34em;
+  text-transform: uppercase;
+  color: rgba(217, 188, 140, .82);
+}
+.stairs-eyebrow::before {
+  content: "";
+  width: 26px;
+  height: 1px;
+  background: linear-gradient(90deg, var(--wine-bright), var(--wine-gold));
+  opacity: .85;
+}
+
+.stairs-counter {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 0 0 14px;
+  font-family: var(--wine-serif);
+  line-height: 1;
+}
+.stairs-counter-current {
+  font-size: clamp(32px, 3.2vw, 50px);
+  font-weight: 400;
+  letter-spacing: -.01em;
+  color: var(--wine-gold);
+}
+.stairs-counter-sep {
+  font-size: 15px;
+  color: rgba(217, 188, 140, .38);
+}
+.stairs-counter-total {
+  font-size: 14px;
+  letter-spacing: .12em;
+  color: rgba(237, 230, 218, .48);
+}
+
+.stairs-copy {
+  transition: opacity .3s ease, transform .3s ease;
+  pointer-events: auto;
+}
+.stairs-copy.is-switching {
+  opacity: .12;
+  transform: translateY(8px);
+}
+
+.stairs-title {
+  margin: 0 0 16px;
+  font-family: var(--wine-serif);
+  font-size: clamp(24px, 2.35vw, 38px);
+  font-weight: 400;
+  line-height: 1.26;
+  letter-spacing: .01em;
+  color: var(--wine-cream);
+}
+
+.stairs-summary {
+  margin: 0 0 20px;
+  max-width: 30ch;
+  font-size: clamp(14px, 1vw, 15.5px);
+  line-height: 1.82;
+  color: var(--wine-muted);
+}
+
+.stairs-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin: 0 0 28px;
+  font-size: 12px;
+  letter-spacing: .12em;
+  color: rgba(217, 188, 140, .74);
+}
+.stairs-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+.stairs-meta span + span::before {
+  content: "·";
+  color: rgba(200, 16, 46, .75);
+}
+
+.stairs-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 9px calc(26px - .12em) 9px 26px;
+  border-radius: 999px;
+  border: 1px solid var(--wine-cream);
+  background: var(--wine-cream);
+  color: #21151a;
+  font-family: var(--serif);
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: .12em;
+  text-decoration: none;
+  box-shadow: 0 10px 30px rgba(139, 10, 26, .24);
+  transition: background-color .25s ease, border-color .25s ease, color .25s ease, box-shadow .25s ease, transform .25s ease;
+}
+.stairs-cta:hover {
+  background: #fff;
+  border-color: var(--wine-gold);
+  box-shadow: 0 12px 34px rgba(200, 16, 46, .34);
+  transform: translateY(-1px);
+}
+.stairs-cta:focus-visible {
+  outline: 2px solid var(--wine-gold);
+  outline-offset: 4px;
+}
+
+/* 右侧独立作品卡片区：不遮挡中央螺旋楼梯 */
+.stairs-cards-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  perspective: 1400px;
+  overflow: hidden;
+}
+
+.stairs-card {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: clamp(230px, 23.5vw, 360px);
+  aspect-ratio: 3 / 2;
+  margin: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(217, 188, 140, .28);
+  background: #0d0306;
+  box-shadow:
+    0 24px 64px rgba(0, 0, 0, .78),
+    0 0 0 1px rgba(139, 10, 26, .28) inset;
+  transform-origin: center center;
+  will-change: transform, opacity;
+  pointer-events: none;
+}
+
+.stairs-card.is-active {
+  pointer-events: auto;
+  border-color: rgba(217, 188, 140, .62);
+  box-shadow:
+    0 28px 80px rgba(0, 0, 0, .86),
+    0 0 38px rgba(139, 10, 26, .36),
+    0 0 0 1px rgba(200, 16, 46, .42) inset;
+}
+
+.stairs-card a {
+  display: block;
+  width: 100%;
+  height: 100%;
+  color: inherit;
+  text-decoration: none;
+}
+
+.stairs-card img {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  display: block;
+  backface-visibility: hidden;
+}
+
+.stairs-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background: linear-gradient(135deg, rgba(217, 188, 140, .12), transparent 40%, rgba(139, 10, 26, .16) 100%);
+  opacity: .75;
+}
+
+/* 最右侧纤细香槟金进度刻度 */
+.stairs-rail {
+  position: absolute;
+  right: clamp(14px, 1.8vw, 28px);
+  top: 50%;
+  z-index: 5;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 13px;
+}
+
+.stairs-dot {
+  position: relative;
+  width: 9px;
+  height: 9px;
+  padding: 0;
+  border: 1px solid rgba(217, 188, 140, .44);
+  border-radius: 50%;
+  background: rgba(5, 0, 2, .75);
+  cursor: pointer;
+  transition: transform .25s ease, background-color .25s ease, border-color .25s ease, box-shadow .25s ease;
+}
+.stairs-dot::after {
+  content: "";
+  position: absolute;
+  inset: -8px;
+}
+.stairs-dot:hover {
+  border-color: var(--wine-gold);
+  transform: scale(1.25);
+}
+.stairs-dot.is-active {
+  background: var(--wine-gold);
+  border-color: var(--wine-gold);
+  transform: scale(1.3);
+  box-shadow: 0 0 14px rgba(200, 16, 46, .75);
+}
+.stairs-dot:focus-visible {
+  outline: 2px solid var(--wine-gold);
+  outline-offset: 4px;
+}
+
+/* 底部轻提示 */
+.stairs-hint {
+  position: absolute;
+  left: clamp(32px, 5.8vw, 116px);
+  bottom: 28px;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+  letter-spacing: .24em;
+  text-transform: uppercase;
+  color: rgba(237, 230, 218, .44);
+  pointer-events: none;
+  transition: opacity .35s ease;
+}
+.stairs-hint.is-hidden { opacity: 0; }
+.stairs-hint-line {
+  width: 24px;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(217, 188, 140, .65), transparent);
+}
+
+/* 移动端与减少动态效果的简化列表（桌面端默认隐藏） */
+.stairs-fallback {
+  display: none;
+  position: relative;
+  padding: clamp(56px, 9vw, 96px) 24px clamp(68px, 10vw, 112px);
+  max-width: 1160px;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+.stairs-fallback-head {
+  margin-bottom: 40px;
+}
+.stairs-fallback-head h2 {
+  margin: 10px 0 0;
+  font-family: var(--wine-serif);
+  font-size: clamp(32px, 6vw, 48px);
+  font-weight: 400;
+  color: var(--wine-cream);
+}
+
+.stairs-stagger {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 34px;
+}
+.stairs-stagger::before {
+  content: "";
+  position: absolute;
+  left: 14px;
+  top: 8px;
+  bottom: 8px;
+  width: 1px;
+  background: linear-gradient(180deg, transparent, rgba(217, 188, 140, .42) 12%, rgba(200, 16, 46, .48) 55%, rgba(217, 188, 140, .28) 88%, transparent);
+  pointer-events: none;
+}
+
+.stairs-m-card {
+  position: relative;
+  width: calc(100% - 26px);
+  margin-left: 26px;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(217, 188, 140, .22);
+  background: linear-gradient(180deg, rgba(20, 4, 10, .86), rgba(9, 2, 5, .94));
+  box-shadow: 0 18px 48px rgba(0, 0, 0, .52), 0 0 0 1px rgba(139, 10, 26, .22) inset;
+  opacity: 1;
+  transform: none;
+  transition: opacity .55s ease, transform .55s ease;
+}
+.stairs-m-card:nth-child(even) {
+  width: calc(100% - 14px);
+  margin-left: 14px;
+}
+.stairs-m-card.is-awaiting {
+  opacity: 0;
+  transform: translateY(22px);
+}
+
+.stairs-m-cover {
+  display: block;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  background: #0b0205;
+}
+.stairs-m-cover img {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  display: block;
+}
+
+.stairs-m-body {
+  padding: 20px 20px 24px;
+}
+.stairs-m-num {
+  display: block;
+  margin-bottom: 8px;
+  font-family: var(--wine-serif);
+  font-size: 13px;
+  letter-spacing: .24em;
+  color: var(--wine-gold);
+}
+.stairs-m-body h3 {
+  margin: 0 0 10px;
+  font-family: var(--wine-serif);
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 1.3;
+  color: var(--wine-cream);
+}
+.stairs-m-body p {
+  margin: 0 0 18px;
+  font-size: 14.5px;
+  line-height: 1.75;
+  color: var(--wine-muted);
+}
+
+/* 移动端（< 768px）：纵向错落排列简化版，不启用 WebGL 与 pin */
+@media (max-width: 767px) {
+  .stairs-stage { display: none; }
+  .stairs-fallback { display: block; }
+}
+
+/* 减少动态效果：静态高可读网格，禁用 3D 与滚动动画 */
+@media (prefers-reduced-motion: reduce) {
+  .stairs-stage { display: none !important; }
+  .stairs-fallback { display: block !important; padding-left: clamp(24px, 5.8vw, 116px); padding-right: clamp(24px, 5.8vw, 116px); }
+  .stairs-stagger {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 28px;
+  }
+  .stairs-stagger::before { display: none; }
+  .stairs-m-card,
+  .stairs-m-card:nth-child(even) {
+    width: auto;
+    margin-left: 0;
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+.stairs-section.is-static .stairs-stage { display: none; }
+.stairs-section.is-static .stairs-fallback { display: block; }
+
+/* 首屏底部长渐隐：在交界处与楼梯区域统一为 #050002，文字保持在渐隐层之上 */
+.home-v6 .pf-hero.hero-wine::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 34%;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(5, 0, 2, 0.0000) 0.00%, rgba(5, 0, 2, 0.0022) 6.25%, rgba(5, 0, 2, 0.0161) 12.50%, rgba(5, 0, 2, 0.0488) 18.75%, rgba(5, 0, 2, 0.1035) 25.00%, rgba(5, 0, 2, 0.1800) 31.25%, rgba(5, 0, 2, 0.2752) 37.50%, rgba(5, 0, 2, 0.3840) 43.75%, rgba(5, 0, 2, 0.5000) 50.00%, rgba(5, 0, 2, 0.6160) 56.25%, rgba(5, 0, 2, 0.7248) 62.50%, rgba(5, 0, 2, 0.8200) 68.75%, rgba(5, 0, 2, 0.8965) 75.00%, rgba(5, 0, 2, 0.9512) 81.25%, rgba(5, 0, 2, 0.9839) 87.50%, rgba(5, 0, 2, 0.9978) 93.75%, rgba(5, 0, 2, 1.0000) 100.00%);
+}
+@media (max-width: 820px) {
+  .home-v6 .pf-hero.hero-wine::after {
+    height: 22%;
+  }
+}
+
+/* 美术馆画框：深酒红漆木、香槟金细线、米白卡纸 */
+.stairs-card {
+  box-sizing: border-box;
+  border: 0;
+  border-radius: 2px;
+  background: linear-gradient(135deg, #4a1720 0%, #21080d 12%, #100406 38%, #070203 60%, #2c0b12 84%, #4b1a20 100%);
+  box-shadow:
+    inset 1px 1px 0 rgba(237, 230, 218, .24),
+    inset -1px -1px 0 rgba(0, 0, 0, .95),
+    inset 7px 0 0 -6px rgba(217, 188, 140, .10),
+    0 2px 3px rgba(0, 0, 0, .85),
+    0 12px 24px -4px rgba(0, 0, 0, .72),
+    0 32px 70px -8px rgba(0, 0, 0, .85);
+}
+.stairs-card.is-active {
+  border: 0;
+  box-shadow:
+    inset 1px 1px 0 rgba(237, 230, 218, .34),
+    inset -1px -1px 0 rgba(0, 0, 0, .95),
+    0 2px 3px rgba(0, 0, 0, .85),
+    0 12px 24px -4px rgba(0, 0, 0, .72),
+    0 32px 70px -8px rgba(0, 0, 0, .85),
+    0 -2px 70px 4px rgba(237, 230, 218, .10),
+    0 0 110px 10px rgba(139, 10, 26, .24);
+}
+.stairs-card a {
+  position: relative;
+  display: block;
+  box-sizing: border-box;
+  padding: 28px;
+  background: linear-gradient(135deg, #4a1720 0%, #21080d 12%, #100406 38%, #070203 60%, #2c0b12 84%, #4b1a20 100%);
+}
+.stairs-card img,
+.stairs-m-cover img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: none;
+  object-fit: contain;
+  outline: 1px solid rgba(69, 45, 34, .42);
+  outline-offset: -1px;
+  box-shadow:
+    -1px -1px 0 1px #fffaf0,
+    1px 1px 0 1px #bfb19e,
+    0 0 0 3px #ddd2c1,
+    0 0 0 20px #ede6da,
+    0 0 0 21px #e4cda6,
+    0 0 0 22px #80643f,
+    0 0 0 23px #080203;
+}
+.stairs-card img { height: 100%; }
+.stairs-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  display: block;
+  pointer-events: none;
+  border-radius: inherit;
+  background: linear-gradient(125deg, rgba(255, 250, 237, .16) 0%, rgba(255, 250, 237, .04) 28%, transparent 48%, rgba(255, 250, 237, 0) 100%);
+  opacity: 0;
+  transition: opacity .35s ease;
+}
+.stairs-card.is-active::after { opacity: 1; }
+.stairs-card a:focus-visible,
+.stairs-m-cover:focus-visible {
+  outline: 2px solid var(--wine-gold);
+  outline-offset: -3px;
+}
+.stairs-meta:empty { display: none; }
+
+/* 手机端及静态列表：同样的画框，文字位于画框下方 */
+.stairs-m-card,
+.stairs-m-card:nth-child(even) {
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.stairs-m-cover {
+  position: relative;
+  display: block;
+  box-sizing: border-box;
+  width: min(100%, 390px);
+  margin: 0 auto 0 0;
+  aspect-ratio: auto;
+  padding: 28px;
+  border-radius: 2px;
+  overflow: visible;
+  background: linear-gradient(135deg, #4a1720 0%, #21080d 12%, #100406 38%, #070203 60%, #2c0b12 84%, #4b1a20 100%);
+  box-shadow:
+    inset 1px 1px 0 rgba(237, 230, 218, .26),
+    inset -1px -1px 0 rgba(0, 0, 0, .95),
+    0 2px 3px rgba(0, 0, 0, .85),
+    0 12px 24px -4px rgba(0, 0, 0, .72),
+    0 28px 60px -8px rgba(0, 0, 0, .8),
+    0 0 60px rgba(139, 10, 26, .16);
+}
+.stairs-m-card:nth-child(even) .stairs-m-cover { margin-left: auto; margin-right: 0; }
+.stairs-m-cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background: linear-gradient(125deg, rgba(255, 250, 237, .13), rgba(255, 250, 237, .035) 28%, transparent 48%);
+}
+.stairs-m-body {
+  width: min(100%, 390px);
+  box-sizing: border-box;
+  padding: 24px 2px 4px;
+}
+.stairs-m-card:nth-child(even) .stairs-m-body { margin-left: auto; }
+@media (prefers-reduced-motion: reduce) {
+  .stairs-m-cover,
+  .stairs-m-card:nth-child(even) .stairs-m-cover,
+  .stairs-m-body,
+  .stairs-m-card:nth-child(even) .stairs-m-body {
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .stairs-card::after { transition: none; }
+}
+
+.stairs-subtitle {
+  display: block;
+  margin-top: 7px;
+  font-family: var(--wine-serif);
+  font-size: .58em;
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: .01em;
+  color: rgba(217, 188, 140, .86);
+}
+.stairs-m-body .stairs-subtitle { margin-top: 5px; font-size: .72em; }
+.stairs-stagger::before { opacity: .7; }
+
+/* v13：去掉序号与“查看作品”后，左侧文案重新平衡 */
+.stairs-info { justify-content: center; padding-top: 72px; }
+.stairs-eyebrow { margin-bottom: 26px; }
+.stairs-title { margin-bottom: 14px; font-size: clamp(30px, 2.9vw, 46px); line-height: 1.2; }
+.stairs-summary { margin-bottom: 0; }
+.stairs-copy { pointer-events: none; }
+
+.stairs-frame {
+  position: relative;
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  padding: 28px;
+  background: linear-gradient(135deg, #4a1720 0%, #21080d 12%, #100406 38%, #070203 60%, #2c0b12 84%, #4b1a20 100%);
+}
+.stairs-card { transform-style: preserve-3d; }
+
+/* 当前画框背后的柔和酒红光晕 */
+.stairs-card::before {
+  content: "";
+  position: absolute;
+  inset: -18% -22%;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 52%, rgba(200, 16, 46, .30), rgba(139, 10, 26, .14) 42%, transparent 70%);
+  opacity: 0;
+  transition: opacity .6s ease;
+}
+.stairs-card.is-active::before { opacity: 1; }
+
+/* 玻璃上偶尔掠过的斜向流体高光：只覆盖画面区域，透明度很低，不停留 */
+.stairs-sheen {
+  position: absolute;
+  inset: 28px;
+  pointer-events: none;
+  overflow: hidden;
+  opacity: 0;
+}
+.stairs-sheen::before {
+  content: "";
+  position: absolute;
+  top: -30%;
+  bottom: -30%;
+  left: -60%;
+  width: 46%;
+  background: linear-gradient(100deg, transparent 0%, rgba(255, 248, 236, .0) 18%, rgba(255, 248, 236, .16) 42%, rgba(255, 236, 214, .07) 58%, transparent 82%);
+  transform: translateX(0) skewX(-16deg);
+  filter: blur(1px);
+}
+.stairs-card.is-active .stairs-sheen { opacity: 1; }
+.stairs-card.is-active .stairs-sheen::before {
+  animation: stairs-sheen-sweep 9.5s cubic-bezier(.45, .05, .35, 1) 1.2s infinite;
+}
+@keyframes stairs-sheen-sweep {
+  0% { transform: translateX(0) skewX(-16deg); opacity: 0; }
+  6% { opacity: 1; }
+  22% { transform: translateX(360%) skewX(-16deg); opacity: 1; }
+  28% { transform: translateX(380%) skewX(-16deg); opacity: 0; }
+  100% { transform: translateX(380%) skewX(-16deg); opacity: 0; }
+}
+
+/* 香槟金内线的轻微镜面 */
+.stairs-card.is-active .stairs-frame::after {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  pointer-events: none;
+  border-radius: 1px;
+  background: linear-gradient(115deg, transparent 30%, rgba(255, 244, 220, .22) 46%, transparent 58%);
+  mix-blend-mode: screen;
+  opacity: .55;
+  animation: stairs-fillet 11s ease-in-out infinite;
+}
+@keyframes stairs-fillet {
+  0%, 100% { opacity: .28; transform: translateX(-2%); }
+  50% { opacity: .62; transform: translateX(2%); }
+}
+
+/* 手机端：轻量 CSS 光泽 */
+.stairs-m-cover { overflow: hidden; }
+.stairs-m-cover .stairs-sheen,
+.stairs-m-cover::before {
+  content: "";
+  position: absolute;
+  inset: 28px;
+  pointer-events: none;
+  background: linear-gradient(118deg, transparent 34%, rgba(255, 248, 236, .14) 48%, rgba(255, 236, 214, .05) 56%, transparent 68%);
+  background-size: 240% 100%;
+  animation: stairs-m-sheen 12s ease-in-out infinite;
+}
+@keyframes stairs-m-sheen {
+  0%, 62% { background-position: 120% 0; opacity: 0; }
+  70% { opacity: 1; }
+  88% { background-position: -40% 0; opacity: 1; }
+  96%, 100% { background-position: -40% 0; opacity: 0; }
+}
+
+.stairs-m-body h3 { margin-top: 0; }
+.stairs-m-body p { margin-bottom: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .stairs-card.is-active .stairs-sheen::before,
+  .stairs-card.is-active .stairs-frame::after,
+  .stairs-m-cover::before {
+    animation: none !important;
+  }
+  .stairs-card.is-active .stairs-sheen::before { opacity: .35; transform: translateX(140%) skewX(-16deg); }
+  .stairs-m-cover::before { opacity: .45; background-position: 40% 0; }
+  .stairs-card::before { transition: none; }
+}
+

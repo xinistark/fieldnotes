@@ -9,27 +9,16 @@
   "theme_color": "#000205",
   "icons": [
     {
-      "src": "/assets/cosmos-blackhole.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
+      "src": "/assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
       "purpose": "any"
-    }
-  ],
-  "shortcuts": [
-    {
-      "name": "博客",
-      "url": "/blog",
-      "description": "阅读公开导读与文章"
     },
     {
-      "name": "写作台",
-      "url": "/write",
-      "description": "写文章、记录与发布"
-    },
-    {
-      "name": "工作台",
-      "url": "/workspace?workspace=personal#overview",
-      "description": "打开本机知识工作台"
+      "src": "/assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
     }
   ]
 }

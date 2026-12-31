@@ -4,16 +4,56 @@
   Permissions-Policy: camera=(), microphone=(), geolocation=()
   Cross-Origin-Opener-Policy: same-origin
   Cross-Origin-Resource-Policy: same-origin
-  Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self' mailto:; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self' https://api.github.com https://raw.githubusercontent.com; font-src 'self' data:; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; media-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self' mailto:; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self'; font-src 'self' data:; upgrade-insecure-requests
 
-/*.css
-  Cache-Control: public, max-age=86400, must-revalidate
+# HTML always revalidates. Do not pair these paths with a broader Cache-Control rule:
+# Cloudflare joins duplicate Cache-Control values, and a 1-day max-age on CSS/JS
+# is what let a stale stylesheet stick after a deploy.
+/
+  Cache-Control: no-cache
 
-/*.js
-  Cache-Control: public, max-age=86400, must-revalidate
+/*.html
+  Cache-Control: no-cache
+
+/blog
+  Cache-Control: no-cache
+
+/article
+  Cache-Control: no-cache
+
+/works
+  Cache-Control: no-cache
+
+/about
+  Cache-Control: no-cache
+
+/guestbook
+  Cache-Control: no-cache
+
+/project
+  Cache-Control: no-cache
+
+/updates
+  Cache-Control: no-cache
+
+/workspace
+  Cache-Control: no-cache
+
+/write
+  Cache-Control: no-cache
+
+/404
+  Cache-Control: no-cache
+
+# Content-hashed CSS and JS live only under /fp/, so this rule does not overlap /assets/*.
+/fp/*
+  Cache-Control: public, max-age=31536000, immutable
 
 /assets/*
-  Cache-Control: public, max-age=2592000
+  Cache-Control: public, max-age=86400, must-revalidate
+
+/media/*
+  Cache-Control: public, max-age=86400, must-revalidate
 
 /feed.xml
   Cache-Control: public, max-age=3600
@@ -24,5 +64,5 @@
 /sw.js
   Cache-Control: no-cache
 
-/posts.js
-  Cache-Control: public, max-age=0, must-revalidate
+/api/*
+  Cache-Control: no-store
