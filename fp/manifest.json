@@ -1,28 +1,28 @@
 {
   "bundles": {
-    "home": "/fp/home.8ca46fa277.css",
-    "page": "/fp/page.2827d576a7.css",
-    "write": "/fp/write.c6231450c3.css",
-    "workspace": "/fp/workspace.60f29920dc.css"
+    "home": "/fp/home.3596ffb032.css",
+    "page": "/fp/page.1986f86ea2.css",
+    "write": "/fp/write.d1dd6764c2.css",
+    "workspace": "/fp/workspace.bc552ae9e1.css"
   },
   "scripts": {
-    "app.js": "/fp/app.89f43248e7.js",
-    "cloud.js": "/fp/cloud.2fd742cd2c.js",
-    "data.js": "/fp/data.9d4951b009.js",
-    "hero.js": "/fp/hero.eec4776a0f.js",
-    "landscapes.js": "/fp/landscapes.5fd7de2468.js",
-    "nav.js": "/fp/nav.ff8f8eb7a2.js",
-    "particles.js": "/fp/particles.28245577b2.js",
-    "portfolio.js": "/fp/portfolio.df7dcc1abb.js",
-    "posts.js": "/fp/posts.8436fb93c4.js",
-    "project.js": "/fp/project.e772bee81b.js",
-    "publish.js": "/fp/publish.2907ec73d5.js",
-    "site-boot.js": "/fp/site-boot.e880f36a55.js",
-    "site.js": "/fp/site.b31c6e67f3.js",
-    "sources.js": "/fp/sources.4777975687.js",
-    "works-data.js": "/fp/works-data.eab3751681.js",
-    "write.js": "/fp/write.50c61bf5ca.js",
-    "books.js": "/fp/books.05f0a0da66.js",
-    "reader.js": "/fp/reader.43ffe5948b.js"
+    "app.js": "/fp/app.c72c8dd71e.js",
+    "cloud.js": "/fp/cloud.810bdb091d.js",
+    "data.js": "/fp/data.cef2de0e8e.js",
+    "hero.js": "/fp/hero.460e1c0ffa.js",
+    "landscapes.js": "/fp/landscapes.ac0178939a.js",
+    "nav.js": "/fp/nav.27407630fa.js",
+    "particles.js": "/fp/particles.135f6091b4.js",
+    "portfolio.js": "/fp/portfolio.5e4eba1ff4.js",
+    "posts.js": "/fp/posts.35f1e79d0a.js",
+    "project.js": "/fp/project.97eabbe818.js",
+    "publish.js": "/fp/publish.325df7d381.js",
+    "site-boot.js": "/fp/site-boot.31dcec72c0.js",
+    "site.js": "/fp/site.50e484cee2.js",
+    "sources.js": "/fp/sources.6a33926838.js",
+    "works-data.js": "/fp/works-data.db75b086d7.js",
+    "write.js": "/fp/write.4327f06645.js",
+    "books.js": "/fp/books.48d4a0f503.js",
+    "reader.js": "/fp/reader.0f83957e85.js"
   }
 }

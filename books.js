@@ -56,7 +56,7 @@
       '<span class="book-3d">' +
         '<span class="book-pages" aria-hidden="true"></span>' +
         '<span class="book-cover book-cover-photo">' +
-          '<picture><source srcset="' + cover + '.webp" type="image/webp"><img src="' + cover + '.jpg" alt="" draggable="false"></picture>' +
+          '<img src="' + cover + '.webp" alt="" draggable="false">' +
         '</span>' +
       '</span>' +
       '<span class="book-reflect" aria-hidden="true"><img src="' + cover + '.webp" alt="" draggable="false"></span>';

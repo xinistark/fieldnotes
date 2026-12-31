@@ -12,6 +12,7 @@
 import { createHash } from "node:crypto";
 import { mkdirSync, readdirSync, readFileSync, unlinkSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
+import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -40,6 +41,21 @@ const scripts = [
 
 const hash = text => createHash("sha256").update(text).digest("hex").slice(0, 10);
 
+const esbuild = process.env.ESBUILD_BINARY || "esbuild";
+const canMinify = spawnSync(esbuild, ["--version"], { encoding: "utf8" }).status === 0;
+if (!canMinify) {
+  console.warn("esbuild not found; generated CSS and JS will not be minified. Install esbuild or set ESBUILD_BINARY.");
+}
+function minify(content, loader) {
+  if (!canMinify) return content;
+  const result = spawnSync(esbuild, [
+    "--minify", "--charset=utf8", "--legal-comments=inline", "--log-level=warning",
+    "--loader=" + loader
+  ], { input: content, encoding: "utf8", maxBuffer: 20 * 1024 * 1024 });
+  if (result.status !== 0) throw new Error("Minification failed: " + (result.stderr || result.error));
+  return result.stdout;
+}
+
 mkdirSync(outDir, { recursive: true });
 for (const name of readdirSync(outDir)) {
   if (name !== "manifest.json") unlinkSync(join(outDir, name));
@@ -49,13 +65,14 @@ const manifest = { bundles: {}, scripts: {} };
 
 for (const [name, files] of Object.entries(bundles)) {
   const css = files.map(file => `/* ${file} */\n${readFileSync(join(root, file), "utf8").trim()}\n`).join("\n");
-  const file = `${name}.${hash(css)}.css`;
-  writeFileSync(join(outDir, file), css);
+  const minCss = minify(css, "css");
+  const file = `${name}.${hash(minCss)}.css`;
+  writeFileSync(join(outDir, file), minCss);
   manifest.bundles[name] = `/fp/${file}`;
 }
 
 for (const name of scripts) {
-  const source = readFileSync(join(root, name));
+  const source = minify(readFileSync(join(root, name), "utf8"), "js");
   const file = `${name.replace(/\.js$/, "")}.${hash(source)}.js`;
   writeFileSync(join(outDir, file), source);
   manifest.scripts[name] = `/fp/${file}`;

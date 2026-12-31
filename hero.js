@@ -50,7 +50,7 @@
     hero.classList.remove("is-reduced");
     if (!video.getAttribute("src")) {
       const mobile = matchMedia("(max-width: 820px)").matches;
-      video.src = mobile ? "/media/hero-wine-mobile.mp4" : "/media/hero-wine.mp4";
+      video.src = mobile ? "/media/hero-wine-mobile.mp4?v=11" : "/media/hero-wine.mp4?v=11";
     }
     if (!document.hidden && visible) {
       const play = video.play();

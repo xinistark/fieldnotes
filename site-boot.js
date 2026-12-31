@@ -70,3 +70,64 @@
     ).join("");
   }
 })();
+/* Shared back-to-top control */
+(function () {
+  "use strict";
+  function init() {
+    if (document.querySelector(".back-to-top")) return;
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "back-to-top";
+    button.setAttribute("aria-label", "回到顶部");
+    button.title = "回到顶部";
+    button.setAttribute("aria-hidden", "true");
+    button.tabIndex = -1;
+    button.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 14 6-6 6 6"/></svg>';
+    document.body.appendChild(button);
+
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let ticking = false;
+    let shown = false;
+    function update() {
+      ticking = false;
+      const show = window.scrollY >= window.innerHeight * 0.95;
+      if (show === shown) return;
+      shown = show;
+      button.classList.toggle("is-visible", show);
+      button.setAttribute("aria-hidden", show ? "false" : "true");
+      button.tabIndex = show ? 0 : -1;
+      if (!show && document.activeElement === button) button.blur();
+    }
+    function requestUpdate() {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(update);
+      }
+    }
+    button.addEventListener("click", function () {
+      if (reduced.matches) {
+        const root = document.documentElement;
+        const previous = root.style.getPropertyValue("scroll-behavior");
+        root.style.setProperty("scroll-behavior", "auto");
+        window.scrollTo(0, 0);
+        if (previous) root.style.setProperty("scroll-behavior", previous);
+        else root.style.removeProperty("scroll-behavior");
+      } else {
+        window.scrollTo({ top: 0, left: window.scrollX, behavior: "smooth" });
+      }
+      const main = document.querySelector("main") || document.body;
+      const hadTabindex = main.hasAttribute("tabindex");
+      if (!hadTabindex) {
+        main.setAttribute("tabindex", "-1");
+        main.addEventListener("blur", function () { main.removeAttribute("tabindex"); }, { once: true });
+      }
+      main.focus({ preventScroll: true });
+    });
+    window.addEventListener("scroll", requestUpdate, { passive: true });
+    window.addEventListener("resize", requestUpdate, { passive: true });
+    window.addEventListener("pageshow", update);
+    update();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init, { once: true });
+  else init();
+})();
