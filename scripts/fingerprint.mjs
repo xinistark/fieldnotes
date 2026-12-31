@@ -35,7 +35,7 @@ const pageBundle = {
 const scripts = [
   "app.js", "cloud.js", "data.js", "hero.js", "landscapes.js", "nav.js",
   "particles.js", "portfolio.js", "posts.js", "project.js", "publish.js",
-  "site-boot.js", "site.js", "sources.js", "works-data.js", "write.js"
+  "site-boot.js", "site.js", "sources.js", "works-data.js", "write.js", "books.js", "reader.js"
 ];
 
 const hash = text => createHash("sha256").update(text).digest("hex").slice(0, 10);

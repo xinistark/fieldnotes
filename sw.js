@@ -1,5 +1,5 @@
 /* Knowledge offline shell. API responses are never cached. */
-const CACHE = "knowledge-v55";
+const CACHE = "knowledge-v56";
 /* fp:start */
 const CORE = [
   "/",
@@ -14,15 +14,15 @@ const CORE = [
   "/workspace.html",
   "/write.html",
   "/404.html",
-  "/fp/home.5a2ee382bb.css",
-  "/fp/page.5e1155429e.css",
-  "/fp/write.6ce3ad7b58.css",
-  "/fp/workspace.e562557b59.css",
+  "/fp/home.cb56e37340.css",
+  "/fp/page.b5869756da.css",
+  "/fp/write.fd77497819.css",
+  "/fp/workspace.f8664e7932.css",
   "/fp/app.89f43248e7.js",
   "/fp/cloud.2fd742cd2c.js",
   "/fp/data.9d4951b009.js",
-  "/fp/hero.1a50490aaf.js",
-  "/fp/landscapes.d12e68b07c.js",
+  "/fp/hero.ef9e61913a.js",
+  "/fp/landscapes.13adb7de04.js",
   "/fp/nav.ff8f8eb7a2.js",
   "/fp/particles.73ef708610.js",
   "/fp/portfolio.df7dcc1abb.js",
@@ -34,6 +34,8 @@ const CORE = [
   "/fp/sources.4777975687.js",
   "/fp/works-data.eab3751681.js",
   "/fp/write.50c61bf5ca.js",
+  "/fp/books.8eb0373296.js",
+  "/fp/reader.43ffe5948b.js",
   "/assets/landscapes/lake-mirror.webp",
   "/assets/landscapes/forest-path.webp",
   "/assets/landscapes/river-mist.webp",
@@ -41,6 +43,23 @@ const CORE = [
   "/assets/landscapes/lake-dusk.webp",
   "/assets/fonts/poem-wenkai.woff2",
   "/assets/og-cover.jpg",
+  "/shelves",
+  "/shelves.html",
+  "/read",
+  "/read.html",
+  "/books/catalog.json",
+  "/books/caigen.json",
+  "/books/chuanxi.json",
+  "/books/daodejing.json",
+  "/books/lunyu.json",
+  "/books/mengxi.json",
+  "/books/qimin.json",
+  "/books/shiji.json",
+  "/books/shijing.json",
+  "/books/sunzi.json",
+  "/books/tangshi.json",
+  "/books/tiangong.json",
+  "/books/zhuangzi.json",
   "/assets/icon-192.png"
 ];
 /* fp:end */
@@ -62,6 +81,7 @@ function cacheable(request, response) {
   }
   if (path.endsWith(".webmanifest")) return type.includes("manifest") || type.includes("json");
   if (path.endsWith(".xml")) return type.includes("xml") || type.includes("text/");
+  if (path.endsWith(".json")) return type.includes("json");
   return false;
 }
 

@@ -51,7 +51,7 @@
   if (explore) { explore.src = src("lake-mist"); explore.alt = alt("lake-mist"); }
   if (shelves) { shelves.src = src("lake-winter"); shelves.alt = alt("lake-winter"); }
 
-  const skipBanner = path === "/" || path === "/article" || path === "/project";
+  const skipBanner = path === "/" || path === "/article" || path === "/project" || path === "/read";
   if (!skipBanner && document.querySelector("main") && !document.querySelector(".page-banner")) {
     const banner = document.createElement("figure");
     banner.className = "page-banner" + (path === "/write" ? " page-banner-short" : "");
