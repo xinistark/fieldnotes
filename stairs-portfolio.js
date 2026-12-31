@@ -81,7 +81,7 @@ import * as THREE from "/vendor/three.module.min.js";
     });
   }
 
-  /* 2. 桌面端：渲染高清 DOM 卡片层与右侧刻度点 */
+  /* 2. 桌面端：渲染右侧独立区高清 DOM 卡片层与刻度点 */
   let cardNodes = [];
   let dotNodes = [];
   if (cardsLayer) {
@@ -151,7 +151,7 @@ import * as THREE from "/vendor/three.module.min.js";
     switchTimer = window.setTimeout(() => {
       apply();
       copyEl.classList.remove("is-switching");
-    }, 95);
+    }, 90);
   }
 
   renderInfo(0, true);
@@ -184,7 +184,7 @@ import * as THREE from "/vendor/three.module.min.js";
     return Math.max(0, Math.min(1, center / totalWeight));
   }
 
-  /* 3. Three.js 弧形玻璃螺旋楼梯 + 香槟金扶手 + 漂浮光点 + GSAP ScrollTrigger */
+  /* 3. Three.js 高耸建筑感螺旋楼梯（深酒红宽侧板 + 淡红玻璃护栏 + 香槟金扶手 + 米白清晰踏步） */
   let engine = null;
   let scrollTriggerInstance = null;
 
@@ -195,34 +195,33 @@ import * as THREE from "/vendor/three.module.min.js";
 
   function updateDomCards(workFloat, stageW, stageH) {
     if (!cardNodes.length) return;
-    const cardW = cardNodes[0].offsetWidth || Math.min(520, Math.max(320, stageW * 0.34));
+    const cardW = cardNodes[0].offsetWidth || Math.min(360, Math.max(230, stageW * 0.235));
     const cardH = cardW * (2 / 3);
-    const anchorX = stageW * 0.655;
+    /* 右侧独立留白区，确保中央螺旋楼梯完全不被遮挡 */
+    const anchorX = stageW * 0.805;
     const anchorY = stageH * 0.5;
-    const arcRadiusX = Math.min(180, stageW * 0.13);
-    const verticalSpan = Math.min(340, stageH * 0.39);
+    const verticalSpan = Math.min(330, stageH * 0.42);
 
     for (let i = 0; i < cardNodes.length; i++) {
       const card = cardNodes[i];
       const delta = i - workFloat;
       const absD = Math.abs(delta);
 
-      if (absD > 2.2) {
+      if (absD > 1.75) {
         card.style.opacity = "0";
         card.style.visibility = "hidden";
         continue;
       }
 
-      /* 沿螺旋曲线排布：当前作品正对观众居中偏右，前后作品沿弧线缩小变暗 */
-      const curveAngle = delta * 0.78;
-      const x = anchorX - Math.sin(absD * 0.85) * arcRadiusX * 0.75 + Math.sin(curveAngle) * 26 - cardW * 0.5;
+      /* 柔和弧线：前后作品向右侧外弧轻微偏移并缩小变暗，不侵入中央楼梯区 */
+      const f = Math.min(absD, 1);
+      const x = anchorX + Math.sin(f * Math.PI * 0.5) * Math.min(46, stageW * 0.032) - cardW * 0.5;
       const y = anchorY + delta * verticalSpan - cardH * 0.5;
-      const z = -absD * 140;
-      const scale = Math.max(0.56, 1 - absD * 0.22);
-      const rotY = -delta * 14;
-      const rotX = delta * 5;
-      const opacity = Math.max(0, Math.min(1, 1 - Math.pow(absD / 1.9, 1.45)));
-      const brightness = Math.max(0.32, 1 - absD * 0.42);
+      const z = -absD * 110;
+      const scale = Math.max(0.64, 1 - absD * 0.26);
+      const rotY = -delta * 10;
+      const opacity = Math.max(0, Math.min(1, 1 - Math.pow(absD / 1.55, 1.35)));
+      const brightness = Math.max(0.35, 1 - absD * 0.44);
 
       card.style.visibility = "visible";
       card.style.opacity = opacity.toFixed(3);
@@ -230,7 +229,7 @@ import * as THREE from "/vendor/three.module.min.js";
       card.style.filter = absD < 0.04 ? "none" : "brightness(" + brightness.toFixed(2) + ")";
       card.style.transform =
         "translate3d(" + x.toFixed(1) + "px," + y.toFixed(1) + "px," + z.toFixed(1) + "px) " +
-        "rotateY(" + rotY.toFixed(2) + "deg) rotateX(" + rotX.toFixed(2) + "deg) scale(" + scale.toFixed(3) + ")";
+        "rotateY(" + rotY.toFixed(2) + "deg) scale(" + scale.toFixed(3) + ")";
     }
   }
 
@@ -253,212 +252,129 @@ import * as THREE from "/vendor/three.module.min.js";
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setClearColor(0x050002, 1);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.18;
+    renderer.toneMappingExposure = 1.08;
 
     const scene = new THREE.Scene();
     scene.background = new THREE.Color(0x050002);
-    scene.fog = new THREE.FogExp2(0x050002, 0.064);
+    scene.fog = new THREE.Fog(0x050002, 17, 31);
 
-    const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 60);
-    camera.position.set(-0.35, 1.55, 9.6);
-    camera.lookAt(0.85, -0.35, 0);
+    const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 100);
 
-    /* 灯光：酒红氛围光 + 香槟金轮廓高光，让深色玻璃踏面呈现通透折射感 */
-    const ambient = new THREE.AmbientLight(0x3a0c19, 1.5);
-    scene.add(ambient);
-
-    const keyLight = new THREE.DirectionalLight(0xD9BC8C, 2.2);
-    keyLight.position.set(5.5, 9.0, 6.8);
-    scene.add(keyLight);
-
-    const wineLight = new THREE.PointLight(0xC8102E, 18, 20, 1.5);
-    wineLight.position.set(2.4, 1.2, 4.2);
-    scene.add(wineLight);
-
-    const deepWineLight = new THREE.PointLight(0x8B0A1A, 14, 22, 1.4);
-    deepWineLight.position.set(-2.2, -3.2, 2.6);
-    scene.add(deepWineLight);
-
-    const rimLight = new THREE.DirectionalLight(0xEDE6DA, 1.1);
-    rimLight.position.set(-3.5, 5.0, -4.5);
-    scene.add(rimLight);
-
-    /* 螺旋楼梯组：根据 works.length 自动计算台阶总数与螺旋圈数 */
-    const stairGroup = new THREE.Group();
-    stairGroup.position.set(0.65, 0.15, -0.4);
-    scene.add(stairGroup);
-
-    const count = works.length;
-    const stepsPerWork = 11;
-    const leadIn = 22;
-    const leadOut = 22;
-    const totalSteps = leadIn + Math.max(0, count - 1) * stepsPerWork + leadOut + 1;
-    const anglePerWork = 0.94;
-    const dropPerWork = 2.15;
-    const baseAngle = 0.42;
-
-    const innerR = 1.22;
-    const outerR = 3.68;
-    const halfArc = 0.068;
-
-    /* 单级弧形深色玻璃踏面几何体 */
-    const treadShape = new THREE.Shape();
-    treadShape.moveTo(Math.cos(-halfArc) * innerR, Math.sin(-halfArc) * innerR);
-    treadShape.lineTo(Math.cos(-halfArc) * outerR, Math.sin(-halfArc) * outerR);
-    treadShape.absarc(0, 0, outerR, -halfArc, halfArc, false);
-    treadShape.lineTo(Math.cos(halfArc) * innerR, Math.sin(halfArc) * innerR);
-    treadShape.absarc(0, 0, innerR, halfArc, -halfArc, true);
-
-    const treadGeo = new THREE.ExtrudeGeometry(treadShape, {
-      depth: 0.065,
-      bevelEnabled: true,
-      bevelThickness: 0.012,
-      bevelSize: 0.012,
-      bevelSegments: 2,
-      curveSegments: 10
-    });
-    treadGeo.rotateX(Math.PI / 2);
-
-    const treadMat = new THREE.MeshPhysicalMaterial({
-      color: 0x260812,
-      emissive: 0x3b0714,
-      emissiveIntensity: 0.58,
-      roughness: 0.13,
-      metalness: 0.24,
-      transmission: 0.24,
-      transparent: true,
-      opacity: 0.74,
-      clearcoat: 1.0,
-      clearcoatRoughness: 0.12
+    /* 灯光：延续参考样本的暖米白主光 + 酒红轮廓背光，清晰勾勒踏步、侧板与金扶手 */
+    scene.add(new THREE.HemisphereLight(0xffe9d6, 0x3a0a12, 0.78));
+    [
+      [0xffe2c4, 1.05, -6, 6, 9],
+      [0xffd9b0, 0.48, 8, 2, 4],
+      [0xc8102e, 0.95, 5, -4, -6]
+    ].forEach(([c, n, x, y, z]) => {
+      const l = new THREE.DirectionalLight(c, n);
+      l.position.set(x, y, z);
+      scene.add(l);
     });
 
-    /* 踏面前缘 + 外缘酒红色微光轮廓条 */
-    const edgeShape = new THREE.Shape();
-    const edgeInner = outerR - 0.055;
-    const edgeOuter = outerR + 0.02;
-    edgeShape.moveTo(Math.cos(-halfArc) * edgeInner, Math.sin(-halfArc) * edgeInner);
-    edgeShape.lineTo(Math.cos(-halfArc) * edgeOuter, Math.sin(-halfArc) * edgeOuter);
-    edgeShape.absarc(0, 0, edgeOuter, -halfArc, halfArc, false);
-    edgeShape.lineTo(Math.cos(halfArc) * edgeInner, Math.sin(halfArc) * edgeInner);
-    edgeShape.absarc(0, 0, edgeInner, halfArc, -halfArc, true);
+    const stair = new THREE.Group();
+    scene.add(stair);
 
-    const edgeGeo = new THREE.ExtrudeGeometry(edgeShape, {
-      depth: 0.024,
-      bevelEnabled: false,
-      curveSegments: 10
-    });
-    edgeGeo.rotateX(Math.PI / 2);
+    const disposables = [];
+    const N = works.length;
+    const TURN = Math.PI * 2;
+    const PITCH = 8.5;
+    const IN = 1.0;
+    const OUT = 3.0;
+    const PER = TURN * 0.6;
+    const Y = a => (-a * PITCH) / TURN;
+    const A0 = -TURN * 1.6;
+    const A1 = Math.max(0, N - 1) * PER + TURN * 1.6;
 
-    const edgeMat = new THREE.MeshBasicMaterial({
-      color: 0xC8102E,
-      transparent: true,
-      opacity: 0.9
-    });
+    const makeMat = (c, opts = {}) => {
+      const m = new THREE.MeshStandardMaterial(Object.assign({
+        color: c,
+        roughness: 0.28,
+        metalness: 0.55,
+        side: THREE.DoubleSide
+      }, opts));
+      disposables.push(m);
+      return m;
+    };
 
-    /* 踏面径向前缘细微酒红光边 */
-    const frontRimGeo = new THREE.BoxGeometry(outerR - innerR, 0.014, 0.022);
-    const frontRimMat = new THREE.MeshBasicMaterial({
-      color: 0x9e0f25,
-      transparent: true,
-      opacity: 0.72
-    });
+    /* 配色：深酒红宽侧板、暗酒红底板、米白清晰踏步、香槟金扶手、淡红半透明玻璃护栏 */
+    const steelMat = makeMat(0x6e0a18, { metalness: 0.62, roughness: 0.24 });
+    const underMat = makeMat(0x2a050b, { metalness: 0.16, roughness: 0.5 });
+    const treadMat = makeMat(0xede6da, { metalness: 0.05, roughness: 0.46 });
+    const goldMat = makeMat(0xd9bc8c, { metalness: 0.72, roughness: 0.24, emissive: 0x3b2a10, emissiveIntensity: 0.35 });
+    const glassMat = makeMat(0xc8102e, { transparent: true, opacity: 0.22, depthWrite: false, roughness: 0.08, metalness: 0.15 });
 
-    const treadMesh = new THREE.InstancedMesh(treadGeo, treadMat, totalSteps);
-    const edgeMesh = new THREE.InstancedMesh(edgeGeo, edgeMat, totalSteps);
-    const frontRimMesh = new THREE.InstancedMesh(frontRimGeo, frontRimMat, totalSteps);
+    const pt = (a, r, y) => new THREE.Vector3(Math.sin(a) * r, y, Math.cos(a) * r);
+    const SEG = Math.ceil((A1 - A0) / 0.05);
 
-    /* 细长香槟金栏杆立柱 */
-    const balusterCount = Math.ceil(totalSteps / 3);
-    const balusterGeo = new THREE.CylinderGeometry(0.011, 0.011, 0.86, 8);
-    const goldMat = new THREE.MeshStandardMaterial({
-      color: 0xD9BC8C,
-      emissive: 0x4b3516,
-      emissiveIntensity: 0.58,
-      metalness: 0.88,
-      roughness: 0.22
-    });
-    const balusterMesh = new THREE.InstancedMesh(balusterGeo, goldMat, balusterCount);
-
-    const dummy = new THREE.Object3D();
-    const railPoints = [];
-    const stringerPoints = [];
-    const innerPoints = [];
-    const midR = (innerR + outerR) * 0.5;
-    let bIndex = 0;
-
-    for (let s = 0; s < totalSteps; s++) {
-      const u = (s - leadIn) / stepsPerWork;
-      const theta = baseAngle + u * anglePerWork;
-      const y = -u * dropPerWork;
-
-      dummy.position.set(0, y, 0);
-      dummy.rotation.set(0, -theta, 0);
-      dummy.scale.set(1, 1, 1);
-      dummy.updateMatrix();
-      treadMesh.setMatrixAt(s, dummy.matrix);
-
-      dummy.position.set(0, y - 0.018, 0);
-      dummy.updateMatrix();
-      edgeMesh.setMatrixAt(s, dummy.matrix);
-
-      const frontAngle = theta + halfArc;
-      dummy.position.set(Math.cos(frontAngle) * midR, y - 0.012, Math.sin(frontAngle) * midR);
-      dummy.rotation.set(0, -frontAngle, 0);
-      dummy.updateMatrix();
-      frontRimMesh.setMatrixAt(s, dummy.matrix);
-
-      const railR = outerR + 0.04;
-      const rx = Math.cos(theta) * railR;
-      const rz = Math.sin(theta) * railR;
-      railPoints.push(new THREE.Vector3(rx, y + 0.86, rz));
-      stringerPoints.push(new THREE.Vector3(Math.cos(theta) * (outerR + 0.01), y - 0.03, Math.sin(theta) * (outerR + 0.01)));
-      innerPoints.push(new THREE.Vector3(Math.cos(theta) * innerR, y - 0.02, Math.sin(theta) * innerR));
-
-      if (s % 3 === 0 && bIndex < balusterCount) {
-        dummy.position.set(rx, y + 0.43, rz);
-        dummy.rotation.set(0, 0, 0);
-        dummy.updateMatrix();
-        balusterMesh.setMatrixAt(bIndex++, dummy.matrix);
+    /* 连续曲面构造：用于底板、宽侧板与玻璃护栏 */
+    function addRibbon(r1, h1, r2, h2, mat) {
+      const pos = [];
+      const idx = [];
+      for (let i = 0; i <= SEG; i++) {
+        const a = A0 + ((A1 - A0) * i) / SEG;
+        pos.push(...pt(a, r1, Y(a) + h1).toArray(), ...pt(a, r2, Y(a) + h2).toArray());
+        if (i < SEG) {
+          const k = i * 2;
+          idx.push(k, k + 1, k + 2, k + 1, k + 3, k + 2);
+        }
       }
+      const g = new THREE.BufferGeometry();
+      g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+      g.setIndex(idx);
+      g.computeVertexNormals();
+      disposables.push(g);
+      stair.add(new THREE.Mesh(g, mat));
     }
 
-    treadMesh.instanceMatrix.needsUpdate = true;
-    edgeMesh.instanceMatrix.needsUpdate = true;
-    frontRimMesh.instanceMatrix.needsUpdate = true;
-    balusterMesh.count = bIndex;
-    balusterMesh.instanceMatrix.needsUpdate = true;
-    stairGroup.add(treadMesh, edgeMesh, frontRimMesh, balusterMesh);
+    /* 连续香槟金扶手与侧板镶边曲线 */
+    function addRailLine(r, h, radius, mat) {
+      const pts = [];
+      for (let i = 0; i <= SEG; i++) {
+        const a = A0 + ((A1 - A0) * i) / SEG;
+        pts.push(pt(a, r, Y(a) + h));
+      }
+      const g = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), SEG, radius, 8, false);
+      disposables.push(g);
+      stair.add(new THREE.Mesh(g, mat));
+    }
 
-    /* 香槟金纤细螺旋扶手曲线 */
-    const railCurve = new THREE.CatmullRomCurve3(railPoints);
-    const railSegments = Math.min(420, Math.max(160, totalSteps * 3));
-    const railGeo = new THREE.TubeGeometry(railCurve, railSegments, 0.026, 10, false);
-    const railMesh = new THREE.Mesh(railGeo, goldMat);
-    stairGroup.add(railMesh);
-
-    /* 踏面外缘与内缘的酒红/香槟流线光带 */
-    const stringerCurve = new THREE.CatmullRomCurve3(stringerPoints);
-    const stringerGeo = new THREE.TubeGeometry(stringerCurve, railSegments, 0.014, 6, false);
-    const wineRibbonMat = new THREE.MeshBasicMaterial({
-      color: 0x8B0A1A,
-      transparent: true,
-      opacity: 0.78
+    addRibbon(IN, -0.75, OUT, -0.75, underMat);
+    [IN, OUT].forEach(r => {
+      addRibbon(r, -0.75, r, 0.2, steelMat);   /* 深酒红连续宽侧板 */
+      addRibbon(r, 0.2, r, 1.35, glassMat);    /* 淡红玻璃护栏 */
+      addRailLine(r, 1.35, 0.055, goldMat);    /* 顶部香槟金扶手 */
+      addRailLine(r, 0.2, 0.032, goldMat);     /* 侧板上沿金线 */
+      addRailLine(r, -0.75, 0.032, goldMat);   /* 侧板下沿金线 */
     });
-    const stringerMesh = new THREE.Mesh(stringerGeo, wineRibbonMat);
-    stairGroup.add(stringerMesh);
 
-    const innerCurve = new THREE.CatmullRomCurve3(innerPoints);
-    const innerGeo = new THREE.TubeGeometry(innerCurve, railSegments, 0.012, 6, false);
-    const innerRibbonMat = new THREE.MeshBasicMaterial({
-      color: 0xD9BC8C,
-      transparent: true,
-      opacity: 0.36
+    /* 米白色清晰踏步（InstancedMesh 合批渲染，单次 draw call） */
+    const STEP = TURN / 26;
+    const STEP_IN = IN + 0.035;
+    const STEP_OUT = OUT - 0.035;
+    const shape = new THREE.Shape();
+    const arc = [-0.5, 0, 0.5].map(j => j * STEP * 0.96);
+    arc.forEach((a, j) => shape[j ? "lineTo" : "moveTo"](Math.sin(a) * STEP_OUT, Math.cos(a) * STEP_OUT));
+    [...arc].reverse().forEach(a => shape.lineTo(Math.sin(a) * STEP_IN, Math.cos(a) * STEP_IN));
+    const stepGeo = new THREE.ExtrudeGeometry(shape, { depth: 0.28, bevelEnabled: true, bevelThickness: 0.012, bevelSize: 0.008, bevelSegments: 1 });
+    stepGeo.rotateX(Math.PI / 2);
+    disposables.push(stepGeo);
+
+    const stepAngles = [];
+    for (let a = A0 + STEP; a < A1 - STEP; a += STEP) stepAngles.push(a);
+    const treadInst = new THREE.InstancedMesh(stepGeo, treadMat, stepAngles.length);
+    const dummy = new THREE.Object3D();
+    stepAngles.forEach((a, idx) => {
+      dummy.position.set(0, Y(a), 0);
+      dummy.rotation.set(0, a, 0);
+      dummy.updateMatrix();
+      treadInst.setMatrixAt(idx, dummy.matrix);
     });
-    const innerMesh = new THREE.Mesh(innerGeo, innerRibbonMat);
-    stairGroup.add(innerMesh);
+    treadInst.instanceMatrix.needsUpdate = true;
+    stair.add(treadInst);
 
-    /* 漂浮微小光点（延续首屏红酒金粒质感） */
-    const particleCount = 110;
+    /* 延续首屏的微小漂浮光点 */
+    const particleCount = 95;
     const pPositions = new Float32Array(particleCount * 3);
     const pColors = new Float32Array(particleCount * 3);
     const pSpeeds = new Float32Array(particleCount);
@@ -468,20 +384,21 @@ import * as THREE from "/vendor/three.module.min.js";
 
     for (let i = 0; i < particleCount; i++) {
       const i3 = i * 3;
-      pPositions[i3] = (Math.random() - 0.5) * 14 + 0.5;
-      pPositions[i3 + 1] = (Math.random() - 0.5) * 11;
-      pPositions[i3 + 2] = (Math.random() - 0.5) * 9 - 0.5;
-      const c = Math.random() < 0.58 ? colGold : colRed;
+      pPositions[i3] = (Math.random() - 0.5) * 18;
+      pPositions[i3 + 1] = (Math.random() - 0.5) * 14;
+      pPositions[i3 + 2] = (Math.random() - 0.5) * 10 + 2;
+      const c = Math.random() < 0.6 ? colGold : colRed;
       pColors[i3] = c.r;
       pColors[i3 + 1] = c.g;
       pColors[i3 + 2] = c.b;
-      pSpeeds[i] = 0.0022 + Math.random() * 0.0042;
+      pSpeeds[i] = 0.003 + Math.random() * 0.005;
       pPhases[i] = Math.random() * Math.PI * 2;
     }
 
     const particleGeo = new THREE.BufferGeometry();
     particleGeo.setAttribute("position", new THREE.BufferAttribute(pPositions, 3));
     particleGeo.setAttribute("color", new THREE.BufferAttribute(pColors, 3));
+    disposables.push(particleGeo);
 
     const spriteCanvas = document.createElement("canvas");
     spriteCanvas.width = 32;
@@ -494,18 +411,19 @@ import * as THREE from "/vendor/three.module.min.js";
     sctx.fillStyle = grad;
     sctx.fillRect(0, 0, 32, 32);
     const spriteTex = new THREE.CanvasTexture(spriteCanvas);
+    disposables.push(spriteTex);
 
     const particleMat = new THREE.PointsMaterial({
-      size: 0.14,
+      size: 0.18,
       map: spriteTex,
       vertexColors: true,
       transparent: true,
-      opacity: 0.68,
+      opacity: 0.62,
       depthWrite: false,
       blending: THREE.AdditiveBlending
     });
-    const particles = new THREE.Points(particleGeo, particleMat);
-    scene.add(particles);
+    disposables.push(particleMat);
+    scene.add(new THREE.Points(particleGeo, particleMat));
 
     const state = {
       targetWorkFloat: 0,
@@ -518,8 +436,8 @@ import * as THREE from "/vendor/three.module.min.js";
     };
 
     function applyPose(f) {
-      stairGroup.rotation.y = f * anglePerWork;
-      stairGroup.position.y = 0.15 + f * dropPerWork;
+      stair.rotation.y = -f * PER + 0.5;
+      stair.position.y = (f * PER * PITCH) / TURN;
       updateDomCards(f, state.stageW, state.stageH);
     }
 
@@ -529,6 +447,9 @@ import * as THREE from "/vendor/three.module.min.js";
       state.stageW = Math.max(1, rect.width);
       state.stageH = Math.max(1, rect.height);
       camera.aspect = state.stageW / state.stageH;
+      const k = Math.max(1, 0.9 / camera.aspect);
+      camera.position.set(0, 3.5 * k, 19.2 * k);
+      camera.lookAt(0, 0, 0);
       camera.updateProjectionMatrix();
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
       renderer.setSize(state.stageW, state.stageH, false);
@@ -541,26 +462,20 @@ import * as THREE from "/vendor/three.module.min.js";
       state.raf = 0;
 
       const diff = state.targetWorkFloat - state.currentWorkFloat;
-      if (Math.abs(diff) > 1.5) {
-        state.currentWorkFloat = state.targetWorkFloat;
-      } else if (Math.abs(diff) < 0.0008) {
+      if (Math.abs(diff) > 1.5 || Math.abs(diff) < 0.0008) {
         state.currentWorkFloat = state.targetWorkFloat;
       } else {
         state.currentWorkFloat += diff * 0.24;
       }
 
       const t = time * 0.00045;
-      camera.position.x = -0.35 + Math.sin(t) * 0.14;
-      camera.position.y = 1.55 + Math.cos(t * 0.8) * 0.09;
-      camera.lookAt(0.85, -0.35, 0);
-
       const posAttr = particleGeo.attributes.position;
       for (let i = 0; i < particleCount; i++) {
         const i3 = i * 3;
         let y = posAttr.array[i3 + 1] + pSpeeds[i];
-        if (y > 5.5) y = -5.5;
+        if (y > 7) y = -7;
         posAttr.array[i3 + 1] = y;
-        posAttr.array[i3] += Math.sin(t * 2.2 + pPhases[i]) * 0.0014;
+        posAttr.array[i3] += Math.sin(t * 2.2 + pPhases[i]) * 0.0018;
       }
       posAttr.needsUpdate = true;
 
@@ -605,22 +520,7 @@ import * as THREE from "/vendor/three.module.min.js";
       if (state.disposed) return;
       state.disposed = true;
       stopLoop();
-      treadGeo.dispose();
-      treadMat.dispose();
-      edgeGeo.dispose();
-      edgeMat.dispose();
-      frontRimGeo.dispose();
-      frontRimMat.dispose();
-      balusterGeo.dispose();
-      goldMat.dispose();
-      railGeo.dispose();
-      stringerGeo.dispose();
-      wineRibbonMat.dispose();
-      innerGeo.dispose();
-      innerRibbonMat.dispose();
-      particleGeo.dispose();
-      particleMat.dispose();
-      spriteTex.dispose();
+      disposables.forEach(item => item && typeof item.dispose === "function" && item.dispose());
       renderer.dispose();
     }
 
@@ -633,7 +533,7 @@ import * as THREE from "/vendor/three.module.min.js";
     window.gsap.registerPlugin(window.ScrollTrigger);
 
     const n = works.length;
-    const scrollDistance = Math.max(120, n * 88);
+    const scrollDistance = Math.max(120, n * 86);
     const st = window.ScrollTrigger.create({
       trigger: stage,
       start: "top top",

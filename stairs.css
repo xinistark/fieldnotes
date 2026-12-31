@@ -6,7 +6,7 @@
   --wine-bright: #C8102E;
   --wine-cream: #EDE6DA;
   --wine-gold: #D9BC8C;
-  --wine-muted: rgba(237, 230, 218, .72);
+  --wine-muted: rgba(237, 230, 218, .74);
   --wine-serif: "Hero Serif", Georgia, "Times New Roman", var(--serif);
 
   position: relative;
@@ -27,7 +27,7 @@
   background: var(--wine-bg);
 }
 
-/* 顶部无缝衔接过渡与柔光氛围 */
+/* 居中柔光氛围（烘托中央螺旋楼梯） */
 .stairs-stage::before {
   content: "";
   position: absolute;
@@ -35,18 +35,18 @@
   z-index: 0;
   pointer-events: none;
   background:
-    radial-gradient(ellipse 46% 52% at 64% 50%, rgba(139, 10, 26, .22), rgba(139, 10, 26, .06) 52%, transparent 78%),
-    radial-gradient(ellipse 32% 38% at 72% 46%, rgba(200, 16, 46, .12), transparent 70%),
-    linear-gradient(180deg, rgba(4, 0, 2, .96) 0%, transparent 14%, transparent 84%, rgba(5, 0, 2, .98) 100%);
+    radial-gradient(ellipse 38% 58% at 50% 52%, rgba(139, 10, 26, .24), rgba(139, 10, 26, .06) 54%, transparent 78%),
+    radial-gradient(ellipse 24% 38% at 52% 48%, rgba(200, 16, 46, .12), transparent 72%);
 }
 
+/* 上下边缘柔化遮罩：让楼梯两端自然隐入纯黑，与首屏和页脚零分界线 */
 .stairs-stage::after {
   content: "";
   position: absolute;
   inset: 0;
   z-index: 2;
   pointer-events: none;
-  background: linear-gradient(180deg, #040002 0%, rgba(5, 0, 2, 0) 14%, rgba(5, 0, 2, 0) 84%, #050002 100%);
+  background: linear-gradient(180deg, #040002 0%, rgba(5, 0, 2, 0) 15%, rgba(5, 0, 2, 0) 84%, #050002 100%);
 }
 
 .stairs-canvas {
@@ -59,16 +59,16 @@
   pointer-events: none;
 }
 
-/* 左侧作品文案区：左边距与首屏 .hero-content 严格对齐 */
+/* 左侧作品文案区：左边距与首屏 .hero-content 严格对齐，留出中央楼梯空间 */
 .stairs-info {
   position: absolute;
   inset: 0 auto 0 0;
   z-index: 4;
-  width: min(44vw, 560px);
+  width: min(33vw, 450px);
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: 88px 28px 64px clamp(32px, 5.8vw, 116px);
+  padding: 88px 20px 64px clamp(32px, 5.8vw, 116px);
   box-sizing: border-box;
   pointer-events: none;
 }
@@ -77,7 +77,7 @@
   display: inline-flex;
   align-items: center;
   gap: 14px;
-  margin: 0 0 26px;
+  margin: 0 0 22px;
   font-family: Arial, Helvetica, sans-serif;
   font-size: 11px;
   font-weight: 400;
@@ -87,7 +87,7 @@
 }
 .stairs-eyebrow::before {
   content: "";
-  width: 28px;
+  width: 26px;
   height: 1px;
   background: linear-gradient(90deg, var(--wine-bright), var(--wine-gold));
   opacity: .85;
@@ -97,50 +97,50 @@
   display: flex;
   align-items: baseline;
   gap: 10px;
-  margin: 0 0 18px;
+  margin: 0 0 14px;
   font-family: var(--wine-serif);
   line-height: 1;
 }
 .stairs-counter-current {
-  font-size: clamp(36px, 3.6vw, 56px);
+  font-size: clamp(32px, 3.2vw, 50px);
   font-weight: 400;
   letter-spacing: -.01em;
   color: var(--wine-gold);
 }
 .stairs-counter-sep {
-  font-size: 16px;
+  font-size: 15px;
   color: rgba(217, 188, 140, .38);
 }
 .stairs-counter-total {
-  font-size: 15px;
+  font-size: 14px;
   letter-spacing: .12em;
   color: rgba(237, 230, 218, .48);
 }
 
 .stairs-copy {
-  transition: opacity .34s ease, transform .34s ease;
+  transition: opacity .3s ease, transform .3s ease;
   pointer-events: auto;
 }
 .stairs-copy.is-switching {
   opacity: .12;
-  transform: translateY(10px);
+  transform: translateY(8px);
 }
 
 .stairs-title {
-  margin: 0 0 18px;
+  margin: 0 0 16px;
   font-family: var(--wine-serif);
-  font-size: clamp(28px, 2.7vw, 44px);
+  font-size: clamp(24px, 2.35vw, 38px);
   font-weight: 400;
-  line-height: 1.24;
+  line-height: 1.26;
   letter-spacing: .01em;
   color: var(--wine-cream);
 }
 
 .stairs-summary {
-  margin: 0 0 22px;
-  max-width: 36ch;
-  font-size: clamp(14.5px, 1.05vw, 16px);
-  line-height: 1.85;
+  margin: 0 0 20px;
+  max-width: 30ch;
+  font-size: clamp(14px, 1vw, 15.5px);
+  line-height: 1.82;
   color: var(--wine-muted);
 }
 
@@ -148,16 +148,16 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px 14px;
-  margin: 0 0 32px;
+  gap: 8px 12px;
+  margin: 0 0 28px;
   font-size: 12px;
   letter-spacing: .12em;
-  color: rgba(217, 188, 140, .72);
+  color: rgba(217, 188, 140, .74);
 }
 .stairs-meta span {
   display: inline-flex;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
 }
 .stairs-meta span + span::before {
   content: "·";
@@ -170,7 +170,7 @@
   justify-content: center;
   gap: 10px;
   min-height: 44px;
-  padding: 9px calc(28px - .12em) 9px 28px;
+  padding: 9px calc(26px - .12em) 9px 26px;
   border-radius: 999px;
   border: 1px solid var(--wine-cream);
   background: var(--wine-cream);
@@ -194,7 +194,7 @@
   outline-offset: 4px;
 }
 
-/* 右侧沿楼梯弧线排列的高清 DOM 作品卡片层 */
+/* 右侧独立作品卡片区：不遮挡中央螺旋楼梯 */
 .stairs-cards-layer {
   position: absolute;
   inset: 0;
@@ -208,15 +208,15 @@
   position: absolute;
   top: 0;
   left: 0;
-  width: clamp(320px, 34vw, 520px);
+  width: clamp(230px, 23.5vw, 360px);
   aspect-ratio: 3 / 2;
   margin: 0;
-  border-radius: 14px;
+  border-radius: 12px;
   overflow: hidden;
-  border: 1px solid rgba(217, 188, 140, .24);
+  border: 1px solid rgba(217, 188, 140, .28);
   background: #0d0306;
   box-shadow:
-    0 24px 70px rgba(0, 0, 0, .72),
+    0 24px 64px rgba(0, 0, 0, .78),
     0 0 0 1px rgba(139, 10, 26, .28) inset;
   transform-origin: center center;
   will-change: transform, opacity;
@@ -225,11 +225,11 @@
 
 .stairs-card.is-active {
   pointer-events: auto;
-  border-color: rgba(217, 188, 140, .58);
+  border-color: rgba(217, 188, 140, .62);
   box-shadow:
-    0 32px 90px rgba(0, 0, 0, .82),
-    0 0 42px rgba(139, 10, 26, .34),
-    0 0 0 1px rgba(200, 16, 46, .38) inset;
+    0 28px 80px rgba(0, 0, 0, .86),
+    0 0 38px rgba(139, 10, 26, .36),
+    0 0 0 1px rgba(200, 16, 46, .42) inset;
 }
 
 .stairs-card a {
@@ -255,31 +255,31 @@
   inset: 0;
   pointer-events: none;
   border-radius: inherit;
-  background: linear-gradient(135deg, rgba(217, 188, 140, .12), transparent 38%, rgba(139, 10, 26, .16) 100%);
+  background: linear-gradient(135deg, rgba(217, 188, 140, .12), transparent 40%, rgba(139, 10, 26, .16) 100%);
   opacity: .75;
 }
 
-/* 右侧纤细香槟金进度刻度 */
+/* 最右侧纤细香槟金进度刻度 */
 .stairs-rail {
   position: absolute;
-  right: clamp(18px, 2.4vw, 36px);
+  right: clamp(14px, 1.8vw, 28px);
   top: 50%;
   z-index: 5;
   transform: translateY(-50%);
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 14px;
+  gap: 13px;
 }
 
 .stairs-dot {
   position: relative;
-  width: 10px;
-  height: 10px;
+  width: 9px;
+  height: 9px;
   padding: 0;
-  border: 1px solid rgba(217, 188, 140, .42);
+  border: 1px solid rgba(217, 188, 140, .44);
   border-radius: 50%;
-  background: rgba(5, 0, 2, .7);
+  background: rgba(5, 0, 2, .75);
   cursor: pointer;
   transition: transform .25s ease, background-color .25s ease, border-color .25s ease, box-shadow .25s ease;
 }
@@ -307,7 +307,7 @@
 .stairs-hint {
   position: absolute;
   left: clamp(32px, 5.8vw, 116px);
-  bottom: 30px;
+  bottom: 28px;
   z-index: 4;
   display: inline-flex;
   align-items: center;
@@ -452,6 +452,5 @@
   }
 }
 
-/* 当 JS 无法启用 WebGL 时自动切到静态优雅版本 */
 .stairs-section.is-static .stairs-stage { display: none; }
 .stairs-section.is-static .stairs-fallback { display: block; }
