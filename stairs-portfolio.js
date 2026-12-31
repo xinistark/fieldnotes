@@ -28,6 +28,21 @@ import * as THREE from "/vendor/three.module.min.js";
     "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
   })[c]);
 
+  function titleHTML(title) {
+    const text = String(title || "");
+    const split = text.indexOf(" · ");
+    if (split < 0) return esc(text);
+    return esc(text.slice(0, split)) + '<span class="stairs-subtitle" lang="en">' + esc(text.slice(split + 3)) + "</span>";
+  }
+
+  function mobileSrcset(work) {
+    if (!work.coverSmall) return "";
+    if (!work.width || !work.height) return "";
+    const smallW = Math.round(work.width * Math.min(1, 800 / Math.max(work.width, work.height)));
+    if (smallW >= work.width) return "";
+    return ' srcset="' + esc(work.coverSmall) + ' ' + smallW + 'w, ' + esc(work.cover) + ' ' + work.width + 'w" sizes="(max-width: 767px) 70vw, 440px"';
+  }
+
   /* 1. 始终渲染移动端与减少动态效果的语义化备用列表 */
   if (fallbackList) {
     fallbackList.innerHTML = works.map((work, index) => {
@@ -36,11 +51,12 @@ import * as THREE from "/vendor/three.module.min.js";
       return (
         '<article class="stairs-m-card">' +
           '<a class="stairs-m-cover" href="' + esc(work.link || "/works") + '">' +
-            '<img src="' + esc(work.cover) + '" alt="' + esc(work.title) + '" loading="lazy" decoding="async">' +
+            '<picture>' + (work.coverSmall ? '<source media="(max-width: 767px)" srcset="' + esc(work.coverSmall) + '">' : '') +
+            '<img src="' + esc(work.coverSmall || work.cover) + '"' + mobileSrcset(work) + ' alt="' + esc(work.title) + '" loading="lazy" decoding="async"></picture>' +
           "</a>" +
           '<div class="stairs-m-body">' +
             '<span class="stairs-m-num">' + pad2(index + 1) + " / " + pad2(works.length) + (meta ? " · " + esc(meta) : "") + "</span>" +
-            "<h3>" + esc(work.title) + "</h3>" +
+            "<h3>" + titleHTML(work.title) + "</h3>" +
             "<p>" + esc(work.summary) + "</p>" +
             '<a class="stairs-cta" href="' + esc(work.link || "/works") + '">查看作品</a>' +
           "</div>" +
@@ -87,12 +103,17 @@ import * as THREE from "/vendor/three.module.min.js";
   if (cardsLayer) {
     cardsLayer.innerHTML = works.map((work, index) => (
       '<article class="stairs-card' + (index === 0 ? " is-active" : "") + '" data-index="' + index + '">' +
-        '<a href="' + esc(work.link || "/works") + '" tabindex="' + (index === 0 ? "0" : "-1") + '">' +
-          '<img src="' + esc(work.cover) + '" alt="' + esc(work.title) + '" decoding="async"' + (index === 0 ? ' fetchpriority="high"' : ' loading="lazy"') + ">" +
+        '<a href="' + esc(work.link || "/works") + '" aria-label="' + esc(work.title) + '" tabindex="' + (index === 0 ? "0" : "-1") + '">' +
+          '<img alt="' + esc(work.title) + '" decoding="async">' +
         "</a>" +
       "</article>"
     )).join("");
     cardNodes = Array.from(cardsLayer.querySelectorAll(".stairs-card"));
+    cardNodes.forEach((card, i) => {
+      card.querySelector("img").addEventListener("load", () => {
+        if (lastCardStage.w) updateDomCards(lastCardStage.f, lastCardStage.w, lastCardStage.h);
+      });
+    });
   }
 
   if (railEl) {
@@ -115,7 +136,7 @@ import * as THREE from "/vendor/three.module.min.js";
 
     const apply = () => {
       if (counterCurrent) counterCurrent.textContent = pad2(clamped + 1);
-      if (titleEl) titleEl.textContent = work.title || "";
+      if (titleEl) titleEl.innerHTML = titleHTML(work.title);
       if (summaryEl) summaryEl.textContent = work.summary || "";
       if (metaEl) {
         const parts = [];
@@ -155,6 +176,10 @@ import * as THREE from "/vendor/three.module.min.js";
   }
 
   renderInfo(0, true);
+  section.addEventListener("click", event => {
+    const link = event.target.closest('a[href="#"]');
+    if (link && section.contains(link)) event.preventDefault();
+  });
 
   /* 将 [0, 1] 滚动进度精确映射为带“短暂停留”的作品浮点索引（0 ~ works.length - 1） */
   const HOLD_WEIGHT = 0.42;
@@ -193,17 +218,34 @@ import * as THREE from "/vendor/three.module.min.js";
     return section.getBoundingClientRect().top + window.scrollY;
   });
 
+  const lastCardStage = { f: 0, w: 0, h: 0 };
+  const cardSizes = cardNodes.map(() => ({ key: "", w: 0, h: 0 }));
+
+  function setCardImage(card, work, high) {
+    const src = high ? work.cover : (work.coverSmall || work.cover);
+    const img = card.querySelector("img");
+    if (img && img.getAttribute("src") !== src) {
+      /* Keep the large image once it has been loaded for an active work. */
+      if (!high && img.getAttribute("src") === work.cover) return;
+      img.setAttribute("src", src);
+    }
+  }
+
   function updateDomCards(workFloat, stageW, stageH) {
     if (!cardNodes.length) return;
-    const cardW = cardNodes[0].offsetWidth || Math.min(360, Math.max(230, stageW * 0.235));
-    const cardH = cardW * (2 / 3);
-    /* 右侧独立留白区，确保中央螺旋楼梯完全不被遮挡 */
-    const anchorX = stageW * 0.805;
+    lastCardStage.f = workFloat;
+    lastCardStage.w = stageW;
+    lastCardStage.h = stageH;
+    const right = stageW - Math.max(42, stageW * 0.035);
+    const left = stageW * 0.685;
+    const anchorX = (left + right) * 0.5;
     const anchorY = stageH * 0.5;
-    const verticalSpan = Math.min(330, stageH * 0.42);
+    const maxW = Math.min(560, right - left - 24);
+    const maxH = stageH * 0.64;
 
     for (let i = 0; i < cardNodes.length; i++) {
       const card = cardNodes[i];
+      const work = works[i];
       const delta = i - workFloat;
       const absD = Math.abs(delta);
 
@@ -213,22 +255,47 @@ import * as THREE from "/vendor/three.module.min.js";
         continue;
       }
 
-      /* 柔和弧线：前后作品向右侧外弧轻微偏移并缩小变暗，不侵入中央楼梯区 */
+      setCardImage(card, work, absD < 0.5);
+      const img = card.querySelector("img");
+      const iw = Number(work.width) || (img && img.naturalWidth) || 3;
+      const ih = Number(work.height) || (img && img.naturalHeight) || 2;
+      const ratio = iw / ih;
+      const pad = 28;
+      const frame = 0;
+      const innerW = Math.min(maxW - pad * 2 - frame, (maxH - pad * 2 - frame) * ratio);
+      const cardW = Math.round(innerW + pad * 2 + frame);
+      const cardH = Math.round(innerW / ratio + pad * 2 + frame);
+      const sizeKey = cardW + "x" + cardH;
+      if (cardSizes[i].key !== sizeKey) {
+        card.style.width = cardW + "px";
+        card.style.height = cardH + "px";
+        cardSizes[i] = { key: sizeKey, w: cardW, h: cardH };
+      }
+
       const f = Math.min(absD, 1);
-      const x = anchorX + Math.sin(f * Math.PI * 0.5) * Math.min(46, stageW * 0.032) - cardW * 0.5;
-      const y = anchorY + delta * verticalSpan - cardH * 0.5;
-      const z = -absD * 110;
-      const scale = Math.max(0.64, 1 - absD * 0.26);
-      const rotY = -delta * 10;
-      const opacity = Math.max(0, Math.min(1, 1 - Math.pow(absD / 1.55, 1.35)));
-      const brightness = Math.max(0.35, 1 - absD * 0.44);
+      const scale = Math.max(0.55, 1 - Math.min(absD, 1.8) * 0.32);
+      function heightOf(index) {
+        const w = works[Math.max(0, Math.min(works.length - 1, index))];
+        const el = cardNodes[Math.max(0, Math.min(works.length - 1, index))].querySelector("img");
+        const r = (Number(w.width) || (el && el.naturalWidth) || 3) / (Number(w.height) || (el && el.naturalHeight) || 2);
+        return Math.min(maxH, (maxW - pad * 2) / r + pad * 2);
+      }
+      const lower = Math.floor(workFloat);
+      const mix = workFloat - lower;
+      const activeH = heightOf(lower) * (1 - mix) + heightOf(lower + 1) * mix;
+      const separation = activeH * 0.5 + cardH * 0.68 * 0.5 + 18;
+      const x = anchorX + Math.sin(f * Math.PI * 0.5) * Math.min(20, stageW * 0.012) - cardW * 0.5;
+      const y = anchorY + delta * separation - cardH * 0.5;
+      const rotY = -Math.max(-1, Math.min(1, delta)) * 8;
+      const opacity = Math.max(0, 1 - Math.min(1, absD) * 0.58) * Math.max(0, Math.min(1, (1.75 - absD) / 0.75));
+      const brightness = Math.max(0.4, 1 - Math.min(absD, 1) * 0.38);
 
       card.style.visibility = "visible";
       card.style.opacity = opacity.toFixed(3);
       card.style.zIndex = String(20 - Math.round(absD * 6));
       card.style.filter = absD < 0.04 ? "none" : "brightness(" + brightness.toFixed(2) + ")";
       card.style.transform =
-        "translate3d(" + x.toFixed(1) + "px," + y.toFixed(1) + "px," + z.toFixed(1) + "px) " +
+        "translate3d(" + x.toFixed(1) + "px," + y.toFixed(1) + "px,0) " +
         "rotateY(" + rotY.toFixed(2) + "deg) scale(" + scale.toFixed(3) + ")";
     }
   }
@@ -450,6 +517,9 @@ import * as THREE from "/vendor/three.module.min.js";
       const k = Math.max(1, 0.9 / camera.aspect);
       camera.position.set(0, 3.5 * k, 19.2 * k);
       camera.lookAt(0, 0, 0);
+      /* Keep the staircase narrower than the central zone on less-wide screens. */
+      const stairScale = Math.min(1, Math.max(0.72, camera.aspect / 1.52));
+      stair.scale.set(stairScale, 1, stairScale);
       camera.updateProjectionMatrix();
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
       renderer.setSize(state.stageW, state.stageH, false);
