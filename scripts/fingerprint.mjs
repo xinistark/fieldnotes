@@ -88,7 +88,11 @@ const core = [
   "/assets/landscapes/lake-mirror.webp", "/assets/landscapes/forest-path.webp",
   "/assets/landscapes/river-mist.webp", "/assets/landscapes/peaks-snow.webp",
   "/assets/landscapes/lake-dusk.webp", "/assets/fonts/poem-wenkai.woff2",
-  "/assets/og-cover.jpg", "/assets/icon-192.png"
+  "/assets/og-cover.jpg",
+  "/shelves", "/shelves.html", "/read", "/read.html",
+  ...readdirSync(join(root, "books")).filter(name => name.endsWith(".json")).sort().map(name => "/books/" + name),
+  ...readdirSync(join(root, "assets", "books")).sort().map(name => "/assets/books/" + name),
+  "/assets/icon-192.png"
 ];
 const block = `/* fp:start */\nconst CORE = ${JSON.stringify(core, null, 2)};\n/* fp:end */`;
 if (!sw.includes("/* fp:start */") || !sw.includes("/* fp:end */")) {

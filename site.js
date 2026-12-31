@@ -271,5 +271,5 @@
   if (shelves) shelves.innerHTML = CATEGORIES.map(c =>
     '<a class="shelf-card" data-cat="' + esc(c) + '" style="--cat:' + COLORS[c] + (window.KnowledgeLandscapes ? ";--cover:url('" + window.KnowledgeLandscapes.src(window.KnowledgeLandscapes.categoryKey(c), true) + "')" : "") + '" href="/blog?category=' +
     encodeURIComponent(c) + '"><b>' + esc(c) + "</b><span>" +
-    entries.filter(e => e.category === c).length + " 条导读 · 进入书架 →</span></a>").join("");
+    entries.filter(e => e.category === c).length + " 条导读 · 进入文章 →</span></a>").join("");
 })();

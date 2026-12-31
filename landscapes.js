@@ -54,7 +54,7 @@
   const skipBanner = path === "/" || path === "/article" || path === "/project" || path === "/read";
   if (!skipBanner && document.querySelector("main") && !document.querySelector(".page-banner")) {
     const banner = document.createElement("figure");
-    banner.className = "page-banner" + (path === "/write" ? " page-banner-short" : "");
+    banner.className = "page-banner" + (path === "/write" ? " page-banner-short" : "") + (path === "/shelves" || path === "/shelves.html" ? " page-banner-books" : "");
     const img = document.createElement("img");
     img.src = src(pageKey);
     img.srcset = src(pageKey, true) + " 900w, " + src(pageKey) + " 1600w";

@@ -23,17 +23,50 @@
   <script>if("scrollRestoration" in history)history.scrollRestoration="manual";</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "Knowledge", "url": "https://awmd23.xyz/", "author": {"@id": "https://awmd23.xyz/#xavier-lin"}}, {"@type": "Person", "@id": "https://awmd23.xyz/#xavier-lin", "name": "Xavier Lin", "email": "mailto:zhangta521597@gmail.com", "url": "https://awmd23.xyz/about", "sameAs": ["https://x.com/xinistark1", "https://github.com/xinistark"]}]}</script>
   <title>Xavier Lin · Knowledge</title>
-  <link rel="stylesheet" href="/fp/home.fccab6e23b.css">
+  <link rel="stylesheet" href="/fp/home.44ceba7a43.css">
 <link rel="alternate" type="application/rss+xml" title="Knowledge RSS" href="/feed.xml">
   <link rel="preload" as="image" href="/media/hero-sunflower-bud.jpg" fetchpriority="high">
   <link rel="preload" as="image" href="/media/hero-sunflower-open.webp" type="image/webp">
   <link rel="preload" as="font" href="/assets/fonts/poem-wenkai.woff2" type="font/woff2" crossorigin>
-<script defer src="/fp/landscapes.13adb7de04.js"></script>
+<script defer src="/fp/landscapes.5fd7de2468.js"></script>
 <script defer src="/fp/data.9d4951b009.js"></script>
 <script defer src="/fp/posts.8436fb93c4.js"></script>
   <script defer src="/fp/cloud.2fd742cd2c.js"></script>
   <script defer src="/fp/portfolio.df7dcc1abb.js"></script>
-  <script defer src="/fp/site.30bf00a925.js"></script>
+  <script defer src="/fp/site.b31c6e67f3.js"></script>
+  <script>
+  (function () {
+    var root = document.documentElement;
+    var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var seen = false;
+    try { seen = sessionStorage.getItem("knowledge-hero-intro") === "1"; } catch (e) {}
+    function remember() {
+      try { sessionStorage.setItem("knowledge-hero-intro", "1"); } catch (e) {}
+    }
+    var timer = 0;
+    window.revealHeroText = function (immediate) {
+      clearTimeout(timer);
+      remember();
+      if (!root.classList.contains("hero-text-pending")) {
+        if (immediate && root.classList.contains("hero-text-reveal")) {
+          root.classList.remove("hero-text-reveal");
+          root.classList.add("hero-text-instant");
+        }
+        return;
+      }
+      root.classList.remove("hero-text-pending");
+      root.classList.add(immediate ? "hero-text-instant" : "hero-text-reveal");
+    };
+    if (reduced || seen) {
+      root.classList.add("hero-text-instant");
+      remember();
+      return;
+    }
+    root.classList.add("hero-text-pending", "hero-nav-intro");
+    timer = setTimeout(function () { window.revealHeroText(false); }, 9000);
+    window.addEventListener("pagehide", remember);
+  })();
+  </script>
 </head>
 <body class="home-v6 lab-v20">
   <div class="site-loader" role="status" aria-label="页面加载中">
@@ -176,7 +209,7 @@
   </footer>
   <script defer src="/fp/works-data.eab3751681.js"></script>
   <script defer src="/fp/site-boot.e880f36a55.js"></script>
-  <script defer src="/fp/hero.ef9e61913a.js"></script>
+  <script defer src="/fp/hero.ec24eb6e62.js"></script>
   <script defer src="/fp/particles.73ef708610.js"></script>
   <script defer src="/fp/nav.ff8f8eb7a2.js"></script>
 </body>

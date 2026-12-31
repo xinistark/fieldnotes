@@ -1,16 +1,16 @@
 {
   "bundles": {
-    "home": "/fp/home.fccab6e23b.css",
-    "page": "/fp/page.6defe6a303.css",
-    "write": "/fp/write.07fd7c9f8f.css",
-    "workspace": "/fp/workspace.28001e48de.css"
+    "home": "/fp/home.44ceba7a43.css",
+    "page": "/fp/page.081f994c8e.css",
+    "write": "/fp/write.71eff6cb8c.css",
+    "workspace": "/fp/workspace.2cae6a07de.css"
   },
   "scripts": {
     "app.js": "/fp/app.89f43248e7.js",
     "cloud.js": "/fp/cloud.2fd742cd2c.js",
     "data.js": "/fp/data.9d4951b009.js",
-    "hero.js": "/fp/hero.ef9e61913a.js",
-    "landscapes.js": "/fp/landscapes.13adb7de04.js",
+    "hero.js": "/fp/hero.ec24eb6e62.js",
+    "landscapes.js": "/fp/landscapes.5fd7de2468.js",
     "nav.js": "/fp/nav.ff8f8eb7a2.js",
     "particles.js": "/fp/particles.73ef708610.js",
     "portfolio.js": "/fp/portfolio.df7dcc1abb.js",
@@ -18,11 +18,11 @@
     "project.js": "/fp/project.e772bee81b.js",
     "publish.js": "/fp/publish.2907ec73d5.js",
     "site-boot.js": "/fp/site-boot.e880f36a55.js",
-    "site.js": "/fp/site.30bf00a925.js",
+    "site.js": "/fp/site.b31c6e67f3.js",
     "sources.js": "/fp/sources.4777975687.js",
     "works-data.js": "/fp/works-data.eab3751681.js",
     "write.js": "/fp/write.50c61bf5ca.js",
-    "books.js": "/fp/books.d794fa8c86.js",
+    "books.js": "/fp/books.05f0a0da66.js",
     "reader.js": "/fp/reader.43ffe5948b.js"
   }
 }

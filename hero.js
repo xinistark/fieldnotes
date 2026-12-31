@@ -13,6 +13,36 @@
   let raf = 0;
   const motes = [];
 
+  const tagline = hero.querySelector(".hero-tagline");
+  const content = hero.querySelector(".hero-content");
+  function revealText(immediate) {
+    if (window.revealHeroText) window.revealHeroText(!!immediate);
+  }
+  if (tagline && document.documentElement.classList.contains("hero-text-pending")) {
+    const text = tagline.textContent.trim();
+    tagline.textContent = "";
+    const accessible = document.createElement("span");
+    accessible.className = "hero-sr-only";
+    accessible.textContent = text;
+    const visual = document.createElement("span");
+    visual.setAttribute("aria-hidden", "true");
+    Array.from(text).forEach(function (char, i) {
+      const span = document.createElement("span");
+      span.className = "hero-char";
+      span.textContent = char;
+      span.style.setProperty("--char-delay", (0.32 + i * 0.055).toFixed(3) + "s");
+      visual.appendChild(span);
+    });
+    tagline.append(accessible, visual);
+  }
+  if (content) {
+    content.addEventListener("focusin", function () {
+      if (document.documentElement.classList.contains("hero-text-pending")) revealText(true);
+    });
+  }
+  video.addEventListener("error", function () { revealText(false); });
+  if (video.error) revealText(false);
+
   video.muted = true;
   video.defaultMuted = true;
   video.playsInline = true;
@@ -26,6 +56,7 @@
     if (reduced.matches) {
       video.pause();
       hero.classList.add("is-reduced");
+      revealText(true);
       hero.classList.remove("is-idle");
       stopPollen();
       return;
@@ -38,7 +69,10 @@
     }
     if (shouldPlay()) {
       const play = video.play();
-      if (play && play.catch) play.catch(function () {});
+      if (play && play.catch) play.catch(function (err) {
+        // Pausing offscreen or in a hidden tab can abort play(); the max timeout still applies.
+        if (!err || err.name !== "AbortError") revealText(false);
+      });
     } else {
       video.pause();
     }
@@ -58,6 +92,7 @@
     idleOn = true;
     video.pause();
     hero.classList.add("is-idle");
+    revealText(false);
     if (!document.hidden && visible) startPollen();
   }
 
@@ -150,7 +185,10 @@
     raf = 0;
   }
 
-  video.addEventListener("ended", enterIdle);
+  video.addEventListener("ended", function () {
+    revealText(false);
+    enterIdle();
+  });
   video.addEventListener("timeupdate", function () {
     if (!video.duration || idleOn) return;
     if (video.currentTime >= video.duration - 0.05) enterIdle();

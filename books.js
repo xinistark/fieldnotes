@@ -19,8 +19,17 @@
   let active = 0;
   let shelf = "全部";
   let timer = 0;
-  let paused = false;
   let drag = null;
+  const library = document.getElementById("books") || carousel;
+  const controls = [carousel, filters, activeBox];
+  const AUTO_MS = 3500;
+  const RESUME_MS = 3000;
+  let hovered = false;
+  let focused = false;
+  let holding = false;
+  let pointerInput = false;
+  let inView = !("IntersectionObserver" in window);
+  let cooldownUntil = 0;
 
   function progress(id) {
     try {
@@ -153,22 +162,47 @@
   }
 
   function stopAuto() {
-    if (timer) clearInterval(timer);
+    if (timer) clearTimeout(timer);
     timer = 0;
   }
-  function startAuto() {
+  function blocked() {
+    return reduced.matches || books.length < 2 || hovered || focused || holding || document.hidden || !inView;
+  }
+  function syncAuto() {
+    const wait = cooldownUntil - Date.now();
+    activeBox.setAttribute("aria-live", blocked() || wait > 0 ? "polite" : "off");
+    if (blocked()) {
+      stopAuto();
+      carousel.dataset.autoplay = "paused";
+      return;
+    }
+    if (timer) return;
+    carousel.dataset.autoplay = wait > 0 ? "waiting" : "playing";
+    if (wait > 0) {
+      timer = setTimeout(function () {
+        timer = 0;
+        // Let the reader see the book for a moment before advancing again.
+        if (blocked()) { syncAuto(); return; }
+        carousel.dataset.autoplay = "playing";
+        activeBox.setAttribute("aria-live", "off");
+        timer = setTimeout(autoTick, AUTO_MS - RESUME_MS);
+      }, wait);
+      return;
+    }
+    timer = setTimeout(autoTick, AUTO_MS);
+  }
+  function autoTick() {
+    timer = 0;
+    if (!blocked()) go(1);
+    syncAuto();
+  }
+  function restartAuto(delay) {
     stopAuto();
-    if (reduced.matches || paused || books.length < 2) return;
-    timer = setInterval(function () { go(1); }, 5200);
+    cooldownUntil = Date.now() + (delay == null ? RESUME_MS : delay);
+    syncAuto();
   }
   function pauseTemporarily() {
-    paused = true;
-    stopAuto();
-    clearTimeout(pauseTemporarily.t);
-    pauseTemporarily.t = setTimeout(function () {
-      paused = false;
-      startAuto();
-    }, 9000);
+    restartAuto(RESUME_MS);
   }
 
   document.querySelector(".book-prev").addEventListener("click", function () { go(-1); pauseTemporarily(); });
@@ -190,26 +224,112 @@
     pauseTemporarily();
   }, { passive: false });
 
+  library.addEventListener("pointerdown", function (e) {
+    pointerInput = true;
+    if (!controls.some(function (c) { return c.contains(e.target); })) return;
+    holding = true;
+    focused = false;
+    stopAuto();
+    syncAuto();
+  }, true);
+  document.addEventListener("pointerdown", function (e) {
+    pointerInput = true;
+    if (focused && !controls.some(function (c) { return c.contains(e.target); })) {
+      focused = false;
+      restartAuto(RESUME_MS);
+    }
+  }, true);
+  document.addEventListener("keydown", function () {
+    pointerInput = false;
+  }, true);
+
   carousel.addEventListener("pointerdown", function (e) {
     drag = { x: e.clientX, y: e.clientY, id: e.pointerId };
     carousel.dataset.dragged = "0";
     pauseTemporarily();
   });
-  carousel.addEventListener("pointerup", function (e) {
-    if (!drag) return;
-    const dx = e.clientX - drag.x;
-    const dy = e.clientY - drag.y;
-    drag = null;
-    if (Math.abs(dx) > 12) carousel.dataset.dragged = "1";
-    if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy)) go(dx < 0 ? 1 : -1);
+  window.addEventListener("pointerup", function (e) {
+    if (drag && e.pointerId === drag.id) {
+      const dx = e.clientX - drag.x;
+      const dy = e.clientY - drag.y;
+      drag = null;
+      if (Math.abs(dx) > 12) carousel.dataset.dragged = "1";
+      if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy)) go(dx < 0 ? 1 : -1);
+    }
+    if (holding) {
+      holding = false;
+      restartAuto(RESUME_MS);
+    }
   });
-  carousel.addEventListener("pointercancel", function () { drag = null; });
-  carousel.addEventListener("mouseenter", function () { paused = true; stopAuto(); });
-  carousel.addEventListener("mouseleave", function () { paused = false; startAuto(); });
+  function cancelPointer() {
+    drag = null;
+    if (holding) {
+      holding = false;
+      restartAuto(RESUME_MS);
+    }
+  }
+  window.addEventListener("pointercancel", cancelPointer);
+  window.addEventListener("blur", cancelPointer);
+
+  controls.forEach(function (control) {
+    control.addEventListener("pointerenter", function (e) {
+      if (e.pointerType !== "mouse") return;
+      hovered = true;
+      syncAuto();
+    });
+    control.addEventListener("pointermove", function (e) {
+      if (e.pointerType !== "mouse" || hovered) return;
+      hovered = true;
+      syncAuto();
+    });
+    control.addEventListener("pointerleave", function (e) {
+      if (e.pointerType !== "mouse") return;
+      hovered = false;
+      restartAuto(RESUME_MS);
+    });
+    control.addEventListener("focusin", function () {
+      if (pointerInput) return;
+      focused = true;
+      syncAuto();
+    });
+    control.addEventListener("focusout", function (e) {
+      if (e.relatedTarget && controls.some(function (c) { return c.contains(e.relatedTarget); })) return;
+      if (!focused) return;
+      focused = false;
+      restartAuto(RESUME_MS);
+    });
+    control.addEventListener("keydown", function (e) {
+      if (e.key !== "Tab") {
+        focused = true;
+        syncAuto();
+      }
+    });
+  });
+
+  function onVisibility() {
+    if (document.hidden || !inView) syncAuto();
+    else restartAuto(RESUME_MS);
+  }
+  document.addEventListener("visibilitychange", onVisibility);
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(function (entries) {
+      const entry = entries[entries.length - 1];
+      const visible = entry.isIntersecting && entry.intersectionRatio > 0;
+      if (visible === inView) return;
+      inView = visible;
+      if (visible) {
+        stopAuto();
+        syncAuto();
+      } else syncAuto();
+    }, { threshold: 0.1 });
+    observer.observe(carousel);
+  }
+
   window.addEventListener("resize", layout);
   reduced.addEventListener("change", function () {
     carousel.classList.toggle("is-reduced", reduced.matches);
-    startAuto();
+    stopAuto();
+    syncAuto();
   });
   if (reduced.matches) carousel.classList.add("is-reduced");
 
@@ -217,7 +337,7 @@
     catalog = data;
     buildFilters();
     setShelf("全部");
-    startAuto();
+    syncAuto();
   }).catch(function () {
     activeBox.innerHTML = "<p>书籍暂时无法载入。</p>";
   });
