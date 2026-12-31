@@ -41,28 +41,23 @@
     el.type = "button";
     el.className = "book-card";
     el.dataset.index = String(index);
-    el.setAttribute("aria-label", book.title);
+    el.setAttribute("aria-label", "打开" + book.title);
+    const cover = '/assets/books/' + book.id;
     el.innerHTML =
       '<span class="book-3d">' +
-        '<span class="book-spine" aria-hidden="true"></span>' +
         '<span class="book-pages" aria-hidden="true"></span>' +
-        '<span class="book-cover" style="--cover:' + tone[0] + ';--ink:' + tone[1] + '">' +
-          '<span class="book-cover-era">' + book.era + '</span>' +
-          '<span class="book-cover-title">' + book.title + '</span>' +
-          '<span class="book-cover-author">' + book.author + '</span>' +
+        '<span class="book-cover book-cover-photo">' +
+          '<picture><source srcset="' + cover + '.webp" type="image/webp"><img src="' + cover + '.jpg" alt="" draggable="false"></picture>' +
         '</span>' +
       '</span>' +
-      '<span class="book-reflect" aria-hidden="true"><span class="book-cover" style="--cover:' + tone[0] + ';--ink:' + tone[1] + '">' +
-        '<span class="book-cover-title">' + book.title + '</span>' +
-      '</span></span>';
-    el.addEventListener("click", function () {
-      const i = Number(el.dataset.index);
-      if (i === active) location.href = readHref(books[active]);
-      else {
-        active = i;
-        render();
-        pauseTemporarily();
+      '<span class="book-reflect" aria-hidden="true"><img src="' + cover + '.webp" alt="" draggable="false"></span>';
+    el.addEventListener("click", function (event) {
+      if (carousel.dataset.dragged === "1") {
+        event.preventDefault();
+        return;
       }
+      const i = Number(el.dataset.index);
+      location.href = readHref(books[i]);
     });
     return el;
   }
@@ -82,10 +77,10 @@
     cards.forEach(function (card, i) {
       const d = shortest(i);
       const ad = Math.abs(d);
-      const gap = mobile ? 72 : 156;
+      const gap = mobile ? (d > 0 ? 156 : 108) : 214;
       const x = d * gap;
       const z = -ad * (mobile ? 80 : 150);
-      const rot = Math.max(-62, Math.min(62, -d * (mobile ? 46 : 52)));
+      const rot = Math.max(-48, Math.min(48, -d * (mobile ? 28 : 42)));
       const scale = d === 0 ? 1 : Math.max(0.68, 0.9 - (ad - 1) * 0.08);
       const hidden = ad > limit;
       card.style.transform = "translate(-50%, -50%) translateX(" + x + "px) translateZ(" + z + "px) rotateY(" + rot + "deg) scale(" + scale + ")";
@@ -197,6 +192,7 @@
 
   carousel.addEventListener("pointerdown", function (e) {
     drag = { x: e.clientX, y: e.clientY, id: e.pointerId };
+    carousel.dataset.dragged = "0";
     pauseTemporarily();
   });
   carousel.addEventListener("pointerup", function (e) {
@@ -204,6 +200,7 @@
     const dx = e.clientX - drag.x;
     const dy = e.clientY - drag.y;
     drag = null;
+    if (Math.abs(dx) > 12) carousel.dataset.dragged = "1";
     if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy)) go(dx < 0 ? 1 : -1);
   });
   carousel.addEventListener("pointercancel", function () { drag = null; });

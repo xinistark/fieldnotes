@@ -1203,7 +1203,8 @@ body.write-page.is-diary #field-body { min-height: 46vh; background: rgba(12, 18
   inset: 0 64px 36px;
   perspective: 1400px;
   perspective-origin: 50% 46%;
-  transform-style: preserve-3d;
+  /* flat so side books stay hit-testable; perspective still projects each card */
+  transform-style: flat;
 }
 .book-card {
   position: absolute;
@@ -1343,10 +1344,10 @@ body.write-page.is-diary #field-body { min-height: 46vh; background: rgba(12, 18
   .book-carousel { height: 440px; }
   .book-stage { inset: 0 8px 18px; }
   .book-arrow { top: auto; bottom: 8px; }
-  .book-card { width: 176px; height: 258px; }
+  .book-card { width: 150px; height: 220px; }
   .book-cover-title { font-size: 32px; }
   .book-reflect { height: 64px; }
-  .book-reflect .book-cover { height: 258px; }
+  .book-reflect .book-cover { height: 220px; }
   .book-arrow { width: 40px; height: 40px; top: auto; bottom: -6px; }
   .book-prev { left: calc(50% - 52px); }
   .book-next { right: calc(50% - 52px); }
@@ -1449,3 +1450,34 @@ body.is-vertical .reader-body p { margin: 0 0 0 1.1em; }
 @media (prefers-reduced-motion: reduce) {
   .book-card { transition: none; }
 }
+
+
+/* Thread-bound book covers */
+.book-cover-photo {
+  padding: 0;
+  background: #1a1c1a;
+  border: 0;
+  overflow: hidden;
+}
+.book-cover-photo::before { display: none; }
+.book-cover-photo picture, .book-cover-photo img, .book-reflect img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.book-pages {
+  right: -1px;
+  left: auto;
+  width: 14px;
+}
+.book-credits {
+  margin: 18px auto 0;
+  max-width: 760px;
+  text-align: center;
+  color: rgba(244, 239, 228, .58);
+  font-size: 12px;
+  line-height: 1.7;
+}
+.book-credits a { color: #e6c37c; }

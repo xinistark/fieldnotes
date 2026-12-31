@@ -1,9 +1,9 @@
 {
   "bundles": {
-    "home": "/fp/home.cb56e37340.css",
-    "page": "/fp/page.b5869756da.css",
-    "write": "/fp/write.fd77497819.css",
-    "workspace": "/fp/workspace.f8664e7932.css"
+    "home": "/fp/home.fccab6e23b.css",
+    "page": "/fp/page.6defe6a303.css",
+    "write": "/fp/write.07fd7c9f8f.css",
+    "workspace": "/fp/workspace.28001e48de.css"
   },
   "scripts": {
     "app.js": "/fp/app.89f43248e7.js",
@@ -22,7 +22,7 @@
     "sources.js": "/fp/sources.4777975687.js",
     "works-data.js": "/fp/works-data.eab3751681.js",
     "write.js": "/fp/write.50c61bf5ca.js",
-    "books.js": "/fp/books.8eb0373296.js",
+    "books.js": "/fp/books.d794fa8c86.js",
     "reader.js": "/fp/reader.43ffe5948b.js"
   }
 }
