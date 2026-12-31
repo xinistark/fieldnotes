@@ -22,7 +22,7 @@
 
   function count() {
     if (reduced.matches) return 0;
-    return mobile.matches ? 16 : 42;
+    return mobile.matches ? 10 : 26;
   }
 
   function makeParticle() {
@@ -30,7 +30,7 @@
     return {
       x: Math.random() * width,
       y: Math.random() * height,
-      r: warm ? 1.1 + Math.random() * 2.2 : 0.7 + Math.random() * 1.4,
+      r: warm ? 0.7 + Math.random() * 1.5 : 0.6 + Math.random() * 1.2,
       vx: (Math.random() - 0.5) * 0.22,
       vy: -0.08 - Math.random() * 0.22,
       phase: Math.random() * Math.PI * 2,
@@ -78,12 +78,12 @@
       if (p.x < -8) p.x = width + 8;
       if (p.x > width + 8) p.x = -8;
 
-      const glow = 0.35 + (Math.sin(p.phase) + 1) * 0.28;
+      const glow = 0.24 + (Math.sin(p.phase) + 1) * 0.21;
       ctx.beginPath();
       ctx.fillStyle = p.gold
-        ? "rgba(243, 214, 150, " + glow + ")"
-        : "rgba(226, 236, 248, " + (glow * 0.72) + ")";
-      ctx.shadowColor = p.gold ? "rgba(243, 196, 110, .85)" : "rgba(186, 214, 245, .55)";
+        ? "rgba(211, 139, 91, " + glow + ")"
+        : "rgba(190, 57, 76, " + (glow * 0.72) + ")";
+      ctx.shadowColor = p.gold ? "rgba(180, 73, 43, .65)" : "rgba(150, 27, 52, .65)";
       ctx.shadowBlur = p.gold ? 10 : 6;
       ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
       ctx.fill();
