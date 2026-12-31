@@ -1,6 +1,6 @@
 {
   "bundles": {
-    "home": "/fp/home.b70225dc2c.css",
+    "home": "/fp/home.4174539fdd.css",
     "page": "/fp/page.6b92456c06.css",
     "write": "/fp/write.13160da857.css",
     "workspace": "/fp/workspace.2133239578.css"
@@ -23,7 +23,7 @@
     "write.js": "/fp/write.4327f06645.js",
     "books.js": "/fp/books.48d4a0f503.js",
     "reader.js": "/fp/reader.0f83957e85.js",
-    "stairs-works.js": "/fp/stairs-works.f6c676d99d.js",
-    "stairs-portfolio.js": "/fp/stairs-portfolio.f323aa2dbc.js"
+    "stairs-works.js": "/fp/stairs-works.249d443a22.js",
+    "stairs-portfolio.js": "/fp/stairs-portfolio.649e29129f.js"
   }
 }

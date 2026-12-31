@@ -15,15 +15,11 @@ import * as THREE from "/vendor/three.module.min.js";
   const railEl = section.querySelector("[data-stairs-rail]");
   const fallbackList = section.querySelector("[data-stairs-fallback]");
   const copyEl = section.querySelector("[data-stairs-copy]");
-  const counterCurrent = section.querySelector("[data-stairs-current]");
-  const counterTotal = section.querySelector("[data-stairs-total]");
   const titleEl = section.querySelector("[data-stairs-title]");
   const summaryEl = section.querySelector("[data-stairs-summary]");
   const metaEl = section.querySelector("[data-stairs-meta]");
-  const ctaEl = section.querySelector("[data-stairs-cta]");
   const hintEl = section.querySelector("[data-stairs-hint]");
 
-  const pad2 = n => String(n).padStart(2, "0");
   const esc = value => String(value == null ? "" : value).replace(/[&<>"']/g, c => ({
     "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
   })[c]);
@@ -45,20 +41,16 @@ import * as THREE from "/vendor/three.module.min.js";
 
   /* 1. 始终渲染移动端与减少动态效果的语义化备用列表 */
   if (fallbackList) {
-    fallbackList.innerHTML = works.map((work, index) => {
-      const tags = Array.isArray(work.tags) ? work.tags.join(" · ") : "";
-      const meta = [work.year, tags].filter(Boolean).join(" · ");
+    fallbackList.innerHTML = works.map(work => {
       return (
         '<article class="stairs-m-card">' +
-          '<a class="stairs-m-cover" href="' + esc(work.link || "/works") + '">' +
+          '<div class="stairs-m-cover">' +
             '<picture>' + (work.coverSmall ? '<source media="(max-width: 767px)" srcset="' + esc(work.coverSmall) + '">' : '') +
             '<img src="' + esc(work.coverSmall || work.cover) + '"' + mobileSrcset(work) + ' alt="' + esc(work.title) + '" loading="lazy" decoding="async"></picture>' +
-          "</a>" +
+          "</div>" +
           '<div class="stairs-m-body">' +
-            '<span class="stairs-m-num">' + pad2(index + 1) + " / " + pad2(works.length) + (meta ? " · " + esc(meta) : "") + "</span>" +
             "<h3>" + titleHTML(work.title) + "</h3>" +
             "<p>" + esc(work.summary) + "</p>" +
-            '<a class="stairs-cta" href="' + esc(work.link || "/works") + '">查看作品</a>' +
           "</div>" +
         "</article>"
       );
@@ -103,9 +95,10 @@ import * as THREE from "/vendor/three.module.min.js";
   if (cardsLayer) {
     cardsLayer.innerHTML = works.map((work, index) => (
       '<article class="stairs-card' + (index === 0 ? " is-active" : "") + '" data-index="' + index + '">' +
-        '<a href="' + esc(work.link || "/works") + '" aria-label="' + esc(work.title) + '" tabindex="' + (index === 0 ? "0" : "-1") + '">' +
+        '<div class="stairs-frame">' +
           '<img alt="' + esc(work.title) + '" decoding="async">' +
-        "</a>" +
+          '<span class="stairs-sheen" aria-hidden="true"></span>' +
+        "</div>" +
       "</article>"
     )).join("");
     cardNodes = Array.from(cardsLayer.querySelectorAll(".stairs-card"));
@@ -123,7 +116,6 @@ import * as THREE from "/vendor/three.module.min.js";
     dotNodes = Array.from(railEl.querySelectorAll(".stairs-dot"));
   }
 
-  if (counterTotal) counterTotal.textContent = pad2(works.length);
 
   let activeIndex = -1;
   let switchTimer = 0;
@@ -135,7 +127,6 @@ import * as THREE from "/vendor/three.module.min.js";
     const work = works[clamped];
 
     const apply = () => {
-      if (counterCurrent) counterCurrent.textContent = pad2(clamped + 1);
       if (titleEl) titleEl.innerHTML = titleHTML(work.title);
       if (summaryEl) summaryEl.textContent = work.summary || "";
       if (metaEl) {
@@ -146,10 +137,6 @@ import * as THREE from "/vendor/three.module.min.js";
         }
         metaEl.innerHTML = parts.join("");
       }
-      if (ctaEl) {
-        ctaEl.href = work.link || "/works";
-        ctaEl.setAttribute("aria-label", "查看作品：" + (work.title || ""));
-      }
       dotNodes.forEach((dot, i) => {
         dot.classList.toggle("is-active", i === clamped);
         dot.setAttribute("aria-current", i === clamped ? "true" : "false");
@@ -157,8 +144,6 @@ import * as THREE from "/vendor/three.module.min.js";
       cardNodes.forEach((card, i) => {
         const isCurrent = i === clamped;
         card.classList.toggle("is-active", isCurrent);
-        const link = card.querySelector("a");
-        if (link) link.tabIndex = isCurrent ? 0 : -1;
       });
     };
 
@@ -176,10 +161,6 @@ import * as THREE from "/vendor/three.module.min.js";
   }
 
   renderInfo(0, true);
-  section.addEventListener("click", event => {
-    const link = event.target.closest('a[href="#"]');
-    if (link && section.contains(link)) event.preventDefault();
-  });
 
   /* 将 [0, 1] 滚动进度精确映射为带“短暂停留”的作品浮点索引（0 ~ works.length - 1） */
   const HOLD_WEIGHT = 0.42;
@@ -217,6 +198,15 @@ import * as THREE from "/vendor/three.module.min.js";
     if (scrollTriggerInstance) return scrollTriggerInstance.start;
     return section.getBoundingClientRect().top + window.scrollY;
   });
+
+  const pointerTilt = { x: 0, y: 0, tx: 0, ty: 0 };
+  if (!reducedMQ.matches && desktopMQ.matches) {
+    window.addEventListener("pointermove", event => {
+      if (event.pointerType && event.pointerType !== "mouse") return;
+      pointerTilt.tx = (event.clientX / window.innerWidth - 0.5) * 2;
+      pointerTilt.ty = (event.clientY / window.innerHeight - 0.5) * 2;
+    }, { passive: true });
+  }
 
   const lastCardStage = { f: 0, w: 0, h: 0 };
   const cardSizes = cardNodes.map(() => ({ key: "", w: 0, h: 0 }));
@@ -294,9 +284,11 @@ import * as THREE from "/vendor/three.module.min.js";
       card.style.opacity = opacity.toFixed(3);
       card.style.zIndex = String(20 - Math.round(absD * 6));
       card.style.filter = absD < 0.04 ? "none" : "brightness(" + brightness.toFixed(2) + ")";
+      const tiltX = absD < 0.45 ? pointerTilt.y * -5.5 * (1 - absD / 0.45) : 0;
+      const tiltY = rotY + (absD < 0.45 ? pointerTilt.x * 7.5 * (1 - absD / 0.45) : 0);
       card.style.transform =
         "translate3d(" + x.toFixed(1) + "px," + y.toFixed(1) + "px,0) " +
-        "rotateY(" + rotY.toFixed(2) + "deg) scale(" + scale.toFixed(3) + ")";
+        "rotateX(" + tiltX.toFixed(2) + "deg) rotateY(" + tiltY.toFixed(2) + "deg) scale(" + scale.toFixed(3) + ")";
     }
   }
 
@@ -321,9 +313,34 @@ import * as THREE from "/vendor/three.module.min.js";
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.08;
 
+    let disposablesEnv = null;
     const scene = new THREE.Scene();
     scene.background = new THREE.Color(0x050002);
-    scene.fog = new THREE.Fog(0x050002, 17, 31);
+    scene.fog = new THREE.Fog(0x050002, 18, 32);
+
+    /* 参考样本的环境反射：画布生成暖光 / 白光 / 酒红光斑全景图，经 PMREM 预滤波作为环境贴图 */
+    {
+      const ec = document.createElement("canvas");
+      ec.width = 512; ec.height = 256;
+      const eg = ec.getContext("2d");
+      eg.fillStyle = "#140307";
+      eg.fillRect(0, 0, 512, 256);
+      [[90, 70, 100, "#ffe2c4"], [300, 46, 64, "#fff6ea"], [420, 150, 120, "#8b0a1a"], [200, 210, 90, "#5a0a16"]].forEach(([x, y, r, c]) => {
+        const g = eg.createRadialGradient(x, y, 0, x, y, r);
+        g.addColorStop(0, c);
+        g.addColorStop(1, "transparent");
+        eg.fillStyle = g;
+        eg.fillRect(0, 0, 512, 256);
+      });
+      const et = new THREE.CanvasTexture(ec);
+      et.mapping = THREE.EquirectangularReflectionMapping;
+      const pmrem = new THREE.PMREMGenerator(renderer);
+      const envRT = pmrem.fromEquirectangular(et);
+      scene.environment = envRT.texture;
+      pmrem.dispose();
+      et.dispose();
+      disposablesEnv = envRT;
+    }
 
     const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 100);
 
@@ -365,11 +382,39 @@ import * as THREE from "/vendor/three.module.min.js";
     };
 
     /* 配色：深酒红宽侧板、暗酒红底板、米白清晰踏步、香槟金扶手、淡红半透明玻璃护栏 */
-    const steelMat = makeMat(0x6e0a18, { metalness: 0.62, roughness: 0.24 });
+    /* 流体高光：在标准材质上注入沿螺旋方向流动的高光带（随时间与滚动缓慢下行） */
+    const fluidUniforms = {
+      uFluidTime: { value: 0 },
+      uFluidScroll: { value: 0 },
+      uFluidMotion: { value: 1 }
+    };
+    function addFluid(material, kind) {
+      material.onBeforeCompile = shader => {
+        shader.uniforms.uFluidTime = fluidUniforms.uFluidTime;
+        shader.uniforms.uFluidScroll = fluidUniforms.uFluidScroll;
+        shader.uniforms.uFluidMotion = fluidUniforms.uFluidMotion;
+        shader.vertexShader = shader.vertexShader
+          .replace("#include <common>", "#include <common>\nattribute float aFlow;\nvarying float vFlow;\nvarying vec3 vFluidN;\nvarying vec3 vFluidV;")
+          .replace("#include <project_vertex>", "#include <project_vertex>\nvFlow = aFlow;\nvFluidN = normalize(normalMatrix * objectNormal);\nvFluidV = -mvPosition.xyz;");
+        const body = {
+          steel: "float ph = vFlow * 0.62 - flowT; float band = pow(max(0.0, sin(ph)), 9.0); float soft = pow(max(0.0, sin(ph * 0.5 + 1.3)), 3.0); float fres = pow(1.0 - abs(dot(normalize(vFluidN), normalize(vFluidV))), 2.4); outgoingLight += vec3(0.80, 0.05, 0.16) * fres * 0.62; outgoingLight += vec3(1.0, 0.36, 0.30) * band * 0.50; outgoingLight += vec3(0.85, 0.18, 0.16) * soft * 0.10;",
+          gold: "float ph = vFlow * 0.9 - flowT * 1.15; float band = pow(max(0.0, sin(ph)), 16.0); float tail = pow(max(0.0, sin(ph - 0.55)), 5.0); float fres = pow(1.0 - abs(dot(normalize(vFluidN), normalize(vFluidV))), 3.0); outgoingLight += vec3(1.0, 0.88, 0.60) * band * 0.75; outgoingLight += vec3(1.0, 0.80, 0.50) * tail * 0.16; outgoingLight += vec3(1.0, 0.86, 0.62) * fres * 0.22;",
+          glass: "float ph = vFlow * 0.5 - flowT * 0.8 + vFluidN.y * 1.6; float refl = pow(max(0.0, sin(ph)), 7.0); float fres = pow(1.0 - abs(dot(normalize(vFluidN), normalize(vFluidV))), 2.0); outgoingLight += vec3(1.0, 0.78, 0.72) * refl * 0.30; outgoingLight += vec3(0.95, 0.55, 0.50) * fres * 0.28; diffuseColor.a = clamp(diffuseColor.a + refl * 0.10 + fres * 0.16, 0.0, 0.62);",
+          tread: "float fres = pow(1.0 - abs(dot(normalize(vFluidN), normalize(vFluidV))), 3.0); float ph = vFlow * 0.7 - flowT * 0.6; float sheen = pow(max(0.0, sin(ph)), 6.0); outgoingLight += vec3(1.0, 0.97, 0.92) * fres * 0.10; outgoingLight += vec3(1.0, 0.95, 0.88) * sheen * 0.06;"
+        }[kind];
+        shader.fragmentShader = shader.fragmentShader
+          .replace("#include <common>", "#include <common>\nuniform float uFluidTime;\nuniform float uFluidScroll;\nuniform float uFluidMotion;\nvarying float vFlow;\nvarying vec3 vFluidN;\nvarying vec3 vFluidV;")
+          .replace("#include <opaque_fragment>", "{ float flowT = uFluidTime * 0.20 * uFluidMotion + uFluidScroll * 1.25; " + body + " }\n#include <opaque_fragment>");
+      };
+      material.customProgramCacheKey = () => "stairs-fluid-" + kind;
+      return material;
+    }
+
+    const steelMat = addFluid(makeMat(0x6e0a18, { metalness: 0.55, roughness: 0.22, envMapIntensity: 1.15 }), "steel");
     const underMat = makeMat(0x2a050b, { metalness: 0.16, roughness: 0.5 });
-    const treadMat = makeMat(0xede6da, { metalness: 0.05, roughness: 0.46 });
-    const goldMat = makeMat(0xd9bc8c, { metalness: 0.72, roughness: 0.24, emissive: 0x3b2a10, emissiveIntensity: 0.35 });
-    const glassMat = makeMat(0xc8102e, { transparent: true, opacity: 0.22, depthWrite: false, roughness: 0.08, metalness: 0.15 });
+    const treadMat = addFluid(makeMat(0xede6da, { metalness: 0.04, roughness: 0.42, envMapIntensity: 0.55 }), "tread");
+    const goldMat = addFluid(makeMat(0xd9bc8c, { metalness: 0.78, roughness: 0.26, emissive: 0x3b2a10, emissiveIntensity: 0.32, envMapIntensity: 0.7 }), "gold");
+    const glassMat = addFluid(makeMat(0xc8102e, { transparent: true, opacity: 0.2, depthWrite: false, roughness: 0.06, metalness: 0.1, envMapIntensity: 1.2 }), "glass");
 
     const pt = (a, r, y) => new THREE.Vector3(Math.sin(a) * r, y, Math.cos(a) * r);
     const SEG = Math.ceil((A1 - A0) / 0.05);
@@ -386,8 +431,14 @@ import * as THREE from "/vendor/three.module.min.js";
           idx.push(k, k + 1, k + 2, k + 1, k + 3, k + 2);
         }
       }
+      const flow = [];
+      for (let i = 0; i <= SEG; i++) {
+        const a = A0 + ((A1 - A0) * i) / SEG;
+        flow.push(a, a);
+      }
       const g = new THREE.BufferGeometry();
       g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+      g.setAttribute("aFlow", new THREE.Float32BufferAttribute(flow, 1));
       g.setIndex(idx);
       g.computeVertexNormals();
       disposables.push(g);
@@ -402,8 +453,85 @@ import * as THREE from "/vendor/three.module.min.js";
         pts.push(pt(a, r, Y(a) + h));
       }
       const g = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), SEG, radius, 8, false);
+      {
+        const uv = g.attributes.uv;
+        const flow = new Float32Array(uv.count);
+        for (let i = 0; i < uv.count; i++) flow[i] = A0 + uv.getX(i) * (A1 - A0);
+        g.setAttribute("aFlow", new THREE.BufferAttribute(flow, 1));
+      }
       disposables.push(g);
       stair.add(new THREE.Mesh(g, mat));
+    }
+
+
+    /* 最新参考样本的流体高光：在侧板、底板、玻璃与扶手外侧叠加一层加法混合的液态流动高光。
+       颜色保持本站配色：酒红流体 + 香槟金 / 米白亮斑，不采用样本里的冷青色。 */
+    const liquidMats = [];
+    function liquid(scale, strength, tint) {
+      const m = new THREE.ShaderMaterial({
+        transparent: true,
+        depthWrite: false,
+        side: THREE.DoubleSide,
+        blending: THREE.AdditiveBlending,
+        uniforms: {
+          time: { value: 0 },
+          scale: { value: scale },
+          strength: { value: strength },
+          tint: { value: tint }
+        },
+        vertexShader: "varying vec2 v;void main(){v=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}",
+        fragmentShader: [
+          "uniform float time,scale,strength,tint;varying vec2 v;",
+          "void main(){",
+          "  float x=v.x*scale,y=v.y;",
+          "  float warp=sin(y*6.+x*2.1+time*.9)*.7+sin(x*4.3-time*1.4+y*3.)*.45+sin(x*9.+y*11.-time*1.1)*.16;",
+          "  float w=.5+.5*sin(x*1.8-time*1.3+warp*2.+y*2.);",
+          "  float body=pow(w,3.),red=pow(w,9.);",
+          "  float glint=pow(.5+.5*sin(x*2.7-time*1.7+warp*2.6+y*7.),48.)*smoothstep(.2,.8,w);",
+          "  vec3 c=mix(vec3(.36,0.,.035),vec3(1.,.04,.09),red);",
+          "  vec3 wineGlint=vec3(1.,.80,.62);",
+          "  vec3 goldGlint=vec3(1.,.90,.70);",
+          "  c=mix(c,mix(wineGlint,goldGlint,tint),glint);",
+          "  c=mix(c,vec3(.85,.66,.40),tint*.35*(1.-glint));",
+          "  gl_FragColor=vec4(c,clamp((body*.45+red*.55+glint)*strength,0.,1.));",
+          "}"
+        ].join("\n")
+      });
+      liquidMats.push(m);
+      disposables.push(m);
+      return m;
+    }
+    function addLiquidRibbon(r1, h1, r2, h2, m) {
+      const pos = [], idx = [], uv = [];
+      for (let i = 0; i <= SEG; i++) {
+        const a = A0 + ((A1 - A0) * i) / SEG;
+        pos.push(...pt(a, r1, Y(a) + h1).toArray(), ...pt(a, r2, Y(a) + h2).toArray());
+        uv.push(a, 0, a, 1);
+        if (i < SEG) {
+          const k = i * 2;
+          idx.push(k, k + 1, k + 2, k + 1, k + 3, k + 2);
+        }
+      }
+      const g = new THREE.BufferGeometry();
+      g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+      g.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2));
+      g.setIndex(idx);
+      disposables.push(g);
+      const mesh = new THREE.Mesh(g, m);
+      mesh.renderOrder = 2;
+      stair.add(mesh);
+    }
+    function addLiquidTube(r, h, radius, m) {
+      const pts = [];
+      for (let i = 0; i <= SEG; i++) {
+        const a = A0 + ((A1 - A0) * i) / SEG;
+        pts.push(pt(a, r, Y(a) + h));
+      }
+      const g = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), SEG, radius, 8, false);
+      disposables.push(g);
+      const mesh = new THREE.Mesh(g, m);
+      mesh.renderOrder = 3;
+      stair.add(mesh);
     }
 
     addRibbon(IN, -0.75, OUT, -0.75, underMat);
@@ -414,6 +542,15 @@ import * as THREE from "/vendor/three.module.min.js";
       addRailLine(r, 0.2, 0.032, goldMat);     /* 侧板上沿金线 */
       addRailLine(r, -0.75, 0.032, goldMat);   /* 侧板下沿金线 */
     });
+
+    /* 液态高光层：外侧板最强，内侧板与底板稍弱，玻璃护栏只有柔和流动反光，扶手覆香槟金流光 */
+    addLiquidRibbon(OUT + 0.012, -0.75, OUT + 0.012, 0.2, liquid(1, 1.05, 0.0));
+    addLiquidRibbon(IN - 0.012, -0.75, IN - 0.012, 0.2, liquid(1, 0.7, 0.0));
+    addLiquidRibbon(IN, -0.765, OUT, -0.765, liquid(1, 0.4, 0.0));
+    addLiquidRibbon(OUT + 0.012, 0.2, OUT + 0.012, 1.35, liquid(1, 0.18, 0.0));
+    addLiquidRibbon(IN - 0.012, 0.2, IN - 0.012, 1.35, liquid(1, 0.14, 0.0));
+    addLiquidTube(OUT, 1.35, 0.062, liquid(1, 0.85, 1.0));
+    addLiquidTube(IN, 1.35, 0.060, liquid(1, 0.6, 1.0));
 
     /* 米白色清晰踏步（InstancedMesh 合批渲染，单次 draw call） */
     const STEP = TURN / 26;
@@ -438,7 +575,23 @@ import * as THREE from "/vendor/three.module.min.js";
       treadInst.setMatrixAt(idx, dummy.matrix);
     });
     treadInst.instanceMatrix.needsUpdate = true;
+    stepGeo.setAttribute("aFlow", new THREE.Float32BufferAttribute(new Float32Array(stepGeo.attributes.position.count), 1));
     stair.add(treadInst);
+
+    /* 参考样本：每级踏步前沿一条纤细的香槟金踏口线，让踏步更清晰 */
+    const noseGeo = new THREE.BoxGeometry(0.028, 0.022, STEP_OUT - STEP_IN);
+    noseGeo.setAttribute("aFlow", new THREE.Float32BufferAttribute(new Float32Array(noseGeo.attributes.position.count), 1));
+    disposables.push(noseGeo);
+    const noseInst = new THREE.InstancedMesh(noseGeo, goldMat, stepAngles.length);
+    stepAngles.forEach((a, idx) => {
+      const e = a + STEP * 0.485;
+      dummy.position.set(Math.sin(e) * (STEP_IN + STEP_OUT) * 0.5, Y(a) + 0.012, Math.cos(e) * (STEP_IN + STEP_OUT) * 0.5);
+      dummy.rotation.set(0, e, 0);
+      dummy.updateMatrix();
+      noseInst.setMatrixAt(idx, dummy.matrix);
+    });
+    noseInst.instanceMatrix.needsUpdate = true;
+    stair.add(noseInst);
 
     /* 延续首屏的微小漂浮光点 */
     const particleCount = 95;
@@ -492,6 +645,45 @@ import * as THREE from "/vendor/three.module.min.js";
     disposables.push(particleMat);
     scene.add(new THREE.Points(particleGeo, particleMat));
 
+    /* 参考样本：沿外侧螺旋缓慢流动的香槟金光点，作为流体光带的补充 */
+    const flowCount = 160;
+    const flowPos = new Float32Array(flowCount * 3);
+    const flowSeed = [];
+    for (let i = 0; i < flowCount; i++) flowSeed.push([Math.random(), Math.random(), Math.random()]);
+    const flowGeo = new THREE.BufferGeometry();
+    flowGeo.setAttribute("position", new THREE.BufferAttribute(flowPos, 3));
+    disposables.push(flowGeo);
+    const flowMat = new THREE.PointsMaterial({
+      size: 0.075,
+      map: spriteTex,
+      color: 0xe6c89a,
+      transparent: true,
+      opacity: 0.55,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending
+    });
+    disposables.push(flowMat);
+    const flowPts = new THREE.Points(flowGeo, flowMat);
+    flowPts.frustumCulled = false;
+    scene.add(flowPts);
+
+    function updateFlow(timeSec, f) {
+      const rot = -f * PER + 0.5;
+      const lift = (f * PER * PITCH) / TURN;
+      const arr = flowGeo.attributes.position.array;
+      for (let i = 0; i < flowCount; i++) {
+        const u = flowSeed[i][0], v = flowSeed[i][1], w = flowSeed[i][2];
+        const h = ((u + timeSec * 0.016 * (0.55 + v)) % 1) * 16 - 8;
+        const ang = (lift - h) * TURN / PITCH + rot + (w - 0.5) * 0.42;
+        const r = OUT + 0.12 + v * 0.55;
+        arr[i * 3] = Math.sin(ang) * r;
+        arr[i * 3 + 1] = h + 0.45 + (w - 0.5) * 0.45;
+        arr[i * 3 + 2] = Math.cos(ang) * r;
+      }
+      flowGeo.attributes.position.needsUpdate = true;
+    }
+    updateFlow(0, 0);
+
     const state = {
       targetWorkFloat: 0,
       currentWorkFloat: 0,
@@ -532,12 +724,20 @@ import * as THREE from "/vendor/three.module.min.js";
       state.raf = 0;
 
       const diff = state.targetWorkFloat - state.currentWorkFloat;
-      if (Math.abs(diff) > 1.5 || Math.abs(diff) < 0.0008) {
+      const dt = Math.min(0.05, Math.max(0.001, (time - (state.lastTime || time)) / 1000));
+      state.lastTime = time;
+      if (Math.abs(diff) > 1.5) {
         state.currentWorkFloat = state.targetWorkFloat;
       } else {
-        state.currentWorkFloat += diff * 0.24;
+        const k = 1 - Math.exp(-dt / 0.15);
+        state.currentWorkFloat += diff * k;
+        if (Math.abs(state.targetWorkFloat - state.currentWorkFloat) < 0.0006) state.currentWorkFloat = state.targetWorkFloat;
       }
 
+      fluidUniforms.uFluidTime.value = time * 0.001;
+      liquidMats.forEach(m => { m.uniforms.time.value = time * 0.001 * 0.8 + state.currentWorkFloat * 0.9; });
+      fluidUniforms.uFluidScroll.value = state.currentWorkFloat;
+      updateFlow(time * 0.001, state.currentWorkFloat);
       const t = time * 0.00045;
       const posAttr = particleGeo.attributes.position;
       for (let i = 0; i < particleCount; i++) {
@@ -549,6 +749,8 @@ import * as THREE from "/vendor/three.module.min.js";
       }
       posAttr.needsUpdate = true;
 
+      pointerTilt.x += (pointerTilt.tx - pointerTilt.x) * 0.08;
+      pointerTilt.y += (pointerTilt.ty - pointerTilt.y) * 0.08;
       applyPose(state.currentWorkFloat);
       renderer.render(scene, camera);
 
@@ -591,6 +793,7 @@ import * as THREE from "/vendor/three.module.min.js";
       state.disposed = true;
       stopLoop();
       disposables.forEach(item => item && typeof item.dispose === "function" && item.dispose());
+      if (disposablesEnv) disposablesEnv.dispose();
       renderer.dispose();
     }
 

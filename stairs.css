@@ -610,3 +610,117 @@
 }
 .stairs-m-body .stairs-subtitle { margin-top: 5px; font-size: .72em; }
 .stairs-stagger::before { opacity: .7; }
+
+/* v13：去掉序号与“查看作品”后，左侧文案重新平衡 */
+.stairs-info { justify-content: center; padding-top: 72px; }
+.stairs-eyebrow { margin-bottom: 26px; }
+.stairs-title { margin-bottom: 14px; font-size: clamp(30px, 2.9vw, 46px); line-height: 1.2; }
+.stairs-summary { margin-bottom: 0; }
+.stairs-copy { pointer-events: none; }
+
+.stairs-frame {
+  position: relative;
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  padding: 28px;
+  background: linear-gradient(135deg, #4a1720 0%, #21080d 12%, #100406 38%, #070203 60%, #2c0b12 84%, #4b1a20 100%);
+}
+.stairs-card { transform-style: preserve-3d; }
+
+/* 当前画框背后的柔和酒红光晕 */
+.stairs-card::before {
+  content: "";
+  position: absolute;
+  inset: -18% -22%;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 52%, rgba(200, 16, 46, .30), rgba(139, 10, 26, .14) 42%, transparent 70%);
+  opacity: 0;
+  transition: opacity .6s ease;
+}
+.stairs-card.is-active::before { opacity: 1; }
+
+/* 玻璃上偶尔掠过的斜向流体高光：只覆盖画面区域，透明度很低，不停留 */
+.stairs-sheen {
+  position: absolute;
+  inset: 28px;
+  pointer-events: none;
+  overflow: hidden;
+  opacity: 0;
+}
+.stairs-sheen::before {
+  content: "";
+  position: absolute;
+  top: -30%;
+  bottom: -30%;
+  left: -60%;
+  width: 46%;
+  background: linear-gradient(100deg, transparent 0%, rgba(255, 248, 236, .0) 18%, rgba(255, 248, 236, .16) 42%, rgba(255, 236, 214, .07) 58%, transparent 82%);
+  transform: translateX(0) skewX(-16deg);
+  filter: blur(1px);
+}
+.stairs-card.is-active .stairs-sheen { opacity: 1; }
+.stairs-card.is-active .stairs-sheen::before {
+  animation: stairs-sheen-sweep 9.5s cubic-bezier(.45, .05, .35, 1) 1.2s infinite;
+}
+@keyframes stairs-sheen-sweep {
+  0% { transform: translateX(0) skewX(-16deg); opacity: 0; }
+  6% { opacity: 1; }
+  22% { transform: translateX(360%) skewX(-16deg); opacity: 1; }
+  28% { transform: translateX(380%) skewX(-16deg); opacity: 0; }
+  100% { transform: translateX(380%) skewX(-16deg); opacity: 0; }
+}
+
+/* 香槟金内线的轻微镜面 */
+.stairs-card.is-active .stairs-frame::after {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  pointer-events: none;
+  border-radius: 1px;
+  background: linear-gradient(115deg, transparent 30%, rgba(255, 244, 220, .22) 46%, transparent 58%);
+  mix-blend-mode: screen;
+  opacity: .55;
+  animation: stairs-fillet 11s ease-in-out infinite;
+}
+@keyframes stairs-fillet {
+  0%, 100% { opacity: .28; transform: translateX(-2%); }
+  50% { opacity: .62; transform: translateX(2%); }
+}
+
+/* 手机端：轻量 CSS 光泽 */
+.stairs-m-cover { overflow: hidden; }
+.stairs-m-cover .stairs-sheen,
+.stairs-m-cover::before {
+  content: "";
+  position: absolute;
+  inset: 28px;
+  pointer-events: none;
+  background: linear-gradient(118deg, transparent 34%, rgba(255, 248, 236, .14) 48%, rgba(255, 236, 214, .05) 56%, transparent 68%);
+  background-size: 240% 100%;
+  animation: stairs-m-sheen 12s ease-in-out infinite;
+}
+@keyframes stairs-m-sheen {
+  0%, 62% { background-position: 120% 0; opacity: 0; }
+  70% { opacity: 1; }
+  88% { background-position: -40% 0; opacity: 1; }
+  96%, 100% { background-position: -40% 0; opacity: 0; }
+}
+
+.stairs-m-body h3 { margin-top: 0; }
+.stairs-m-body p { margin-bottom: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .stairs-card.is-active .stairs-sheen::before,
+  .stairs-card.is-active .stairs-frame::after,
+  .stairs-m-cover::before {
+    animation: none !important;
+  }
+  .stairs-card.is-active .stairs-sheen::before { opacity: .35; transform: translateX(140%) skewX(-16deg); }
+  .stairs-m-cover::before { opacity: .45; background-position: 40% 0; }
+  .stairs-card::before { transition: none; }
+}
+

@@ -12,8 +12,7 @@ window.STAIRS_WORKS = [
     "cover": "/assets/stairs-works/art-01.webp",
     "coverSmall": "/assets/stairs-works/art-01-800.webp",
     "width": 720,
-    "height": 1282,
-    "link": "#"
+    "height": 1282
   },
   {
     "id": "art-02",
@@ -22,8 +21,7 @@ window.STAIRS_WORKS = [
     "cover": "/assets/stairs-works/art-02.webp",
     "coverSmall": "/assets/stairs-works/art-02-800.webp",
     "width": 736,
-    "height": 984,
-    "link": "#"
+    "height": 984
   },
   {
     "id": "art-03",
@@ -32,8 +30,7 @@ window.STAIRS_WORKS = [
     "cover": "/assets/stairs-works/art-03.webp",
     "coverSmall": "/assets/stairs-works/art-03-800.webp",
     "width": 734,
-    "height": 840,
-    "link": "#"
+    "height": 840
   },
   {
     "id": "art-04",
@@ -42,8 +39,7 @@ window.STAIRS_WORKS = [
     "cover": "/assets/stairs-works/art-04.webp",
     "coverSmall": "/assets/stairs-works/art-04-800.webp",
     "width": 736,
-    "height": 1308,
-    "link": "#"
+    "height": 1308
   },
   {
     "id": "art-05",
@@ -52,8 +48,7 @@ window.STAIRS_WORKS = [
     "cover": "/assets/stairs-works/art-05.webp",
     "coverSmall": "/assets/stairs-works/art-05-800.webp",
     "width": 736,
-    "height": 1594,
-    "link": "#"
+    "height": 1594
   },
   {
     "id": "art-06",
@@ -62,8 +57,7 @@ window.STAIRS_WORKS = [
     "cover": "/assets/stairs-works/art-06.webp",
     "coverSmall": "/assets/stairs-works/art-06-800.webp",
     "width": 736,
-    "height": 1104,
-    "link": "#"
+    "height": 1104
   },
   {
     "id": "art-07",
@@ -72,8 +66,7 @@ window.STAIRS_WORKS = [
     "cover": "/assets/stairs-works/art-07.webp",
     "coverSmall": "/assets/stairs-works/art-07-800.webp",
     "width": 640,
-    "height": 960,
-    "link": "#"
+    "height": 960
   },
   {
     "id": "art-08",
@@ -82,8 +75,7 @@ window.STAIRS_WORKS = [
     "cover": "/assets/stairs-works/art-08.webp",
     "coverSmall": "/assets/stairs-works/art-08-800.webp",
     "width": 735,
-    "height": 976,
-    "link": "#"
+    "height": 976
   },
   {
     "id": "art-09",
@@ -92,8 +84,7 @@ window.STAIRS_WORKS = [
     "cover": "/assets/stairs-works/art-09.webp",
     "coverSmall": "/assets/stairs-works/art-09-800.webp",
     "width": 736,
-    "height": 1592,
-    "link": "#"
+    "height": 1592
   },
   {
     "id": "art-10",
@@ -102,7 +93,6 @@ window.STAIRS_WORKS = [
     "cover": "/assets/stairs-works/art-10.webp",
     "coverSmall": "/assets/stairs-works/art-10-800.webp",
     "width": 720,
-    "height": 1600,
-    "link": "#"
+    "height": 1600
   }
 ];
