@@ -989,3 +989,115 @@ body.write-page.is-diary #field-body { min-height: 46vh; background: rgba(12, 18
     transform: none;
   }
 }
+
+/* Sunflower hero video */
+.hero-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: center center;
+  background: #000;
+  pointer-events: none;
+  transform: translateX(11%) scale(1.08);
+  transform-origin: center center;
+}
+.hero-sunflower .hero-shade {
+  background:
+    linear-gradient(90deg, rgba(0, 0, 0, .46), rgba(0, 0, 0, .12) 42%, transparent 64%),
+    linear-gradient(0deg, rgba(0, 0, 0, .58), rgba(0, 0, 0, .1) 38%, transparent 58%),
+    linear-gradient(180deg, rgba(0, 0, 0, .28), transparent 18%);
+}
+.hero-sunflower .hero-particles { opacity: .72; }
+@media (max-width: 640px) {
+  .hero-video {
+    inset: 0 auto auto 50%;
+    width: 132%;
+    height: 62%;
+    transform: translateX(-50%);
+    object-fit: cover;
+    object-position: center 28%;
+    -webkit-mask-image: linear-gradient(180deg, #000 72%, transparent 100%);
+    mask-image: linear-gradient(180deg, #000 72%, transparent 100%);
+  }
+  .hero-sunflower .hero-shade {
+    background:
+      linear-gradient(0deg, rgba(0, 0, 0, .72), rgba(0, 0, 0, .18) 42%, transparent 62%),
+      linear-gradient(180deg, rgba(0, 0, 0, .32), transparent 16%);
+  }
+}
+
+/* Explore and shelves landing pages */
+.section-landing .page-head { margin-bottom: 28px; }
+.section-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+.section-card {
+  position: relative;
+  display: block;
+  min-height: 240px;
+  overflow: hidden;
+  border-radius: 18px;
+  border: 1px solid rgba(212, 180, 131, .22);
+  color: #f4efe4;
+  text-decoration: none;
+  background: #101814;
+  isolation: isolate;
+}
+.section-card img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  transition: transform .6s ease;
+}
+.section-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(8, 12, 10, .08), rgba(8, 12, 10, .78));
+  z-index: 1;
+}
+.section-card-copy {
+  position: absolute;
+  z-index: 2;
+  left: 18px;
+  right: 48px;
+  bottom: 18px;
+  display: grid;
+  gap: 4px;
+}
+.section-card-copy b {
+  font-family: var(--serif);
+  font-size: 24px;
+  font-weight: 650;
+  letter-spacing: .04em;
+}
+.section-card-copy span { color: rgba(244, 239, 228, .82); font-size: 14px; line-height: 1.5; }
+.section-card i {
+  position: absolute;
+  z-index: 2;
+  right: 16px;
+  bottom: 18px;
+  font-style: normal;
+  color: #f3e6c4;
+}
+.section-card:hover img, .section-card:focus-visible img { transform: scale(1.04); }
+.section-card:focus-visible { outline: 3px solid rgba(230, 195, 124, .9); outline-offset: 3px; }
+.k-nav-mobile-link[aria-current="page"] { color: #f3e6c4; }
+@media (max-width: 900px) {
+  .section-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .section-grid { grid-template-columns: 1fr; gap: 14px; }
+  .section-card { min-height: 188px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .section-card img { transition: none; }
+}

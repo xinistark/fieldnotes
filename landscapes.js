@@ -23,6 +23,8 @@
   const pages = {
     "/": "lake-mirror",
     "/blog": "lake-mist",
+    "/explore": "forest-path",
+    "/shelves": "peaks-snow",
     "/article": "lake-winter",
     "/works": "lake-clear",
     "/project": "lake-mirror",

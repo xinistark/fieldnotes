@@ -1,34 +1,41 @@
 (function () {
   "use strict";
-  const root = document.querySelector("[data-hero-rotator]");
-  if (!root) return;
-  const slides = [...root.querySelectorAll(".hero-slide")];
-  if (slides.length < 2) return;
+  const video = document.querySelector(".hero-video");
+  if (!video) return;
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-  let index = 0;
-  let timer = 0;
+  let visible = true;
 
-  function show(next) {
-    slides[index].classList.remove("is-active");
-    index = next;
-    slides[index].classList.add("is-active");
+  video.muted = true;
+  video.defaultMuted = true;
+  video.playsInline = true;
+
+  function shouldPlay() {
+    return !reduced.matches && !document.hidden && visible;
   }
 
-  function start() {
-    stop();
-    if (reduced.matches) return;
-    timer = window.setInterval(() => show((index + 1) % slides.length), 7000);
-  }
-  function stop() {
-    if (timer) window.clearInterval(timer);
-    timer = 0;
+  function sync() {
+    if (shouldPlay()) {
+      const play = video.play();
+      if (play && play.catch) play.catch(function () {});
+    } else {
+      video.pause();
+    }
   }
 
-  slides[0].classList.add("is-active");
-  start();
-  reduced.addEventListener("change", start);
-  document.addEventListener("visibilitychange", () => {
-    if (document.hidden) stop();
-    else start();
-  });
+  if (reduced.matches) {
+    video.removeAttribute("autoplay");
+    video.pause();
+  }
+
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver(function (entries) {
+      visible = entries.some(function (entry) { return entry.isIntersecting; });
+      sync();
+    }, { threshold: 0.05 });
+    io.observe(video);
+  }
+
+  document.addEventListener("visibilitychange", sync);
+  reduced.addEventListener("change", sync);
+  sync();
 })();

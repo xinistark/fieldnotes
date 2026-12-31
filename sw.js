@@ -1,5 +1,5 @@
 /* Knowledge offline shell. API responses are never cached. */
-const CACHE = "knowledge-v54";
+const CACHE = "knowledge-v55";
 /* fp:start */
 const CORE = [
   "/",
@@ -14,15 +14,15 @@ const CORE = [
   "/workspace.html",
   "/write.html",
   "/404.html",
-  "/fp/home.a365b99d4d.css",
-  "/fp/page.40b3f1609f.css",
-  "/fp/write.cb3e986b30.css",
-  "/fp/workspace.289432a434.css",
+  "/fp/home.5a2ee382bb.css",
+  "/fp/page.5e1155429e.css",
+  "/fp/write.6ce3ad7b58.css",
+  "/fp/workspace.e562557b59.css",
   "/fp/app.89f43248e7.js",
   "/fp/cloud.2fd742cd2c.js",
   "/fp/data.9d4951b009.js",
-  "/fp/hero.1a53abd956.js",
-  "/fp/landscapes.9bf2693b3e.js",
+  "/fp/hero.1a50490aaf.js",
+  "/fp/landscapes.d12e68b07c.js",
   "/fp/nav.ff8f8eb7a2.js",
   "/fp/particles.73ef708610.js",
   "/fp/portfolio.df7dcc1abb.js",
@@ -97,6 +97,7 @@ self.addEventListener("fetch", event => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
   if (url.pathname.startsWith("/api/")) return;
+  if (request.headers.has("range") || /\.(?:mp4|webm|m4a|mp3)$/i.test(url.pathname)) return;
 
   if (HASHED.test(url.pathname)) {
     event.respondWith((async () => {
